@@ -15,6 +15,7 @@ class AIFirst_Community_Activator {
 	public static function activate(): void {
 		self::create_tables();
 		update_option( 'aifirst_community_version', AIFIRST_COMMUNITY_VERSION );
+		update_option( 'aifirst_community_flush_rewrite', true );
 	}
 
 	/**

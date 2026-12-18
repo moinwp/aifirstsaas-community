@@ -1,9 +1,6 @@
 <?php
 /**
- * Admin functionality: meta box on aifirst_tool CPT edit screen.
- *
- * Session 2 will add the top-level "Community" admin menu with
- * All Links, Settings, and Bulk Import sub-pages.
+ * Admin functionality: meta box, admin menu pages, dashboard widget.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,11 +13,308 @@ class AIFirst_Community_Admin {
 		add_action( 'add_meta_boxes', array( $this, 'register_meta_box' ) );
 		add_action( 'save_post_aifirst_tool', array( $this, 'save_meta_box' ), 20, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
+		add_action( 'admin_menu', array( $this, 'register_admin_menu' ) );
+		add_action( 'wp_dashboard_setup', array( $this, 'register_dashboard_widget' ) );
 	}
 
-	/**
-	 * Register the Community Discussion Links meta box.
-	 */
+	/* ================================================================== */
+	/* Admin menu                                                         */
+	/* ================================================================== */
+
+	public function register_admin_menu(): void {
+		add_menu_page(
+			__( 'Community Links', 'aifirstsaas-community' ),
+			__( 'Community', 'aifirstsaas-community' ),
+			'edit_posts',
+			'aifirst-community',
+			array( $this, 'render_all_links_page' ),
+			'dashicons-groups',
+			30
+		);
+
+		add_submenu_page(
+			'aifirst-community',
+			__( 'All Links', 'aifirstsaas-community' ),
+			__( 'All Links', 'aifirstsaas-community' ),
+			'edit_posts',
+			'aifirst-community',
+			array( $this, 'render_all_links_page' )
+		);
+
+		add_submenu_page(
+			'aifirst-community',
+			__( 'Settings', 'aifirstsaas-community' ),
+			__( 'Settings', 'aifirstsaas-community' ),
+			'manage_options',
+			'aifirst-community-settings',
+			array( $this, 'render_settings_page' )
+		);
+
+		add_submenu_page(
+			'aifirst-community',
+			__( 'Bulk Import', 'aifirstsaas-community' ),
+			__( 'Bulk Import', 'aifirstsaas-community' ),
+			'edit_posts',
+			'aifirst-community-import',
+			array( $this, 'render_bulk_import_page' )
+		);
+	}
+
+	/* ================================================================== */
+	/* All Links page                                                     */
+	/* ================================================================== */
+
+	public function render_all_links_page(): void {
+		if ( ! class_exists( 'WP_List_Table' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+		}
+
+		$table = new AIFirst_Community_Links_Table();
+		$table->process_bulk_action();
+		$table->prepare_items();
+
+		echo '<div class="wrap">';
+		echo '<h1>' . esc_html__( 'Community Links', 'aifirstsaas-community' ) . '</h1>';
+
+		// Admin notices for bulk actions.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$bulk_msg = sanitize_text_field( wp_unslash( $_GET['bulk_msg'] ?? '' ) );
+		if ( $bulk_msg ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $bulk_msg ) . '</p></div>';
+		}
+
+		echo '<form method="get">';
+		echo '<input type="hidden" name="page" value="aifirst-community" />';
+		$table->search_box( __( 'Search tools', 'aifirstsaas-community' ), 'tool-search' );
+		$table->display();
+		echo '</form>';
+		echo '</div>';
+	}
+
+	/* ================================================================== */
+	/* Settings page                                                      */
+	/* ================================================================== */
+
+	public function render_settings_page(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$saved = false;
+
+		if ( isset( $_POST['aifirst_community_settings_nonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aifirst_community_settings_nonce'] ) ), 'aifirst_community_save_settings' )
+		) {
+			$settings = array(
+				'show_section'     => isset( $_POST['show_section'] ),
+				'section_title'    => sanitize_text_field( wp_unslash( $_POST['section_title'] ?? '' ) ),
+				'section_subtitle' => sanitize_text_field( wp_unslash( $_POST['section_subtitle'] ?? '' ) ),
+			);
+			update_option( 'aifirst_community_settings', $settings );
+
+			$delete_data = isset( $_POST['delete_data'] );
+			update_option( 'aifirst_community_delete_data', $delete_data );
+
+			$saved = true;
+		}
+
+		$settings    = get_option( 'aifirst_community_settings', array() );
+		$delete_data = get_option( 'aifirst_community_delete_data', false );
+
+		$show_section     = $settings['show_section'] ?? true;
+		$section_title    = $settings['section_title'] ?? '';
+		$section_subtitle = $settings['section_subtitle'] ?? '';
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Community Settings', 'aifirstsaas-community' ); ?></h1>
+
+			<?php if ( $saved ) : ?>
+				<div class="notice notice-success is-dismissible">
+					<p><?php esc_html_e( 'Settings saved.', 'aifirstsaas-community' ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<form method="post">
+				<?php wp_nonce_field( 'aifirst_community_save_settings', 'aifirst_community_settings_nonce' ); ?>
+
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Display', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="show_section" value="1" <?php checked( $show_section ); ?> />
+								<?php esc_html_e( 'Show Community Discussion section on tool pages', 'aifirstsaas-community' ); ?>
+							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="section_title"><?php esc_html_e( 'Section title', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="section_title" name="section_title" class="regular-text"
+								value="<?php echo esc_attr( $section_title ); ?>"
+								placeholder="<?php esc_attr_e( 'Community Discussion', 'aifirstsaas-community' ); ?>" />
+							<p class="description"><?php esc_html_e( 'Leave blank for the default.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="section_subtitle"><?php esc_html_e( 'Section subtitle', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="section_subtitle" name="section_subtitle" class="regular-text"
+								value="<?php echo esc_attr( $section_subtitle ); ?>"
+								placeholder="<?php esc_attr_e( 'Where people are talking about this tool', 'aifirstsaas-community' ); ?>" />
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Uninstall', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="delete_data" value="1" <?php checked( $delete_data ); ?> />
+								<?php esc_html_e( 'Delete plugin data on uninstall', 'aifirstsaas-community' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'When checked, all community link data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved).', 'aifirstsaas-community' ); ?>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Phase 2', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label style="opacity:0.5;cursor:not-allowed;">
+								<input type="checkbox" disabled />
+								<?php esc_html_e( 'Enable API integrations', 'aifirstsaas-community' ); ?>
+								<span class="description"><?php esc_html_e( '(Coming soon)', 'aifirstsaas-community' ); ?></span>
+							</label>
+						</td>
+					</tr>
+				</table>
+
+				<?php submit_button(); ?>
+			</form>
+		</div>
+		<?php
+	}
+
+	/* ================================================================== */
+	/* Bulk Import page (UI only — logic in Session 3)                    */
+	/* ================================================================== */
+
+	public function render_bulk_import_page(): void {
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Bulk Import Community Links', 'aifirstsaas-community' ); ?></h1>
+
+			<div class="card" style="max-width:720px;">
+				<h2><?php esc_html_e( 'CSV Format', 'aifirstsaas-community' ); ?></h2>
+				<p><?php esc_html_e( 'Upload a CSV file with the following columns:', 'aifirstsaas-community' ); ?></p>
+				<code>tool_slug,platform,url,label,description</code>
+
+				<h3><?php esc_html_e( 'Example', 'aifirstsaas-community' ); ?></h3>
+				<pre style="background:#f1f5f9;padding:12px;border-radius:8px;overflow-x:auto;">zapier,reddit,https://www.reddit.com/search/?q=zapier+ai,Reddit discussion,User experiences with Zapier Agents
+zapier,github,https://github.com/zapier,GitHub,
+make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
+
+				<h3><?php esc_html_e( 'Supported platforms', 'aifirstsaas-community' ); ?></h3>
+				<p>
+					<?php
+					$platforms = AIFirst_Community_Platforms::get_all();
+					echo esc_html( implode( ', ', array_keys( $platforms ) ) );
+					?>
+				</p>
+			</div>
+
+			<form method="post" enctype="multipart/form-data" style="margin-top:20px;">
+				<?php wp_nonce_field( 'aifirst_community_csv_import', 'aifirst_community_import_nonce' ); ?>
+
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row">
+							<label for="csv_file"><?php esc_html_e( 'CSV file', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="file" id="csv_file" name="csv_file" accept=".csv" required />
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Duplicates', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="update_existing" value="1" />
+								<?php esc_html_e( 'Update existing links (same tool + same URL)', 'aifirstsaas-community' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'By default, duplicate links are skipped. Check this to overwrite label and description of existing links.', 'aifirstsaas-community' ); ?>
+							</p>
+						</td>
+					</tr>
+				</table>
+
+				<?php submit_button( __( 'Import', 'aifirstsaas-community' ), 'primary', 'submit', true, array( 'disabled' => 'disabled' ) ); ?>
+				<p class="description">
+					<?php esc_html_e( 'Import processing will be available in a future update.', 'aifirstsaas-community' ); ?>
+				</p>
+			</form>
+		</div>
+		<?php
+	}
+
+	/* ================================================================== */
+	/* Dashboard widget — stale links                                     */
+	/* ================================================================== */
+
+	public function register_dashboard_widget(): void {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+
+		wp_add_dashboard_widget(
+			'aifirst_community_stale_links',
+			__( 'Community Links Health', 'aifirstsaas-community' ),
+			array( $this, 'render_dashboard_widget' )
+		);
+	}
+
+	public function render_dashboard_widget(): void {
+		$stale_count = AIFirst_Community_Query::count_stale_links( 90 );
+		$threshold   = gmdate( 'Y-m-d', strtotime( '-90 days' ) );
+
+		if ( 0 === $stale_count ) {
+			echo '<p>' . esc_html__( 'All community links have been reviewed in the last 90 days.', 'aifirstsaas-community' ) . '</p>';
+			return;
+		}
+
+		$url = add_query_arg(
+			array(
+				'page'         => 'aifirst-community',
+				'stale_before' => $threshold,
+			),
+			admin_url( 'admin.php' )
+		);
+
+		printf(
+			'<p>%s</p><p><a href="%s" class="button">%s</a></p>',
+			sprintf(
+				/* translators: %d: number of stale community links */
+				esc_html( _n(
+					'%d community link has not been reviewed in 90+ days.',
+					'%d community links have not been reviewed in 90+ days.',
+					$stale_count,
+					'aifirstsaas-community'
+				) ),
+				$stale_count
+			),
+			esc_url( $url ),
+			esc_html__( 'View stale links', 'aifirstsaas-community' )
+		);
+	}
+
+	/* ================================================================== */
+	/* Meta box on aifirst_tool CPT                                       */
+	/* ================================================================== */
+
 	public function register_meta_box(): void {
 		add_meta_box(
 			'aifirst-community-links',
@@ -32,9 +326,6 @@ class AIFirst_Community_Admin {
 		);
 	}
 
-	/**
-	 * Render the meta box content.
-	 */
 	public function render_meta_box( \WP_Post $post ): void {
 		if ( ! AIFirst_Community_Core_Bridge::is_core_active() ) {
 			echo '<p class="notice notice-warning" style="padding:10px;">';
@@ -64,20 +355,9 @@ class AIFirst_Community_Admin {
 				align-items: center;
 				flex-wrap: wrap;
 			}
-			.aifirst-community-link-row select {
-				min-width: 130px;
-			}
-			.aifirst-community-link-row input[type="url"] {
-				flex: 2;
-				min-width: 200px;
-			}
-			.aifirst-community-link-row input[type="text"] {
-				flex: 1;
-				min-width: 120px;
-			}
-			#aifirst-community-links-container:empty + p .button {
-				margin-top: 4px;
-			}
+			.aifirst-community-link-row select { min-width: 130px; }
+			.aifirst-community-link-row input[type="url"] { flex: 2; min-width: 200px; }
+			.aifirst-community-link-row input[type="text"] { flex: 1; min-width: 120px; }
 		</style>
 
 		<div id="aifirst-community-links-container">
@@ -101,9 +381,6 @@ class AIFirst_Community_Admin {
 		<?php
 	}
 
-	/**
-	 * Render a single link row inside the meta box.
-	 */
 	private static function render_link_row( int $index, array $link, array $platforms ): void {
 		$idx = (string) $index;
 		?>
@@ -122,30 +399,23 @@ class AIFirst_Community_Admin {
 				<?php endforeach; ?>
 			</select>
 
-			<input
-				type="url"
+			<input type="url"
 				name="aifirst_community[<?php echo esc_attr( $idx ); ?>][url]"
 				value="<?php echo esc_attr( $link['url'] ?? '' ); ?>"
 				placeholder="https://..."
-				required
-				maxlength="2048"
-			/>
+				required maxlength="2048" />
 
-			<input
-				type="text"
+			<input type="text"
 				name="aifirst_community[<?php echo esc_attr( $idx ); ?>][label]"
 				value="<?php echo esc_attr( $link['label'] ?? '' ); ?>"
 				placeholder="<?php esc_attr_e( 'Label (optional)', 'aifirstsaas-community' ); ?>"
-				maxlength="100"
-			/>
+				maxlength="100" />
 
-			<input
-				type="text"
+			<input type="text"
 				name="aifirst_community[<?php echo esc_attr( $idx ); ?>][description]"
 				value="<?php echo esc_attr( $link['description'] ?? '' ); ?>"
 				placeholder="<?php esc_attr_e( 'Description (optional)', 'aifirstsaas-community' ); ?>"
-				maxlength="255"
-			/>
+				maxlength="255" />
 
 			<button type="button" class="button aifirst-community-remove-row">
 				<?php esc_html_e( 'Remove', 'aifirstsaas-community' ); ?>
@@ -154,12 +424,6 @@ class AIFirst_Community_Admin {
 		<?php
 	}
 
-	/**
-	 * Save community links when the tool post is saved.
-	 *
-	 * Runs at priority 20 so the core plugin has already populated
-	 * wp_aifirst_tool_meta at its default priority.
-	 */
 	public function save_meta_box( int $post_id, \WP_Post $post ): void {
 		if ( ! isset( $_POST['aifirst_community_nonce'] ) ) {
 			return;
@@ -185,7 +449,7 @@ class AIFirst_Community_Admin {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field sanitised individually below
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$submitted = isset( $_POST['aifirst_community'] )
 			? wp_unslash( $_POST['aifirst_community'] )
 			: array();
@@ -239,41 +503,287 @@ class AIFirst_Community_Admin {
 		AIFirst_Community_Query::save_links_for_tool( $tool_id, $links );
 	}
 
-	/**
-	 * Enqueue admin JS on the aifirst_tool edit screen.
-	 */
+	/* ================================================================== */
+	/* Enqueue                                                            */
+	/* ================================================================== */
+
 	public function enqueue_scripts( string $hook ): void {
 		global $post;
 
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true )
+			&& $post
+			&& 'aifirst_tool' === $post->post_type
+		) {
+			wp_enqueue_script(
+				'aifirst-community-admin',
+				AIFIRST_COMMUNITY_URL . 'assets/js/admin.js',
+				array(),
+				AIFIRST_COMMUNITY_VERSION,
+				true
+			);
+
+			wp_localize_script(
+				'aifirst-community-admin',
+				'aifirstCommunity',
+				array(
+					'platforms' => AIFirst_Community_Platforms::get_all(),
+					'maxLinks'  => 10,
+					'i18n'      => array(
+						'selectPlatform' => __( 'Select platform', 'aifirstsaas-community' ),
+						'httpsRequired'  => __( 'All community link URLs must use https://', 'aifirstsaas-community' ),
+						'maxReached'     => __( 'Maximum 10 links per tool.', 'aifirstsaas-community' ),
+						'remove'         => __( 'Remove', 'aifirstsaas-community' ),
+					),
+				)
+			);
+		}
+	}
+}
+
+
+/* ====================================================================== */
+/* WP_List_Table for All Links page                                       */
+/* ====================================================================== */
+
+if ( ! class_exists( 'WP_List_Table' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
+class AIFirst_Community_Links_Table extends \WP_List_Table {
+
+	public function __construct() {
+		parent::__construct( array(
+			'singular' => 'community-link',
+			'plural'   => 'community-links',
+			'ajax'     => false,
+		) );
+	}
+
+	public function get_columns(): array {
+		return array(
+			'cb'            => '<input type="checkbox" />',
+			'tool_name'     => __( 'Tool', 'aifirstsaas-community' ),
+			'platform'      => __( 'Platform', 'aifirstsaas-community' ),
+			'url'           => __( 'URL', 'aifirstsaas-community' ),
+			'label'         => __( 'Label', 'aifirstsaas-community' ),
+			'last_reviewed' => __( 'Last Reviewed', 'aifirstsaas-community' ),
+		);
+	}
+
+	public function get_sortable_columns(): array {
+		return array(
+			'tool_name'     => array( 'tool_name', false ),
+			'platform'      => array( 'platform', false ),
+			'last_reviewed' => array( 'last_reviewed', true ),
+		);
+	}
+
+	protected function column_cb( $item ): string {
+		return sprintf(
+			'<input type="checkbox" name="link_ids[]" value="%d" />',
+			absint( $item['link_id'] )
+		);
+	}
+
+	protected function column_tool_name( $item ): string {
+		$name = esc_html( $item['tool_name'] ?? __( '(unknown tool)', 'aifirstsaas-community' ) );
+
+		if ( ! empty( $item['tool_post_id'] ) ) {
+			$edit_url = get_edit_post_link( (int) $item['tool_post_id'] );
+			if ( $edit_url ) {
+				$name = '<a href="' . esc_url( $edit_url ) . '">' . $name . '</a>';
+			}
+		}
+
+		$actions = array();
+
+		if ( ! empty( $item['tool_post_id'] ) ) {
+			$edit_url = get_edit_post_link( (int) $item['tool_post_id'] );
+			if ( $edit_url ) {
+				$actions['edit'] = '<a href="' . esc_url( $edit_url ) . '#aifirst-community-links">'
+					. esc_html__( 'Edit', 'aifirstsaas-community' ) . '</a>';
+			}
+		}
+
+		$delete_url = wp_nonce_url(
+			add_query_arg(
+				array(
+					'page'    => 'aifirst-community',
+					'action'  => 'delete',
+					'link_id' => $item['link_id'],
+				),
+				admin_url( 'admin.php' )
+			),
+			'aifirst_community_delete_' . $item['link_id']
+		);
+		$actions['delete'] = '<a href="' . esc_url( $delete_url ) . '" class="submitdelete" onclick="return confirm(\''
+			. esc_js( __( 'Delete this link?', 'aifirstsaas-community' ) ) . '\')">'
+			. esc_html__( 'Delete', 'aifirstsaas-community' ) . '</a>';
+
+		return $name . $this->row_actions( $actions );
+	}
+
+	protected function column_platform( $item ): string {
+		$platform = AIFirst_Community_Platforms::get( $item['platform'] );
+		return $platform ? esc_html( $platform['display_name'] ) : esc_html( $item['platform'] );
+	}
+
+	protected function column_url( $item ): string {
+		$url = esc_url( $item['url'] );
+		$short = esc_html( wp_trim_words( $item['url'], 8, '...' ) );
+		return '<a href="' . $url . '" target="_blank" rel="noopener">' . $short . '</a>';
+	}
+
+	protected function column_label( $item ): string {
+		return esc_html( $item['label'] ?: '—' );
+	}
+
+	protected function column_last_reviewed( $item ): string {
+		if ( empty( $item['last_reviewed'] ) || '0000-00-00' === $item['last_reviewed'] ) {
+			return '<span style="color:#94a3b8;">' . esc_html__( 'Never', 'aifirstsaas-community' ) . '</span>';
+		}
+		return esc_html( date_i18n( get_option( 'date_format' ), strtotime( $item['last_reviewed'] ) ) );
+	}
+
+	protected function get_bulk_actions(): array {
+		return array(
+			'mark_reviewed' => __( 'Mark as reviewed', 'aifirstsaas-community' ),
+			'deactivate'    => __( 'Deactivate', 'aifirstsaas-community' ),
+			'bulk_delete'   => __( 'Delete', 'aifirstsaas-community' ),
+		);
+	}
+
+	public function process_bulk_action(): void {
+		$action = $this->current_action();
+		if ( ! $action ) {
 			return;
 		}
 
-		if ( ! $post || 'aifirst_tool' !== $post->post_type ) {
+		// Single delete action.
+		if ( 'delete' === $action && ! empty( $_GET['link_id'] ) ) {
+			$link_id = absint( $_GET['link_id'] );
+			check_admin_referer( 'aifirst_community_delete_' . $link_id );
+
+			if ( current_user_can( 'edit_posts' ) ) {
+				AIFirst_Community_Query::delete_link( $link_id );
+			}
+
+			wp_safe_redirect( add_query_arg(
+				array( 'page' => 'aifirst-community', 'bulk_msg' => __( 'Link deleted.', 'aifirstsaas-community' ) ),
+				admin_url( 'admin.php' )
+			) );
+			exit;
+		}
+
+		// Bulk actions.
+		if ( empty( $_POST['link_ids'] ) || ! is_array( $_POST['link_ids'] ) ) {
 			return;
 		}
 
-		wp_enqueue_script(
-			'aifirst-community-admin',
-			AIFIRST_COMMUNITY_URL . 'assets/js/admin.js',
-			array(),
-			AIFIRST_COMMUNITY_VERSION,
-			true
+		check_admin_referer( 'bulk-community-links' );
+
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+
+		$ids = array_map( 'absint', $_POST['link_ids'] );
+		$msg = '';
+
+		switch ( $action ) {
+			case 'mark_reviewed':
+				$count = AIFirst_Community_Query::bulk_mark_reviewed( $ids );
+				/* translators: %d: number of links updated */
+				$msg = sprintf( _n( '%d link marked as reviewed.', '%d links marked as reviewed.', $count, 'aifirstsaas-community' ), $count );
+				break;
+
+			case 'deactivate':
+				$count = AIFirst_Community_Query::bulk_deactivate( $ids );
+				/* translators: %d: number of links deactivated */
+				$msg = sprintf( _n( '%d link deactivated.', '%d links deactivated.', $count, 'aifirstsaas-community' ), $count );
+				break;
+
+			case 'bulk_delete':
+				$count = AIFirst_Community_Query::bulk_delete( $ids );
+				/* translators: %d: number of links deleted */
+				$msg = sprintf( _n( '%d link deleted.', '%d links deleted.', $count, 'aifirstsaas-community' ), $count );
+				break;
+		}
+
+		if ( $msg ) {
+			wp_safe_redirect( add_query_arg(
+				array( 'page' => 'aifirst-community', 'bulk_msg' => $msg ),
+				admin_url( 'admin.php' )
+			) );
+			exit;
+		}
+	}
+
+	protected function extra_tablenav( $which ): void {
+		if ( 'top' !== $which ) {
+			return;
+		}
+
+		$platforms = AIFirst_Community_Platforms::get_all();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$current_platform = sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$stale_before = sanitize_text_field( wp_unslash( $_GET['stale_before'] ?? '' ) );
+
+		echo '<div class="alignleft actions">';
+
+		echo '<select name="platform">';
+		echo '<option value="">' . esc_html__( 'All platforms', 'aifirstsaas-community' ) . '</option>';
+		foreach ( $platforms as $slug => $p ) {
+			printf(
+				'<option value="%s" %s>%s</option>',
+				esc_attr( $slug ),
+				selected( $current_platform, $slug, false ),
+				esc_html( $p['display_name'] )
+			);
+		}
+		echo '</select>';
+
+		printf(
+			'<input type="date" name="stale_before" value="%s" placeholder="%s" title="%s" style="vertical-align:middle;" />',
+			esc_attr( $stale_before ),
+			esc_attr__( 'Reviewed before', 'aifirstsaas-community' ),
+			esc_attr__( 'Show links last reviewed before this date', 'aifirstsaas-community' )
 		);
 
-		wp_localize_script(
-			'aifirst-community-admin',
-			'aifirstCommunity',
-			array(
-				'platforms' => AIFirst_Community_Platforms::get_all(),
-				'maxLinks'  => 10,
-				'i18n'      => array(
-					'selectPlatform' => __( 'Select platform', 'aifirstsaas-community' ),
-					'httpsRequired'  => __( 'All community link URLs must use https://', 'aifirstsaas-community' ),
-					'maxReached'     => __( 'Maximum 10 links per tool.', 'aifirstsaas-community' ),
-					'remove'         => __( 'Remove', 'aifirstsaas-community' ),
-				),
-			)
+		submit_button( __( 'Filter', 'aifirstsaas-community' ), '', 'filter_action', false );
+
+		echo '</div>';
+	}
+
+	public function prepare_items(): void {
+		$per_page = 20;
+		$paged    = $this->get_pagenum();
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$args = array(
+			'platform'     => sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) ),
+			'search'       => sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) ),
+			'stale_before' => sanitize_text_field( wp_unslash( $_GET['stale_before'] ?? '' ) ),
+			'orderby'      => sanitize_key( wp_unslash( $_GET['orderby'] ?? 'last_reviewed' ) ),
+			'order'        => sanitize_key( wp_unslash( $_GET['order'] ?? 'DESC' ) ),
+			'per_page'     => $per_page,
+			'offset'       => ( $paged - 1 ) * $per_page,
+		);
+		// phpcs:enable
+
+		$this->items = AIFirst_Community_Query::get_paginated_links( $args );
+		$total       = AIFirst_Community_Query::count_filtered_links( $args );
+
+		$this->set_pagination_args( array(
+			'total_items' => $total,
+			'per_page'    => $per_page,
+			'total_pages' => (int) ceil( $total / $per_page ),
+		) );
+
+		$this->_column_headers = array(
+			$this->get_columns(),
+			array(),
+			$this->get_sortable_columns(),
 		);
 	}
 }

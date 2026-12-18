@@ -220,3 +220,216 @@
 		transform: none;
 	}
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Landing page: /resources/community/                                */
+/* ------------------------------------------------------------------ */
+
+.aifirst-community-landing {
+	font-family: var(--af-font-sans);
+	color: var(--af-color-ink);
+	padding: var(--af-space-8) var(--af-space-4);
+}
+
+.aifirst-community-landing__inner {
+	max-width: 1120px;
+	margin: 0 auto;
+}
+
+
+/* Breadcrumbs -------------------------------------------------------- */
+
+.aifirst-community-breadcrumbs {
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-slate-400);
+	margin-bottom: var(--af-space-6);
+}
+
+.aifirst-community-breadcrumbs a {
+	color: var(--af-color-slate-600);
+	text-decoration: none;
+}
+
+.aifirst-community-breadcrumbs a:hover {
+	color: var(--af-color-brand-primary);
+	text-decoration: underline;
+}
+
+.aifirst-community-breadcrumbs__sep {
+	margin: 0 var(--af-space-2);
+}
+
+
+/* Header ------------------------------------------------------------- */
+
+.aifirst-community-landing__header {
+	margin-bottom: var(--af-space-8);
+}
+
+.aifirst-community-landing__header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--af-color-slate-800);
+	line-height: 1.25;
+	margin: 0 0 var(--af-space-3) 0;
+}
+
+.aifirst-community-landing__intro {
+	font-size: var(--af-text-body);
+	color: var(--af-color-slate-600);
+	line-height: 1.6;
+	max-width: 640px;
+	margin: 0;
+}
+
+.aifirst-community-landing__empty {
+	font-size: var(--af-text-body);
+	color: var(--af-color-slate-400);
+	padding: var(--af-space-8) 0;
+}
+
+
+/* Tool grid ---------------------------------------------------------- */
+
+.aifirst-community-tool-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: var(--af-space-6);
+}
+
+@media (max-width: 639px) {
+	.aifirst-community-tool-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.aifirst-community-landing__header h1 {
+		font-size: 1.5rem;
+	}
+}
+
+
+/* Tool card ---------------------------------------------------------- */
+
+.aifirst-community-tool-card {
+	border: 1px solid var(--af-color-slate-200);
+	border-radius: var(--af-radius-lg);
+	padding: var(--af-space-5);
+	background: var(--af-color-white);
+	transition: box-shadow var(--af-transition-fast);
+}
+
+.aifirst-community-tool-card:hover {
+	box-shadow: var(--af-shadow-md);
+}
+
+.aifirst-community-tool-card__header {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-3);
+	margin-bottom: var(--af-space-4);
+}
+
+.aifirst-community-tool-card__logo {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--af-radius-md);
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.aifirst-community-tool-card__title {
+	font-size: var(--af-text-h3);
+	font-weight: 600;
+	color: var(--af-color-slate-800);
+	line-height: 1.3;
+	margin: 0;
+}
+
+.aifirst-community-tool-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.aifirst-community-tool-card__title a:hover {
+	color: var(--af-color-brand-primary);
+}
+
+
+/* Tool card link list ------------------------------------------------ */
+
+.aifirst-community-tool-card__links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-space-2);
+}
+
+.aifirst-community-tool-card__links li a {
+	display: flex;
+	align-items: center;
+	gap: var(--af-space-2);
+	padding: var(--af-space-2) var(--af-space-3);
+	border-radius: var(--af-radius-md);
+	text-decoration: none;
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-brand-primary);
+	transition: background var(--af-transition-fast);
+}
+
+.aifirst-community-tool-card__links li a:hover {
+	background: var(--af-color-slate-50);
+}
+
+.aifirst-community-tool-card__links li a:focus-visible {
+	outline: 3px solid rgba(37, 99, 235, 0.2);
+	outline-offset: 2px;
+}
+
+.aifirst-community-tool-card__links .platform-icon {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	color: var(--af-color-slate-400);
+	grid-row: auto;
+	align-self: auto;
+}
+
+
+/* Pagination --------------------------------------------------------- */
+
+.aifirst-community-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--af-space-5);
+	margin-top: var(--af-space-8);
+	padding-top: var(--af-space-6);
+	border-top: 1px solid var(--af-color-slate-200);
+	font-size: var(--af-text-body-sm);
+}
+
+.aifirst-community-pagination a {
+	color: var(--af-color-brand-primary);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.aifirst-community-pagination a:hover {
+	text-decoration: underline;
+}
+
+.aifirst-community-pagination__info {
+	color: var(--af-color-slate-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aifirst-community-tool-card {
+		transition: none;
+	}
+	.aifirst-community-tool-card__links li a {
+		transition: none;
+	}
+}

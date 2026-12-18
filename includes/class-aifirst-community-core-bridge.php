@@ -120,4 +120,69 @@ class AIFirst_Community_Core_Bridge {
 	public static function is_core_active(): bool {
 		return self::core_table_exists();
 	}
+
+	/**
+	 * Get the core tool_meta table name (for joins in the query class).
+	 */
+	public static function get_tool_meta_table(): string {
+		global $wpdb;
+		return $wpdb->prefix . 'aifirst_tool_meta';
+	}
+
+	/**
+	 * Get tools that have active community links, with link count.
+	 *
+	 * Used by the /resources/community/ landing page.
+	 *
+	 * @param int $per_page Results per page.
+	 * @param int $offset   Offset for pagination.
+	 * @return array<int, array{tool_id: int, post_id: int, title: string, logo_url: string, link_count: int, latest_reviewed: string}>
+	 */
+	public static function get_tools_with_community_links( int $per_page = 20, int $offset = 0 ): array {
+		global $wpdb;
+
+		if ( ! self::core_table_exists() ) {
+			return array();
+		}
+
+		$core_table      = self::get_tool_meta_table();
+		$community_table = $wpdb->prefix . 'aifirst_community_links';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$results = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT tm.tool_id, tm.post_id, tm.tool_name AS title, tm.logo_url,
+				        COUNT(cl.link_id) AS link_count,
+				        MAX(cl.last_reviewed) AS latest_reviewed
+				 FROM {$community_table} cl
+				 INNER JOIN {$core_table} tm ON cl.tool_id = tm.tool_id
+				 WHERE cl.is_active = 1
+				 GROUP BY cl.tool_id
+				 ORDER BY latest_reviewed DESC
+				 LIMIT %d OFFSET %d",
+				$per_page,
+				$offset
+			),
+			ARRAY_A
+		);
+
+		return $results ?: array();
+	}
+
+	/**
+	 * Count distinct tools that have active community links.
+	 */
+	public static function count_tools_with_community_links(): int {
+		global $wpdb;
+
+		if ( ! self::core_table_exists() ) {
+			return 0;
+		}
+
+		$community_table = $wpdb->prefix . 'aifirst_community_links';
+
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			"SELECT COUNT(DISTINCT tool_id) FROM {$community_table} WHERE is_active = 1"
+		);
+	}
 }

@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIFIRST_COMMUNITY_VERSION', '0.5.0' );
+define( 'AIFIRST_COMMUNITY_VERSION', '0.9.0' );
 define( 'AIFIRST_COMMUNITY_FILE', __FILE__ );
 define( 'AIFIRST_COMMUNITY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIFIRST_COMMUNITY_URL', plugin_dir_url( __FILE__ ) );
@@ -49,6 +49,8 @@ function aifirst_community_init() {
 		dirname( AIFIRST_COMMUNITY_BASENAME ) . '/languages'
 	);
 
+	new AIFirst_Community_Rewrite();
+
 	if ( is_admin() ) {
 		new AIFirst_Community_Admin();
 	}
@@ -56,3 +58,14 @@ function aifirst_community_init() {
 	new AIFirst_Community_Render();
 }
 add_action( 'plugins_loaded', 'aifirst_community_init' );
+
+/**
+ * Flush rewrite rules once after activation.
+ */
+function aifirst_community_maybe_flush_rewrite(): void {
+	if ( get_option( 'aifirst_community_flush_rewrite' ) ) {
+		flush_rewrite_rules();
+		delete_option( 'aifirst_community_flush_rewrite' );
+	}
+}
+add_action( 'init', 'aifirst_community_maybe_flush_rewrite', 99 );
