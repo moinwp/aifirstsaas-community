@@ -1,0 +1,222 @@
+/**
+ * AI First SaaS Community — Public Styles
+ *
+ * Design system tokens declared below. If the core aifirstsaas-directory
+ * plugin already declares these at :root, remove the :root block here to
+ * avoid duplication.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Design system tokens                                               */
+/* ------------------------------------------------------------------ */
+
+:root {
+	/* Colors */
+	--af-color-brand-primary: #2563EB;
+	--af-color-brand-primary-dark: #1D4ED8;
+	--af-color-brand-secondary: #7C3AED;
+	--af-color-ink: #0F172A;
+	--af-color-slate-800: #1E293B;
+	--af-color-slate-600: #475569;
+	--af-color-slate-400: #94A3B8;
+	--af-color-slate-200: #E2E8F0;
+	--af-color-slate-100: #F1F5F9;
+	--af-color-slate-50: #F8FAFC;
+	--af-color-white: #FFFFFF;
+
+	--af-color-success: #10B981;
+	--af-color-success-bg: #D1FAE5;
+	--af-color-warning: #F59E0B;
+	--af-color-warning-bg: #FEF3C7;
+	--af-color-danger: #EF4444;
+	--af-color-danger-bg: #FEE2E2;
+
+	/* Typography */
+	--af-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--af-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--af-text-h2: 1.75rem;
+	--af-text-h3: 1.375rem;
+	--af-text-body: 1rem;
+	--af-text-body-sm: 0.875rem;
+	--af-text-caption: 0.8125rem;
+
+	/* Spacing */
+	--af-space-1: 4px;
+	--af-space-2: 8px;
+	--af-space-3: 12px;
+	--af-space-4: 16px;
+	--af-space-5: 20px;
+	--af-space-6: 24px;
+	--af-space-8: 32px;
+
+	/* Radius */
+	--af-radius-md: 8px;
+	--af-radius-lg: 12px;
+
+	/* Shadows */
+	--af-shadow-md: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+	/* Transitions */
+	--af-transition-fast: 150ms ease;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Community Pulse section                                            */
+/* ------------------------------------------------------------------ */
+
+.aifirst-community-pulse {
+	padding: var(--af-space-8) 0;
+	border-top: 1px solid var(--af-color-slate-200);
+	font-family: var(--af-font-sans);
+}
+
+.aifirst-community-pulse h2 {
+	font-size: var(--af-text-h2);
+	font-weight: 600;
+	color: var(--af-color-slate-800);
+	line-height: 1.3;
+	margin: 0 0 var(--af-space-2) 0;
+}
+
+.aifirst-community-subtitle {
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-slate-600);
+	line-height: 1.5;
+	margin: 0 0 var(--af-space-6) 0;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Link list                                                          */
+/* ------------------------------------------------------------------ */
+
+.aifirst-community-links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: var(--af-space-3);
+}
+
+.aifirst-community-link {
+	margin: 0;
+	padding: 0;
+}
+
+.aifirst-community-link a {
+	display: grid;
+	grid-template-columns: 24px 1fr;
+	grid-template-rows: auto auto;
+	gap: 0 var(--af-space-3);
+	align-items: center;
+	padding: var(--af-space-4);
+	border: 1px solid var(--af-color-slate-200);
+	border-radius: var(--af-radius-lg);
+	text-decoration: none;
+	color: var(--af-color-ink);
+	background: var(--af-color-white);
+	transition:
+		border-color var(--af-transition-fast),
+		box-shadow var(--af-transition-fast),
+		transform var(--af-transition-fast);
+}
+
+.aifirst-community-link a:hover {
+	border-color: var(--af-color-slate-400);
+	box-shadow: var(--af-shadow-md);
+	transform: translateY(-1px);
+}
+
+.aifirst-community-link a:focus-visible {
+	outline: 3px solid rgba(37, 99, 235, 0.2);
+	outline-offset: 2px;
+	border-color: var(--af-color-brand-primary);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Icon                                                               */
+/* ------------------------------------------------------------------ */
+
+.platform-icon {
+	grid-row: 1 / -1;
+	align-self: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+	color: var(--af-color-slate-600);
+}
+
+.platform-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Label + description                                                */
+/* ------------------------------------------------------------------ */
+
+.platform-label {
+	grid-column: 2;
+	font-size: var(--af-text-body);
+	font-weight: 500;
+	color: var(--af-color-brand-primary);
+	line-height: 1.4;
+}
+
+.platform-description {
+	grid-column: 2;
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-slate-600);
+	line-height: 1.4;
+	margin-top: 2px;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Meta line                                                          */
+/* ------------------------------------------------------------------ */
+
+.aifirst-community-meta {
+	font-size: var(--af-text-caption);
+	color: var(--af-color-slate-400);
+	line-height: 1.4;
+	margin: var(--af-space-4) 0 0 0;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Responsive: mobile (<640px)                                        */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 639px) {
+	.aifirst-community-links {
+		grid-template-columns: 1fr;
+	}
+
+	.aifirst-community-pulse h2 {
+		font-size: 1.375rem;
+	}
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+	.aifirst-community-link a {
+		transition: none;
+	}
+
+	.aifirst-community-link a:hover {
+		transform: none;
+	}
+}

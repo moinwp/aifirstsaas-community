@@ -1,0 +1,58 @@
+<?php
+/**
+ * Plugin Name: AI First SaaS Community
+ * Plugin URI:  https://aifirstsaas.com
+ * Description: Community discussion links for AI First SaaS directory tools — curated links to Reddit, GitHub, X/Twitter conversations and more.
+ * Version:     0.5.0
+ * Author:      AI First SaaS
+ * Author URI:  https://aifirstsaas.com
+ * License:     GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: aifirstsaas-community
+ * Domain Path: /languages
+ * Requires at least: 6.4
+ * Requires PHP: 8.1
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'AIFIRST_COMMUNITY_VERSION', '0.5.0' );
+define( 'AIFIRST_COMMUNITY_FILE', __FILE__ );
+define( 'AIFIRST_COMMUNITY_DIR', plugin_dir_path( __FILE__ ) );
+define( 'AIFIRST_COMMUNITY_URL', plugin_dir_url( __FILE__ ) );
+define( 'AIFIRST_COMMUNITY_BASENAME', plugin_basename( __FILE__ ) );
+
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-activator.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-deactivator.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-platforms.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-core-bridge.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-query.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-admin.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-render.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-rewrite.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-importer.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-rest.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/interface-aifirst-community-source.php';
+
+register_activation_hook( __FILE__, array( 'AIFirst_Community_Activator', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'AIFirst_Community_Deactivator', 'deactivate' ) );
+
+/**
+ * Initialize the plugin on plugins_loaded.
+ */
+function aifirst_community_init() {
+	load_plugin_textdomain(
+		'aifirstsaas-community',
+		false,
+		dirname( AIFIRST_COMMUNITY_BASENAME ) . '/languages'
+	);
+
+	if ( is_admin() ) {
+		new AIFirst_Community_Admin();
+	}
+
+	new AIFirst_Community_Render();
+}
+add_action( 'plugins_loaded', 'aifirst_community_init' );
