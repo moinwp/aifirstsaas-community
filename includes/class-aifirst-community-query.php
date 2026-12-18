@@ -130,6 +130,20 @@ class AIFirst_Community_Query {
 	 */
 	public static function clear_tool_cache( int $tool_id ): void {
 		delete_transient( 'aifirst_community_links_' . $tool_id );
+
+		if ( AIFirst_Community_Core_Bridge::core_table_exists() ) {
+			global $wpdb;
+			$core_table = AIFirst_Community_Core_Bridge::get_tool_meta_table();
+			$slug       = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"SELECT tool_slug FROM {$core_table} WHERE tool_id = %d LIMIT 1",
+					$tool_id
+				)
+			);
+			if ( $slug ) {
+				delete_transient( 'aifirst_community_rest_' . $slug );
+			}
+		}
 	}
 
 	/* ------------------------------------------------------------------ */

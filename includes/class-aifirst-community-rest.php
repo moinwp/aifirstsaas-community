@@ -2,7 +2,8 @@
 /**
  * REST API endpoints under /wp-json/aifirst/v1/.
  *
- * Session 3: GET /community/links/{tool_slug}, GET /community/platforms.
+ * GET /community/links/{tool_slug} — returns active links for a tool.
+ * GET /community/platforms         — returns the platform registry.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,5 +11,106 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class AIFirst_Community_REST {
-	// Implemented in Session 3.
+
+	private const NAMESPACE = 'aifirst/v1';
+
+	public function __construct() {
+		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+	}
+
+	public function register_routes(): void {
+		register_rest_route(
+			self::NAMESPACE,
+			'/community/links/(?P<tool_slug>[a-z0-9_-]+)',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_links' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'tool_slug' => array(
+						'required'          => true,
+						'type'              => 'string',
+						'sanitize_callback' => 'sanitize_key',
+						'validate_callback' => function ( $value ) {
+							return preg_match( '/^[a-z0-9_-]+$/', $value );
+						},
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/community/platforms',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_platforms' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+	}
+
+	public function get_links( \WP_REST_Request $request ): \WP_REST_Response {
+		$slug = $request->get_param( 'tool_slug' );
+
+		$cached = get_transient( 'aifirst_community_rest_' . $slug );
+		if ( false !== $cached ) {
+			return new \WP_REST_Response( $cached, 200 );
+		}
+
+		$tool = AIFirst_Community_Core_Bridge::get_tool_by_slug( $slug );
+		if ( ! $tool ) {
+			return new \WP_REST_Response(
+				array( 'code' => 'tool_not_found', 'message' => 'Tool not found.' ),
+				404
+			);
+		}
+
+		$tool_id = (int) $tool['tool_id'];
+		$links   = AIFirst_Community_Query::get_links_for_tool( $tool_id, true );
+
+		$data = array(
+			'tool_slug'     => $slug,
+			'tool_name'     => $tool['title'],
+			'link_count'    => count( $links ),
+			'last_reviewed' => AIFirst_Community_Query::get_latest_review_date( $tool_id ),
+			'links'         => array_map( array( $this, 'format_link' ), $links ),
+		);
+
+		set_transient( 'aifirst_community_rest_' . $slug, $data, HOUR_IN_SECONDS );
+
+		return new \WP_REST_Response( $data, 200 );
+	}
+
+	public function get_platforms( \WP_REST_Request $request ): \WP_REST_Response {
+		$cached = get_transient( 'aifirst_community_platforms_rest' );
+		if ( false !== $cached ) {
+			return new \WP_REST_Response( $cached, 200 );
+		}
+
+		$platforms = AIFirst_Community_Platforms::get_all();
+		$data      = array();
+
+		foreach ( $platforms as $slug => $platform ) {
+			$data[] = array(
+				'slug'          => $slug,
+				'display_name'  => $platform['display_name'],
+				'default_label' => $platform['default_label'],
+				'base_url'      => $platform['base_url'],
+			);
+		}
+
+		set_transient( 'aifirst_community_platforms_rest', $data, HOUR_IN_SECONDS );
+
+		return new \WP_REST_Response( $data, 200 );
+	}
+
+	private function format_link( array $link ): array {
+		return array(
+			'platform'    => $link['platform'],
+			'url'         => $link['url'],
+			'label'       => $link['label'] ?: null,
+			'description' => $link['description'] ?: null,
+		);
+	}
 }

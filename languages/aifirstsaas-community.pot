@@ -2,8 +2,8 @@
 # This file is distributed under the same license as the aifirstsaas-community plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI First SaaS Community 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: AI First SaaS Community 1.0.0\n"
+"Report-Msgid-Bugs-To: https://aifirstsaas.com\n"
 "POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
@@ -14,3 +14,377 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Claude Code\n"
 "X-Domain: aifirstsaas-community\n"
+
+#. Plugin Name of the plugin
+msgid "AI First SaaS Community"
+msgstr ""
+
+#. Description of the plugin
+msgid "Community discussion links for AI First SaaS directory tools — curated links to Reddit, GitHub, X/Twitter conversations and more."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "All Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Settings"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Bulk Import"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Search tools"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community Settings"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Display"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Show Community Discussion section on tool pages"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Section title"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community Discussion"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Leave blank for the default."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Section subtitle"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Where people are talking about this tool"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "When checked, all community link data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Phase 2"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Enable API integrations"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "(Coming soon)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Bulk Import Community Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "CSV Format"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Upload a CSV file with the following columns:"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Example"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Supported platforms"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "CSV file"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Duplicates"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Update existing links (same tool + same URL)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "By default, duplicate links are skipped. Check this to overwrite label and description of existing links."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Import"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community Links Health"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "All community links have been reviewed in the last 90 days."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "%d community link has not been reviewed in 90+ days."
+msgid_plural "%d community links have not been reviewed in 90+ days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "View stale links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Community Discussion Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "The AI First SaaS Directory plugin must be active to manage community links."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Select platform"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "+ Add link"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Maximum 10 links per tool. URLs must use https://."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Label (optional)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Description (optional)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Remove"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tool"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Platform"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "URL"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Label"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Last Reviewed"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "(unknown tool)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Edit"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Delete this link?"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Delete"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Never"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Mark as reviewed"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Deactivate"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Link deleted."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "%d link marked as reviewed."
+msgid_plural "%d links marked as reviewed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "%d link deactivated."
+msgid_plural "%d links deactivated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "%d link deleted."
+msgid_plural "%d links deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "All platforms"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Reviewed before"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Show links last reviewed before this date"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Filter"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "All community link URLs must use https://"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Maximum 10 links per tool."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+msgid "No file uploaded."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+msgid "Invalid upload."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+msgid "Could not open file."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+msgid "Empty CSV file."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Missing required column: %s"
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %d: not enough columns."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %d: missing required value (tool_slug, platform, or url)."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %1$d: invalid platform \"%2$s\"."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %d: URL exceeds 2048 characters."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %1$d: tool \"%2$s\" not found."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php
+#, php-format
+msgid "Row %d: database insert failed."
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Home"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Resources"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated."
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "No community links have been added yet. Check back soon!"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Pagination"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Previous"
+msgstr ""
+
+#: templates/public/community-landing.php
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: templates/public/community-landing.php
+msgid "Next"
+msgstr ""
+
+#: templates/partials/community-section.php
+#, php-format
+msgid "Links curated %s"
+msgstr ""

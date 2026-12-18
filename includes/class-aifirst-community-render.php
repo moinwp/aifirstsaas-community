@@ -62,12 +62,27 @@ class AIFirst_Community_Render {
 			return;
 		}
 
-		$links = AIFirst_Community_Query::get_links_for_tool( $tool_id );
+		$cache_key = 'aifirst_community_links_' . $tool_id;
+		$cached    = get_transient( $cache_key );
+
+		if ( false !== $cached ) {
+			$links         = $cached['links'];
+			$last_reviewed = $cached['last_reviewed'];
+		} else {
+			$links         = AIFirst_Community_Query::get_links_for_tool( $tool_id );
+			$last_reviewed = AIFirst_Community_Query::get_latest_review_date( $tool_id );
+
+			if ( ! empty( $links ) ) {
+				set_transient( $cache_key, array(
+					'links'         => $links,
+					'last_reviewed' => $last_reviewed,
+				), HOUR_IN_SECONDS );
+			}
+		}
+
 		if ( empty( $links ) ) {
 			return;
 		}
-
-		$last_reviewed = AIFirst_Community_Query::get_latest_review_date( $tool_id );
 
 		self::$rendered = true;
 

@@ -203,9 +203,19 @@ class AIFirst_Community_Admin {
 	/* ================================================================== */
 
 	public function render_bulk_import_page(): void {
+		$notice = get_transient( 'aifirst_community_import_notice' );
+		if ( $notice ) {
+			delete_transient( 'aifirst_community_import_notice' );
+		}
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Bulk Import Community Links', 'aifirstsaas-community' ); ?></h1>
+
+			<?php if ( $notice ) : ?>
+				<div class="notice notice-<?php echo esc_attr( $notice['type'] ); ?> is-dismissible">
+					<p><?php echo esc_html( $notice['message'] ); ?></p>
+				</div>
+			<?php endif; ?>
 
 			<div class="card" style="max-width:720px;">
 				<h2><?php esc_html_e( 'CSV Format', 'aifirstsaas-community' ); ?></h2>
@@ -252,10 +262,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 					</tr>
 				</table>
 
-				<?php submit_button( __( 'Import', 'aifirstsaas-community' ), 'primary', 'submit', true, array( 'disabled' => 'disabled' ) ); ?>
-				<p class="description">
-					<?php esc_html_e( 'Import processing will be available in a future update.', 'aifirstsaas-community' ); ?>
-				</p>
+				<?php submit_button( __( 'Import', 'aifirstsaas-community' ) ); ?>
 			</form>
 		</div>
 		<?php
