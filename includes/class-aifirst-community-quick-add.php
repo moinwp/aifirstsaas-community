@@ -411,9 +411,11 @@ class AIFirst_Community_Quick_Add {
 	}
 
 	private function lookup_og_tags( string $url ): ?array {
-		$response = wp_remote_get( $url, array(
-			'timeout'    => 10,
-			'user-agent' => 'AIFirstSaaS-Community/1.0',
+		$response = wp_safe_remote_get( $url, array(
+			'timeout'              => 10,
+			'user-agent'           => 'AIFirstSaaS-Community/1.0',
+			'limit_response_size'  => 500000,
+			'redirection'          => 3,
 		) );
 
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
@@ -421,9 +423,6 @@ class AIFirst_Community_Quick_Add {
 		}
 
 		$body = wp_remote_retrieve_body( $response );
-		if ( strlen( $body ) > 500000 ) {
-			$body = substr( $body, 0, 500000 );
-		}
 
 		$result = array(
 			'title'         => '',
@@ -464,14 +463,20 @@ class AIFirst_Community_Quick_Add {
 	/* ------------------------------------------------------------------ */
 
 	private static function extract_meta( string $html, string $property ): string {
-		$pattern = '/<meta[^>]+(?:property|name)=["\']' . preg_quote( $property, '/' ) . '["\'][^>]+content=["\']([^"\']*)["\'][^>]*>/i';
-		if ( preg_match( $pattern, $html, $matches ) ) {
-			return sanitize_text_field( html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' ) );
+		$prop = preg_quote( $property, '/' );
+
+		// property/name before content.
+		$pattern1 = '/<meta[^>]+(?:property|name)=(["\'])' . $prop . '\1[^>]+content=(["\'])(.*?)\2[^>]*>/is';
+		if ( preg_match( $pattern1, $html, $m ) ) {
+			return sanitize_text_field( html_entity_decode( $m[3], ENT_QUOTES, 'UTF-8' ) );
 		}
-		$pattern2 = '/<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' . preg_quote( $property, '/' ) . '["\'][^>]*>/i';
-		if ( preg_match( $pattern2, $html, $matches ) ) {
-			return sanitize_text_field( html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' ) );
+
+		// content before property/name.
+		$pattern2 = '/<meta[^>]+content=(["\'])(.*?)\1[^>]+(?:property|name)=(["\'])' . $prop . '\3[^>]*>/is';
+		if ( preg_match( $pattern2, $html, $m ) ) {
+			return sanitize_text_field( html_entity_decode( $m[2], ENT_QUOTES, 'UTF-8' ) );
 		}
+
 		return '';
 	}
 

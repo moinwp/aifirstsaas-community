@@ -148,7 +148,11 @@ class AIFirst_Community_Tiers {
 			return null;
 		}
 
-		$response = wp_remote_get( $url, array( 'timeout' => 15 ) );
+		$response = wp_safe_remote_get( $url, array(
+			'timeout'              => 15,
+			'limit_response_size'  => 500000,
+			'redirection'          => 3,
+		) );
 
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
 			return null;
