@@ -535,18 +535,20 @@ class AIFirst_Community_Quick_Add {
 	/* ------------------------------------------------------------------ */
 
 	private static function extract_meta( string $html, string $property ): string {
-		$prop = preg_quote( $property, '/' );
+		$prop      = preg_quote( $property, '#' );
+		$prop_attr = "(?:\"{$prop}\"|'{$prop}')";
+		$val       = "(?:\"([^\"]*)\"|'([^']*)')";
 
 		// property/name before content.
-		$pattern1 = '/<meta[^>]+(?:property|name)=(["\'])' . $prop . '\1[^>]+content=(["\'])(.*?)\2[^>]*>/is';
-		if ( preg_match( $pattern1, $html, $m ) ) {
-			return sanitize_text_field( html_entity_decode( $m[3], ENT_QUOTES, 'UTF-8' ) );
+		if ( preg_match( "#<meta[^>]+(?:property|name)={$prop_attr}[^>]+content={$val}[^>]*>#i", $html, $m ) ) {
+			$raw = ( $m[1] ?? '' ) . ( $m[2] ?? '' );
+			return sanitize_text_field( html_entity_decode( $raw, ENT_QUOTES, 'UTF-8' ) );
 		}
 
 		// content before property/name.
-		$pattern2 = '/<meta[^>]+content=(["\'])(.*?)\1[^>]+(?:property|name)=(["\'])' . $prop . '\3[^>]*>/is';
-		if ( preg_match( $pattern2, $html, $m ) ) {
-			return sanitize_text_field( html_entity_decode( $m[2], ENT_QUOTES, 'UTF-8' ) );
+		if ( preg_match( "#<meta[^>]+content={$val}[^>]+(?:property|name)={$prop_attr}[^>]*>#i", $html, $m ) ) {
+			$raw = ( $m[1] ?? '' ) . ( $m[2] ?? '' );
+			return sanitize_text_field( html_entity_decode( $raw, ENT_QUOTES, 'UTF-8' ) );
 		}
 
 		return '';
