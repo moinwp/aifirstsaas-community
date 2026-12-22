@@ -16,12 +16,17 @@ $delete_data = get_option( 'aifirst_community_delete_data', false );
 if ( $delete_data ) {
 	global $wpdb;
 
-	// Drop plugin tables.
+	// Drop plugin tables (Phase 2 first due to foreign key references, then Phase 1).
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aifirst_community_post_features" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aifirst_community_post_tools" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aifirst_community_sync_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aifirst_community_posts" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aifirst_community_links" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	// Remove options.
 	delete_option( 'aifirst_community_version' );
 	delete_option( 'aifirst_community_settings' );
+	delete_option( 'aifirst_community_feed_settings' );
 	delete_option( 'aifirst_community_delete_data' );
 
 	// Remove transients.

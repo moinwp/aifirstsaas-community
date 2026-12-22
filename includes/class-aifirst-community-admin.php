@@ -115,11 +115,33 @@ class AIFirst_Community_Admin {
 			$delete_data = isset( $_POST['delete_data'] );
 			update_option( 'aifirst_community_delete_data', $delete_data );
 
+			// Save social feed settings.
+			$feed_settings = array(
+				'posts_json_url'    => esc_url_raw( wp_unslash( $_POST['posts_json_url'] ?? '' ) ),
+				'tier_a_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_a_csv_url'] ?? '' ) ),
+				'tier_b_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_b_csv_url'] ?? '' ) ),
+				'tier_c_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_c_csv_url'] ?? '' ) ),
+				'auto_publish'      => sanitize_key( wp_unslash( $_POST['auto_publish'] ?? 'tier_ab' ) ),
+				'feed_window_days'  => absint( $_POST['feed_window_days'] ?? 90 ),
+				'slider_minimum'    => absint( $_POST['slider_minimum'] ?? 4 ),
+				'half_life_hours'   => absint( $_POST['half_life_hours'] ?? 36 ),
+				'tier_a_boost'      => (float) ( $_POST['tier_a_boost'] ?? 1.5 ),
+				'tier_b_boost'      => (float) ( $_POST['tier_b_boost'] ?? 1.0 ),
+				'tier_c_boost'      => (float) ( $_POST['tier_c_boost'] ?? 0.6 ),
+				'mix_cap_platform'  => absint( $_POST['mix_cap_platform'] ?? 3 ),
+				'mix_cap_author'    => absint( $_POST['mix_cap_author'] ?? 2 ),
+				'stale_alert_hours' => absint( $_POST['stale_alert_hours'] ?? 48 ),
+				'blocked_domains'   => sanitize_textarea_field( wp_unslash( $_POST['blocked_domains'] ?? '' ) ),
+				'feature_keywords'  => sanitize_textarea_field( wp_unslash( $_POST['feature_keywords'] ?? '' ) ),
+			);
+			update_option( 'aifirst_community_feed_settings', $feed_settings );
+
 			$saved = true;
 		}
 
-		$settings    = get_option( 'aifirst_community_settings', array() );
-		$delete_data = get_option( 'aifirst_community_delete_data', false );
+		$settings      = get_option( 'aifirst_community_settings', array() );
+		$feed_settings = get_option( 'aifirst_community_feed_settings', array() );
+		$delete_data   = get_option( 'aifirst_community_delete_data', false );
 
 		$show_section     = $settings['show_section'] ?? true;
 		$section_title    = $settings['section_title'] ?? '';
@@ -168,6 +190,157 @@ class AIFirst_Community_Admin {
 								placeholder="<?php esc_attr_e( 'Where people are talking about this tool', 'aifirstsaas-community' ); ?>" />
 						</td>
 					</tr>
+				</table>
+
+				<hr />
+				<h2><?php esc_html_e( 'Social Feed', 'aifirstsaas-community' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron.', 'aifirstsaas-community' ); ?></p>
+
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row">
+							<label for="posts_json_url"><?php esc_html_e( 'posts.json URL', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="url" id="posts_json_url" name="posts_json_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['posts_json_url'] ?? '' ); ?>"
+								placeholder="https://raw.githubusercontent.com/..." />
+							<p class="description"><?php esc_html_e( 'Public URL to the collector-generated posts.json file.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Tier CSV URLs', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label for="tier_a_csv_url"><?php esc_html_e( 'Tier A', 'aifirstsaas-community' ); ?></label><br />
+							<input type="url" id="tier_a_csv_url" name="tier_a_csv_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['tier_a_csv_url'] ?? '' ); ?>"
+								placeholder="https://..." /><br /><br />
+							<label for="tier_b_csv_url"><?php esc_html_e( 'Tier B', 'aifirstsaas-community' ); ?></label><br />
+							<input type="url" id="tier_b_csv_url" name="tier_b_csv_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['tier_b_csv_url'] ?? '' ); ?>"
+								placeholder="https://..." /><br /><br />
+							<label for="tier_c_csv_url"><?php esc_html_e( 'Tier C', 'aifirstsaas-community' ); ?></label><br />
+							<input type="url" id="tier_c_csv_url" name="tier_c_csv_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['tier_c_csv_url'] ?? '' ); ?>"
+								placeholder="https://..." />
+							<p class="description"><?php esc_html_e( 'CSV files mapping author handles to tiers (A, B, C). One handle per line: handle,tier', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="auto_publish"><?php esc_html_e( 'Auto-publish policy', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<?php $auto_publish = $feed_settings['auto_publish'] ?? 'tier_ab'; ?>
+							<select id="auto_publish" name="auto_publish">
+								<option value="all" <?php selected( $auto_publish, 'all' ); ?>><?php esc_html_e( 'All posts', 'aifirstsaas-community' ); ?></option>
+								<option value="tier_ab" <?php selected( $auto_publish, 'tier_ab' ); ?>><?php esc_html_e( 'Tier A + B only', 'aifirstsaas-community' ); ?></option>
+								<option value="tier_a" <?php selected( $auto_publish, 'tier_a' ); ?>><?php esc_html_e( 'Tier A only', 'aifirstsaas-community' ); ?></option>
+								<option value="none" <?php selected( $auto_publish, 'none' ); ?>><?php esc_html_e( 'None (manual review)', 'aifirstsaas-community' ); ?></option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="feed_window_days"><?php esc_html_e( 'Feed window (days)', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="number" id="feed_window_days" name="feed_window_days" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['feed_window_days'] ?? 90 ); ?>" min="7" max="365" />
+							<p class="description"><?php esc_html_e( 'Only show posts from the last N days on the public feed.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="slider_minimum"><?php esc_html_e( 'Slider minimum', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="number" id="slider_minimum" name="slider_minimum" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['slider_minimum'] ?? 4 ); ?>" min="1" max="20" />
+							<p class="description"><?php esc_html_e( 'Minimum published posts to show the slider shortcode.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Ranking', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label for="half_life_hours"><?php esc_html_e( 'Half-life (hours)', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="half_life_hours" name="half_life_hours" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['half_life_hours'] ?? 36 ); ?>" min="1" max="168" /><br /><br />
+							<label for="tier_a_boost"><?php esc_html_e( 'Tier A boost', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="tier_a_boost" name="tier_a_boost" class="small-text" step="0.1"
+								value="<?php echo esc_attr( $feed_settings['tier_a_boost'] ?? 1.5 ); ?>" min="0.1" max="10" />
+							<label for="tier_b_boost"><?php esc_html_e( 'Tier B boost', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="tier_b_boost" name="tier_b_boost" class="small-text" step="0.1"
+								value="<?php echo esc_attr( $feed_settings['tier_b_boost'] ?? 1.0 ); ?>" min="0.1" max="10" />
+							<label for="tier_c_boost"><?php esc_html_e( 'Tier C boost', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="tier_c_boost" name="tier_c_boost" class="small-text" step="0.1"
+								value="<?php echo esc_attr( $feed_settings['tier_c_boost'] ?? 0.6 ); ?>" min="0.1" max="10" />
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Mix caps', 'aifirstsaas-community' ); ?></th>
+						<td>
+							<label for="mix_cap_platform"><?php esc_html_e( 'Per platform', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="mix_cap_platform" name="mix_cap_platform" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['mix_cap_platform'] ?? 3 ); ?>" min="1" max="20" />
+							<label for="mix_cap_author"><?php esc_html_e( 'Per author', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="mix_cap_author" name="mix_cap_author" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['mix_cap_author'] ?? 2 ); ?>" min="1" max="10" />
+							<p class="description"><?php esc_html_e( 'Maximum posts from same platform/author in first 10 results.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="stale_alert_hours"><?php esc_html_e( 'Stale alert (hours)', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="number" id="stale_alert_hours" name="stale_alert_hours" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['stale_alert_hours'] ?? 48 ); ?>" min="1" max="720" />
+							<p class="description"><?php esc_html_e( 'Show admin notice when no new posts for this many hours.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="blocked_domains"><?php esc_html_e( 'Blocked domains', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<textarea id="blocked_domains" name="blocked_domains" rows="4" class="large-text"><?php echo esc_textarea( $feed_settings['blocked_domains'] ?? '' ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'One domain per line. producthunt.com is always blocked. Posts from these domains are rejected everywhere.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="feature_keywords"><?php esc_html_e( 'AI feature keyword map', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<textarea id="feature_keywords" name="feature_keywords" rows="6" class="large-text"><?php echo esc_textarea( $feed_settings['feature_keywords'] ?? '' ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'keyword|Feature Name — one per line. Used by the importer to auto-tag posts with AI features.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+				</table>
+
+				<hr />
+				<h2><?php esc_html_e( 'Bookmarklet', 'aifirstsaas-community' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Drag this to your bookmarks bar. Click it on any page to Quick Add that URL as a social post.', 'aifirstsaas-community' ); ?></p>
+				<?php
+				$bookmarklet_url = add_query_arg(
+					array( 'page' => 'aifirst-community-add-post' ),
+					admin_url( 'admin.php' )
+				);
+				$bookmarklet_js = "javascript:void(window.open('" . esc_js( $bookmarklet_url ) . "&url='+encodeURIComponent(location.href)))";
+				?>
+				<p>
+					<a href="<?php echo $bookmarklet_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JS bookmarklet ?>"
+						class="button button-secondary"
+						onclick="alert('<?php echo esc_js( __( 'Drag this button to your bookmarks bar!', 'aifirstsaas-community' ) ); ?>');return false;"
+						title="<?php esc_attr_e( 'Drag to bookmarks bar', 'aifirstsaas-community' ); ?>">
+						&#128278; <?php esc_html_e( 'Add to AI First Community', 'aifirstsaas-community' ); ?>
+					</a>
+				</p>
+
+				<hr />
+				<h2><?php esc_html_e( 'Data', 'aifirstsaas-community' ); ?></h2>
+				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Uninstall', 'aifirstsaas-community' ); ?></th>
 						<td>
@@ -176,18 +349,8 @@ class AIFirst_Community_Admin {
 								<?php esc_html_e( 'Delete plugin data on uninstall', 'aifirstsaas-community' ); ?>
 							</label>
 							<p class="description">
-								<?php esc_html_e( 'When checked, all community link data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved).', 'aifirstsaas-community' ); ?>
+								<?php esc_html_e( 'When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved).', 'aifirstsaas-community' ); ?>
 							</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Phase 2', 'aifirstsaas-community' ); ?></th>
-						<td>
-							<label style="opacity:0.5;cursor:not-allowed;">
-								<input type="checkbox" disabled />
-								<?php esc_html_e( 'Enable API integrations', 'aifirstsaas-community' ); ?>
-								<span class="description"><?php esc_html_e( '(Coming soon)', 'aifirstsaas-community' ); ?></span>
-							</label>
 						</td>
 					</tr>
 				</table>

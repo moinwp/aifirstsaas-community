@@ -55,11 +55,35 @@ class AIFirst_Community_Platforms {
 				'default_label' => __( 'YouTube', 'aifirstsaas-community' ),
 				'icon_file'     => 'youtube.svg',
 			),
-			'discord'  => array(
+			'discord'    => array(
 				'slug'          => 'discord',
 				'display_name'  => __( 'Discord', 'aifirstsaas-community' ),
 				'default_label' => __( 'Discord community', 'aifirstsaas-community' ),
 				'icon_file'     => 'discord.svg',
+			),
+			'hackernews' => array(
+				'slug'          => 'hackernews',
+				'display_name'  => __( 'Hacker News', 'aifirstsaas-community' ),
+				'default_label' => __( 'Hacker News discussion', 'aifirstsaas-community' ),
+				'icon_file'     => 'hackernews.svg',
+			),
+			'bluesky'    => array(
+				'slug'          => 'bluesky',
+				'display_name'  => __( 'Bluesky', 'aifirstsaas-community' ),
+				'default_label' => __( 'Bluesky', 'aifirstsaas-community' ),
+				'icon_file'     => 'bluesky.svg',
+			),
+			'devto'      => array(
+				'slug'          => 'devto',
+				'display_name'  => __( 'Dev.to', 'aifirstsaas-community' ),
+				'default_label' => __( 'Dev.to article', 'aifirstsaas-community' ),
+				'icon_file'     => 'devto.svg',
+			),
+			'web'        => array(
+				'slug'          => 'web',
+				'display_name'  => __( 'Web', 'aifirstsaas-community' ),
+				'default_label' => __( 'Web link', 'aifirstsaas-community' ),
+				'icon_file'     => 'web.svg',
 			),
 		);
 

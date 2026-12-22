@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the aifirstsaas-community plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI First SaaS Community 1.0.0\n"
+"Project-Id-Version: AI First SaaS Community 1.1.0\n"
 "Report-Msgid-Bugs-To: https://aifirstsaas.com\n"
 "POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -96,15 +96,163 @@ msgid "When checked, all community link data will be permanently deleted when th
 msgstr ""
 
 #: includes/class-aifirst-community-admin.php
-msgid "Phase 2"
+msgid "Social Feed"
 msgstr ""
 
 #: includes/class-aifirst-community-admin.php
-msgid "Enable API integrations"
+msgid "Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron."
 msgstr ""
 
 #: includes/class-aifirst-community-admin.php
-msgid "(Coming soon)"
+msgid "posts.json URL"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Public URL to the collector-generated posts.json file."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier CSV URLs"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier A"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier B"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier C"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "CSV files mapping author handles to tiers (A, B, C). One handle per line: handle,tier"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Auto-publish policy"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "All posts"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier A + B only"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier A only"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "None (manual review)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Feed window (days)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Only show posts from the last N days on the public feed."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Slider minimum"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Minimum published posts to show the slider shortcode."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Ranking"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Half-life (hours)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier A boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier B boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Tier C boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Mix caps"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Per platform"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Per author"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Maximum posts from same platform/author in first 10 results."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Stale alert (hours)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Show admin notice when no new posts for this many hours."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Blocked domains"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "One domain per line. producthunt.com is always blocked. Posts from these domains are rejected everywhere."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "AI feature keyword map"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "keyword|Feature Name — one per line. Used by the importer to auto-tag posts with AI features."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Bookmarklet"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Drag this to your bookmarks bar. Click it on any page to Quick Add that URL as a social post."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Drag this button to your bookmarks bar!"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Drag to bookmarks bar"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Add to AI First Community"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "Data"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php
+msgid "When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
 msgstr ""
 
 #: includes/class-aifirst-community-admin.php
@@ -387,4 +535,257 @@ msgstr ""
 #: templates/partials/community-section.php
 #, php-format
 msgid "Links curated %s"
+msgstr ""
+
+#. Phase 2 — Platforms
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Hacker News"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Hacker News discussion"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Bluesky"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Dev.to"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Dev.to article"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Web"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php
+msgid "Web link"
+msgstr ""
+
+#. Phase 2 — Social Posts Admin
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Social Posts"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Add Social Post"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Paste any post URL (X, Reddit, YouTube, HN, Bluesky, Dev.to, LinkedIn...)"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Add"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "All"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Published"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Pending"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Hidden"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Duplicate"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Search posts"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Paste the URL of any social post and it will be added with details filled in automatically."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Post URL"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Add Post"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Title"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Author"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Posted"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Engagement"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Rank"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Source"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Pinned"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Delete this post?"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Approve"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Hide"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Manual"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Collector"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Reject"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Pin"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Unpin"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Post deleted."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Post approved."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "Post hidden."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post approved."
+msgid_plural "%d posts approved."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post rejected."
+msgid_plural "%d posts rejected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post hidden."
+msgid_plural "%d posts hidden."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post pinned."
+msgid_plural "%d posts pinned."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post unpinned."
+msgid_plural "%d posts unpinned."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+#, php-format
+msgid "%d post deleted."
+msgid_plural "%d posts deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php
+msgid "All sources"
+msgstr ""
+
+#. Phase 2 — Quick Add
+
+#: includes/class-aifirst-community-quick-add.php
+msgid "Please enter a URL."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php
+#, php-format
+msgid "Post added: %s"
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php
+msgid "URL must use https://."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php
+msgid "URL exceeds 2048 characters."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php
+msgid "This domain is blocked."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php
+msgid "Could not save the post."
+msgstr ""
+
+#. Phase 2 — Social Card
+
+#: templates/partials/social-card.php
+msgid "(untitled)"
+msgstr ""
+
+#: templates/partials/social-card.php
+#, php-format
+msgid "%s comments"
+msgstr ""
+
+#: templates/partials/social-card.php
+#, php-format
+msgid "%s ago"
 msgstr ""
