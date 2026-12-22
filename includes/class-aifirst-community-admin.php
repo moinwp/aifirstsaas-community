@@ -319,7 +319,7 @@ class AIFirst_Community_Admin {
 								value="<?php echo esc_attr( $feed_settings['stale_alert_hours'] ?? 36 ); ?>" min="1" max="720" />
 							<br />
 							<label>
-								<input type="checkbox" name="stale_email" value="1" <?php checked( $feed_settings['stale_email'] ?? false ); ?> />
+								<input type="checkbox" name="stale_email" value="1" <?php checked( $feed_settings['stale_email'] ?? true ); ?> />
 								<?php esc_html_e( 'Email the site admin when the feed goes stale (one email per stale period)', 'aifirstsaas-community' ); ?>
 							</label>
 						</td>
@@ -432,7 +432,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 				<h3><?php esc_html_e( 'Supported platforms', 'aifirstsaas-community' ); ?></h3>
 				<p>
 					<?php
-					$platforms = AIFirst_Community_Platforms::get_all();
+					$platforms = AIFirst_Community_Platforms::get_phase1();
 					echo esc_html( implode( ', ', array_keys( $platforms ) ) );
 					?>
 				</p>
@@ -548,7 +548,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 
 		$tool_id   = AIFirst_Community_Core_Bridge::get_tool_id( $post->ID );
 		$links     = array();
-		$platforms = AIFirst_Community_Platforms::get_all();
+		$platforms = AIFirst_Community_Platforms::get_phase1();
 
 		if ( $tool_id ) {
 			$links = AIFirst_Community_Query::get_links_for_tool( $tool_id, false );
@@ -681,7 +681,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 				continue;
 			}
 
-			if ( ! AIFirst_Community_Platforms::is_valid( $platform ) ) {
+			if ( ! AIFirst_Community_Platforms::is_phase1_valid( $platform ) ) {
 				continue;
 			}
 
@@ -735,7 +735,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 				'aifirst-community-admin',
 				'aifirstCommunity',
 				array(
-					'platforms' => AIFirst_Community_Platforms::get_all(),
+					'platforms' => AIFirst_Community_Platforms::get_phase1(),
 					'maxLinks'  => 10,
 					'i18n'      => array(
 						'selectPlatform' => __( 'Select platform', 'aifirstsaas-community' ),

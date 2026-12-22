@@ -109,6 +109,25 @@ class AIFirst_Community_Platforms {
 	}
 
 	/**
+	 * Phase 1 platform slugs (community discussion links + bulk import + meta box).
+	 */
+	private static array $phase1_slugs = array( 'reddit', 'github', 'x', 'linkedin', 'youtube', 'discord' );
+
+	/**
+	 * Get only the original Phase 1 platforms.
+	 */
+	public static function get_phase1(): array {
+		return array_intersect_key( self::get_all(), array_flip( self::$phase1_slugs ) );
+	}
+
+	/**
+	 * Check if a slug is a valid Phase 1 platform.
+	 */
+	public static function is_phase1_valid( string $slug ): bool {
+		return in_array( $slug, self::$phase1_slugs, true );
+	}
+
+	/**
 	 * Get the default label for a platform.
 	 */
 	public static function get_default_label( string $slug ): string {

@@ -12,6 +12,19 @@ class AIFirst_Community_Posts_Admin {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
 		add_action( 'admin_init', array( $this, 'handle_edit_save' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
+	}
+
+	public function enqueue_admin_styles( string $hook ): void {
+		if ( false === strpos( $hook, 'aifirst-community' ) ) {
+			return;
+		}
+		wp_enqueue_style(
+			'aifirst-community-public',
+			AIFIRST_COMMUNITY_URL . 'assets/css/public.css',
+			array(),
+			AIFIRST_COMMUNITY_VERSION
+		);
 	}
 
 	public function register_menus(): void {
@@ -43,9 +56,16 @@ class AIFirst_Community_Posts_Admin {
 		$action = sanitize_key( wp_unslash( $_GET['action'] ?? '' ) );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$post_id = absint( $_GET['post_id'] ?? 0 );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$view = sanitize_key( wp_unslash( $_GET['view'] ?? '' ) );
 
 		if ( 'edit' === $action && $post_id ) {
 			$this->render_edit_page( $post_id );
+			return;
+		}
+
+		if ( 'preview' === $view ) {
+			$this->render_preview_page( $post_id );
 			return;
 		}
 
@@ -73,15 +93,40 @@ class AIFirst_Community_Posts_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$bulk_msg = sanitize_text_field( wp_unslash( $_GET['bulk_msg'] ?? '' ) );
 
+		$preview_url = add_query_arg( array( 'page' => 'aifirst-community-posts', 'view' => 'preview' ), admin_url( 'admin.php' ) );
+
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Social Posts', 'aifirstsaas-community' ) . '</h1>';
+		printf(
+			'<h1>%s <a href="%s" class="page-title-action">%s</a></h1>',
+			esc_html__( 'Social Posts', 'aifirstsaas-community' ),
+			esc_url( $preview_url ),
+			esc_html__( 'Card Preview', 'aifirstsaas-community' )
+		);
 
 		if ( $notice ) {
 			printf(
-				'<div class="notice notice-%s is-dismissible"><p>%s</p></div>',
+				'<div class="notice notice-%s is-dismissible"><p>%s',
 				esc_attr( $notice['type'] ),
 				esc_html( $notice['message'] )
 			);
+			if ( ! empty( $notice['post_id'] ) ) {
+				$edit_url = add_query_arg(
+					array( 'page' => 'aifirst-community-posts', 'action' => 'edit', 'post_id' => $notice['post_id'] ),
+					admin_url( 'admin.php' )
+				);
+				printf( ' <a href="%s">%s</a>', esc_url( $edit_url ), esc_html__( 'Edit', 'aifirstsaas-community' ) );
+			}
+			echo '</p>';
+			if ( 'success' === $notice['type'] && ! empty( $notice['post_id'] ) ) {
+				$post = AIFirst_Community_Posts_Query::get_by_id( (int) $notice['post_id'] );
+				if ( $post ) {
+					$heading_level = 'h4';
+					echo '<div style="max-width:400px;margin:12px 0;">';
+					include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
+					echo '</div>';
+				}
+			}
+			echo '</div>';
 		}
 		if ( $bulk_msg ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $bulk_msg ) . '</p></div>';
@@ -154,6 +199,59 @@ class AIFirst_Community_Posts_Admin {
 		echo implode( ' | ', $items );
 		echo '</ul>';
 		echo '<br class="clear" />';
+	}
+
+	/* ================================================================== */
+	/* Card Preview page                                                  */
+	/* ================================================================== */
+
+	private function render_preview_page( int $single_post_id = 0 ): void {
+		$list_url = add_query_arg( 'page', 'aifirst-community-posts', admin_url( 'admin.php' ) );
+
+		echo '<div class="wrap">';
+		printf(
+			'<h1>%s <a href="%s" class="page-title-action">%s</a></h1>',
+			esc_html__( 'Card Preview', 'aifirstsaas-community' ),
+			esc_url( $list_url ),
+			esc_html__( 'Back to list', 'aifirstsaas-community' )
+		);
+
+		if ( $single_post_id ) {
+			$post = AIFirst_Community_Posts_Query::get_by_id( $single_post_id );
+			if ( ! $post ) {
+				echo '<div class="notice notice-error"><p>' . esc_html__( 'Post not found.', 'aifirstsaas-community' ) . '</p></div>';
+				echo '</div>';
+				return;
+			}
+			$heading_level = 'h3';
+			echo '<div style="max-width:400px;margin:20px 0;">';
+			include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
+			echo '</div>';
+			echo '</div>';
+			return;
+		}
+
+		$posts = AIFirst_Community_Posts_Query::get_paginated( array(
+			'status'   => 'published',
+			'orderby'  => 'posted_at',
+			'order'    => 'DESC',
+			'per_page' => 12,
+			'offset'   => 0,
+		) );
+
+		if ( empty( $posts ) ) {
+			echo '<p>' . esc_html__( 'No published posts yet.', 'aifirstsaas-community' ) . '</p>';
+			echo '</div>';
+			return;
+		}
+
+		echo '<div class="aifirst-social-card-grid" style="margin-top:20px;">';
+		$heading_level = 'h3';
+		foreach ( $posts as $post ) {
+			include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
+		}
+		echo '</div>';
+		echo '</div>';
 	}
 
 	/* ================================================================== */
@@ -411,7 +509,17 @@ class AIFirst_Community_Posts_Admin {
 				);
 				printf( ' <a href="%s">%s</a>', esc_url( $edit_url ), esc_html__( 'Edit', 'aifirstsaas-community' ) );
 			}
-			echo '</p></div>';
+			echo '</p>';
+			if ( 'success' === $notice['type'] && ! empty( $notice['post_id'] ) ) {
+				$post = AIFirst_Community_Posts_Query::get_by_id( (int) $notice['post_id'] );
+				if ( $post ) {
+					$heading_level = 'h4';
+					echo '<div style="max-width:400px;margin:12px 0;">';
+					include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
+					echo '</div>';
+				}
+			}
+			echo '</div>';
 		}
 
 		echo '<div class="card" style="max-width:720px;padding:20px;">';
@@ -507,6 +615,13 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 			admin_url( 'admin.php' )
 		);
 		$actions['edit'] = '<a href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Edit', 'aifirstsaas-community' ) . '</a>';
+
+		// Preview link.
+		$preview_url = add_query_arg(
+			array( 'page' => 'aifirst-community-posts', 'view' => 'preview', 'post_id' => $item['post_id'] ),
+			admin_url( 'admin.php' )
+		);
+		$actions['preview'] = '<a href="' . esc_url( $preview_url ) . '">' . esc_html__( 'Preview', 'aifirstsaas-community' ) . '</a>';
 
 		// Delete link.
 		$delete_url = wp_nonce_url(

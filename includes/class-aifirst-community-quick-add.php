@@ -92,6 +92,12 @@ class AIFirst_Community_Quick_Add {
 		}
 
 		$platform  = self::detect_platform( $canonical );
+
+		$url_error = self::validate_post_url( $canonical, $platform );
+		if ( $url_error ) {
+			return new \WP_Error( 'invalid_post_url', $url_error );
+		}
+
 		$site_name = null;
 		$details   = $this->lookup_details( $canonical, $platform );
 
@@ -338,6 +344,16 @@ class AIFirst_Community_Quick_Add {
 			}
 		}
 
+		if ( 'x' === $platform && ! empty( $data['html'] ) ) {
+			if ( preg_match_all( '/<a[^>]+href="[^"]*(?:twitter\.com|x\.com)[^"]*"[^>]*>([^<]+)<\/a>/i', $data['html'], $date_matches ) ) {
+				$date_text   = end( $date_matches[1] );
+				$parsed_date = strtotime( trim( $date_text ) );
+				if ( $parsed_date && $parsed_date < time() ) {
+					$result['posted_at'] = gmdate( 'Y-m-d H:i:s', $parsed_date );
+				}
+			}
+		}
+
 		return $result;
 	}
 
@@ -459,6 +475,62 @@ class AIFirst_Community_Quick_Add {
 	}
 
 	/* ------------------------------------------------------------------ */
+	/* Post URL validation                                                */
+	/* ------------------------------------------------------------------ */
+
+	private static function validate_post_url( string $url, string $platform ): ?string {
+		$path  = wp_parse_url( $url, PHP_URL_PATH ) ?: '';
+		$query = wp_parse_url( $url, PHP_URL_QUERY ) ?: '';
+
+		switch ( $platform ) {
+			case 'x':
+				if ( ! preg_match( '~^/[^/]+/status/\d+~', $path ) ) {
+					return __( 'X/Twitter URL must be a post (e.g. x.com/user/status/123).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'reddit':
+				if ( ! preg_match( '~^/r/[^/]+/comments/~', $path ) ) {
+					return __( 'Reddit URL must be a post (e.g. reddit.com/r/sub/comments/id/...).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'youtube':
+				if ( ! str_contains( $query, 'v=' ) && ! preg_match( '~^/shorts/[^/]+~', $path ) ) {
+					return __( 'YouTube URL must be a video (watch?v=, youtu.be/id, or /shorts/id).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'bluesky':
+				if ( ! preg_match( '~^/profile/[^/]+/post/[^/]+~', $path ) ) {
+					return __( 'Bluesky URL must be a post (e.g. bsky.app/profile/handle/post/id).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'hackernews':
+				if ( ! str_contains( $query, 'id=' ) ) {
+					return __( 'Hacker News URL must be an item (e.g. news.ycombinator.com/item?id=123).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'linkedin':
+				if ( ! preg_match( '~(/posts/|/feed/update/)~', $path ) ) {
+					return __( 'LinkedIn URL must be a post (/posts/... or /feed/update/...).', 'aifirstsaas-community' );
+				}
+				break;
+
+			case 'devto':
+				$segments = array_filter( explode( '/', trim( $path, '/' ) ) );
+				if ( count( $segments ) < 2 ) {
+					return __( 'Dev.to URL must be an article (e.g. dev.to/user/article-slug).', 'aifirstsaas-community' );
+				}
+				break;
+		}
+
+		return null;
+	}
+
+	/* ------------------------------------------------------------------ */
 	/* Helpers                                                            */
 	/* ------------------------------------------------------------------ */
 
@@ -491,14 +563,22 @@ class AIFirst_Community_Quick_Add {
 	}
 
 	private static function first_sentence( string $text, int $max_length ): string {
-		$end = mb_strpos( $text, '. ' );
-		if ( false !== $end && $end < $max_length ) {
-			return mb_substr( $text, 0, $end + 1 );
+		$text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+
+		$lines = explode( "\n", $text, 2 );
+		$text  = trim( $lines[0] );
+
+		if ( preg_match( '/^(.*?[.!?])(?:\s|$)/su', $text, $m ) ) {
+			if ( mb_strlen( $m[1] ) <= $max_length ) {
+				return $m[1];
+			}
 		}
+
 		if ( mb_strlen( $text ) <= $max_length ) {
 			return $text;
 		}
+
 		$cut = mb_strrpos( mb_substr( $text, 0, $max_length ), ' ' );
-		return mb_substr( $text, 0, $cut ?: $max_length ) . '...';
+		return trim( mb_substr( $text, 0, $cut ?: $max_length ) ) . "\u{2026}";
 	}
 }

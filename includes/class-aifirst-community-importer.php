@@ -137,7 +137,7 @@ class AIFirst_Community_Importer {
 				continue;
 			}
 
-			if ( ! AIFirst_Community_Platforms::is_valid( $platform ) ) {
+			if ( ! AIFirst_Community_Platforms::is_phase1_valid( $platform ) ) {
 				$result['errors']++;
 				$result['error_details'][] = sprintf(
 					/* translators: 1: row number, 2: platform value */
