@@ -28,6 +28,8 @@ if ( $delete_data ) {
 	delete_option( 'aifirst_community_settings' );
 	delete_option( 'aifirst_community_feed_settings' );
 	delete_option( 'aifirst_community_delete_data' );
+	delete_option( 'aifirst_community_tier_people_cache' );
+	delete_option( 'aifirst_community_tier_companies_cache' );
 
 	// Remove transients.
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery

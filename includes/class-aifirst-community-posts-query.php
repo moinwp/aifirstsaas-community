@@ -126,41 +126,73 @@ class AIFirst_Community_Posts_Query {
 	 *     @type int    $offset   Pagination offset.
 	 * }
 	 */
-	public static function get_paginated( array $args ): array {
+	private static function build_where( array $args ): array {
 		global $wpdb;
 
-		$table  = self::table();
 		$where  = array( '1=1' );
 		$values = array();
+		$joins  = '';
 
 		if ( ! empty( $args['status'] ) ) {
-			$where[]  = 'status = %s';
-			$values[] = $args['status'];
+			if ( 'needs_detail' === $args['status'] ) {
+				$where[] = "status = 'pending' AND (title = '' OR title IS NULL)";
+			} else {
+				$where[]  = 'p.status = %s';
+				$values[] = $args['status'];
+			}
 		}
 
 		if ( ! empty( $args['platform'] ) ) {
-			$where[]  = 'platform = %s';
+			$where[]  = 'p.platform = %s';
 			$values[] = $args['platform'];
 		}
 
 		if ( ! empty( $args['source'] ) ) {
-			$where[]  = 'source_type = %s';
+			$where[]  = 'p.source_type = %s';
 			$values[] = $args['source'];
 		}
 
 		if ( ! empty( $args['tier'] ) ) {
-			$where[]  = 'author_tier = %s';
-			$values[] = $args['tier'];
+			$where[]  = 'p.author_tier = %s';
+			$values[] = strtoupper( $args['tier'] );
+		}
+
+		if ( ! empty( $args['feature'] ) ) {
+			$feat_table = $wpdb->prefix . 'aifirst_community_post_features';
+			$joins     .= " INNER JOIN {$feat_table} pf ON p.post_id = pf.post_id";
+			$where[]    = 'pf.term_id = %d';
+			$values[]   = (int) $args['feature'];
+		}
+
+		if ( ! empty( $args['date_from'] ) ) {
+			$where[]  = 'p.posted_at >= %s';
+			$values[] = sanitize_text_field( $args['date_from'] ) . ' 00:00:00';
+		}
+
+		if ( ! empty( $args['date_to'] ) ) {
+			$where[]  = 'p.posted_at <= %s';
+			$values[] = sanitize_text_field( $args['date_to'] ) . ' 23:59:59';
 		}
 
 		if ( ! empty( $args['search'] ) ) {
 			$like     = '%' . $wpdb->esc_like( $args['search'] ) . '%';
-			$where[]  = '(title LIKE %s OR author_name LIKE %s)';
+			$where[]  = '(p.title LIKE %s OR p.author_name LIKE %s)';
 			$values[] = $like;
 			$values[] = $like;
 		}
 
-		$where_sql = implode( ' AND ', $where );
+		return array(
+			'where'  => implode( ' AND ', $where ),
+			'values' => $values,
+			'joins'  => $joins,
+		);
+	}
+
+	public static function get_paginated( array $args ): array {
+		global $wpdb;
+
+		$table = self::table();
+		$built = self::build_where( $args );
 
 		$allowed = array( 'posted_at', 'rank_score', 'platform', 'author_tier', 'created_at', 'title' );
 		$orderby = in_array( $args['orderby'] ?? '', $allowed, true ) ? $args['orderby'] : 'posted_at';
@@ -169,15 +201,15 @@ class AIFirst_Community_Posts_Query {
 		$per_page = (int) ( $args['per_page'] ?? 20 );
 		$offset   = (int) ( $args['offset'] ?? 0 );
 
+		$values   = $built['values'];
 		$values[] = $per_page;
 		$values[] = $offset;
 
+		$sql = "SELECT p.* FROM {$table} p {$built['joins']} WHERE {$built['where']} ORDER BY p.{$orderby} {$order} LIMIT %d OFFSET %d";
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE {$where_sql} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d",
-				...$values
-			),
+			empty( $values ) ? $sql : $wpdb->prepare( $sql, ...$values ),
 			ARRAY_A
 		);
 
@@ -187,46 +219,18 @@ class AIFirst_Community_Posts_Query {
 	public static function count_filtered( array $args ): int {
 		global $wpdb;
 
-		$table  = self::table();
-		$where  = array( '1=1' );
-		$values = array();
+		$table = self::table();
+		$built = self::build_where( $args );
 
-		if ( ! empty( $args['status'] ) ) {
-			$where[]  = 'status = %s';
-			$values[] = $args['status'];
-		}
+		$sql = "SELECT COUNT(*) FROM {$table} p {$built['joins']} WHERE {$built['where']}";
 
-		if ( ! empty( $args['platform'] ) ) {
-			$where[]  = 'platform = %s';
-			$values[] = $args['platform'];
-		}
-
-		if ( ! empty( $args['source'] ) ) {
-			$where[]  = 'source_type = %s';
-			$values[] = $args['source'];
-		}
-
-		if ( ! empty( $args['tier'] ) ) {
-			$where[]  = 'author_tier = %s';
-			$values[] = $args['tier'];
-		}
-
-		if ( ! empty( $args['search'] ) ) {
-			$like     = '%' . $wpdb->esc_like( $args['search'] ) . '%';
-			$where[]  = '(title LIKE %s OR author_name LIKE %s)';
-			$values[] = $like;
-			$values[] = $like;
-		}
-
-		$where_sql = implode( ' AND ', $where );
-
-		if ( empty( $values ) ) {
-			return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( empty( $built['values'] ) ) {
+			return (int) $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		return (int) $wpdb->get_var(
-			$wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE {$where_sql}", ...$values )
+			$wpdb->prepare( $sql, ...$built['values'] )
 		);
 	}
 
@@ -240,6 +244,13 @@ class AIFirst_Community_Posts_Query {
 	public static function count_all(): int {
 		global $wpdb;
 		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM " . self::table() ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+
+	public static function count_needs_detail(): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			"SELECT COUNT(*) FROM " . self::table() . " WHERE status = 'pending' AND (title = '' OR title IS NULL)"
+		);
 	}
 
 	/* ------------------------------------------------------------------ */

@@ -1,791 +1,935 @@
-# Copyright (C) 2024 AI First SaaS
-# This file is distributed under the same license as the aifirstsaas-community plugin.
+# Translation file for aifirstsaas-community.
+# Copyright (C) 2026 AI First SaaS
+# This file is distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI First SaaS Community 1.1.0\n"
-"Report-Msgid-Bugs-To: https://aifirstsaas.com\n"
-"POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
+"Project-Id-Version: AI First SaaS Community 1.1.1\n"
+"POT-Creation-Date: 2026-12-22 20:46+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Claude Code\n"
-"X-Domain: aifirstsaas-community\n"
 
-#. Plugin Name of the plugin
-msgid "AI First SaaS Community"
-msgstr ""
-
-#. Description of the plugin
-msgid "Community discussion links for AI First SaaS directory tools — curated links to Reddit, GitHub, X/Twitter conversations and more."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Community Links"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Community"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "All Links"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Settings"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Bulk Import"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Search tools"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Community Settings"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Settings saved."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Display"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Show Community Discussion section on tool pages"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Section title"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Community Discussion"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Leave blank for the default."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Section subtitle"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Where people are talking about this tool"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Uninstall"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Delete plugin data on uninstall"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "When checked, all community link data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Social Feed"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "posts.json URL"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Public URL to the collector-generated posts.json file."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier CSV URLs"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier A"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier B"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier C"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "CSV files mapping author handles to tiers (A, B, C). One handle per line: handle,tier"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Auto-publish policy"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "All posts"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier A + B only"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier A only"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "None (manual review)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Feed window (days)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Only show posts from the last N days on the public feed."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Slider minimum"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Minimum published posts to show the slider shortcode."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Ranking"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Half-life (hours)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier A boost"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier B boost"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tier C boost"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Mix caps"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Per platform"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Per author"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Maximum posts from same platform/author in first 10 results."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Stale alert (hours)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Show admin notice when no new posts for this many hours."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Blocked domains"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "One domain per line. producthunt.com is always blocked. Posts from these domains are rejected everywhere."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "AI feature keyword map"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "keyword|Feature Name — one per line. Used by the importer to auto-tag posts with AI features."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Bookmarklet"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Drag this to your bookmarks bar. Click it on any page to Quick Add that URL as a social post."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Drag this button to your bookmarks bar!"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Drag to bookmarks bar"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Add to AI First Community"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Data"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Bulk Import Community Links"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "CSV Format"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Upload a CSV file with the following columns:"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Example"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Supported platforms"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "CSV file"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Duplicates"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Update existing links (same tool + same URL)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "By default, duplicate links are skipped. Check this to overwrite label and description of existing links."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Import"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Community Links Health"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "All community links have been reviewed in the last 90 days."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
+#: auto-extracted
 msgid "%d community link has not been reviewed in 90+ days."
-msgid_plural "%d community links have not been reviewed in 90+ days."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "View stale links"
 msgstr ""
 
-#: includes/class-aifirst-community-admin.php
-msgid "Community Discussion Links"
+#: auto-extracted
+msgid "%d community links have not been reviewed in 90+ days."
 msgstr ""
 
-#: includes/class-aifirst-community-admin.php
-msgid "The AI First SaaS Directory plugin must be active to manage community links."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Select platform"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "+ Add link"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Maximum 10 links per tool. URLs must use https://."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Label (optional)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Description (optional)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Remove"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Tool"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Platform"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "URL"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Label"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Last Reviewed"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "(unknown tool)"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Edit"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Delete this link?"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Delete"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Never"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Mark as reviewed"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Deactivate"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Link deleted."
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "%d link marked as reviewed."
-msgid_plural "%d links marked as reviewed."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-admin.php
+#: auto-extracted
 msgid "%d link deactivated."
-msgid_plural "%d links deactivated."
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
-#: includes/class-aifirst-community-admin.php
+#: auto-extracted
 msgid "%d link deleted."
-msgid_plural "%d links deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "All platforms"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Reviewed before"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Show links last reviewed before this date"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Filter"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "All community link URLs must use https://"
-msgstr ""
-
-#: includes/class-aifirst-community-admin.php
-msgid "Maximum 10 links per tool."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-msgid "No file uploaded."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-msgid "Invalid upload."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-msgid "Could not open file."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-msgid "Empty CSV file."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Missing required column: %s"
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %d: not enough columns."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %d: missing required value (tool_slug, platform, or url)."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %1$d: invalid platform \"%2$s\"."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %d: URL exceeds 2048 characters."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %1$d: tool \"%2$s\" not found."
-msgstr ""
-
-#: includes/class-aifirst-community-importer.php
-#, php-format
-msgid "Row %d: database insert failed."
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Breadcrumb"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Home"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Resources"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated."
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "No community links have been added yet. Check back soon!"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Pagination"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Previous"
-msgstr ""
-
-#: templates/public/community-landing.php
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#: templates/public/community-landing.php
-msgid "Next"
-msgstr ""
-
-#: templates/partials/community-section.php
-#, php-format
-msgid "Links curated %s"
-msgstr ""
-
-#. Phase 2 — Platforms
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Hacker News"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Hacker News discussion"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Bluesky"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Dev.to"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Dev.to article"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Web"
-msgstr ""
-
-#: includes/class-aifirst-community-platforms.php
-msgid "Web link"
-msgstr ""
-
-#. Phase 2 — Social Posts Admin
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Social Posts"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Add Social Post"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Paste any post URL (X, Reddit, YouTube, HN, Bluesky, Dev.to, LinkedIn...)"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Add"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "All"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Published"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Pending"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Rejected"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Hidden"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Duplicate"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Search posts"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Paste the URL of any social post and it will be added with details filled in automatically."
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Post URL"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Add Post"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Title"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Author"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Posted"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Engagement"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Rank"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Source"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "(no title)"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Pinned"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Delete this post?"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Approve"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Hide"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Manual"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Collector"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Reject"
-msgstr ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Pin"
 msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Unpin"
+#: auto-extracted
+msgid "%d link marked as reviewed."
 msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Post deleted."
+#: auto-extracted
+msgid "%d links deactivated."
 msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Post approved."
+#: auto-extracted
+msgid "%d links deleted."
 msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-msgid "Post hidden."
+#: auto-extracted
+msgid "%d links marked as reviewed."
 msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
+#: auto-extracted
 msgid "%d post approved."
-msgid_plural "%d posts approved."
-msgstr[0] ""
-msgstr[1] ""
+msgstr ""
 
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
-msgid "%d post rejected."
-msgid_plural "%d posts rejected."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
-msgid "%d post hidden."
-msgid_plural "%d posts hidden."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
-msgid "%d post pinned."
-msgid_plural "%d posts pinned."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
-msgid "%d post unpinned."
-msgid_plural "%d posts unpinned."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-posts-admin.php
-#, php-format
+#: auto-extracted
 msgid "%d post deleted."
-msgid_plural "%d posts deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/class-aifirst-community-posts-admin.php
-msgid "All sources"
 msgstr ""
 
-#. Phase 2 — Quick Add
-
-#: includes/class-aifirst-community-quick-add.php
-msgid "Please enter a URL."
+#: auto-extracted
+msgid "%d post hidden."
 msgstr ""
 
-#: includes/class-aifirst-community-quick-add.php
-#, php-format
-msgid "Post added: %s"
+#: auto-extracted
+msgid "%d post pinned."
 msgstr ""
 
-#: includes/class-aifirst-community-quick-add.php
-msgid "URL must use https://."
+#: auto-extracted
+msgid "%d post rejected."
 msgstr ""
 
-#: includes/class-aifirst-community-quick-add.php
-msgid "URL exceeds 2048 characters."
+#: auto-extracted
+msgid "%d post unpinned."
 msgstr ""
 
-#: includes/class-aifirst-community-quick-add.php
-msgid "This domain is blocked."
+#: auto-extracted
+msgid "%d posts approved."
 msgstr ""
 
-#: includes/class-aifirst-community-quick-add.php
-msgid "Could not save the post."
+#: auto-extracted
+msgid "%d posts deleted."
 msgstr ""
 
-#. Phase 2 — Social Card
-
-#: templates/partials/social-card.php
-msgid "(untitled)"
+#: auto-extracted
+msgid "%d posts hidden."
 msgstr ""
 
-#: templates/partials/social-card.php
-#, php-format
+#: auto-extracted
+msgid "%d posts pinned."
+msgstr ""
+
+#: auto-extracted
+msgid "%d posts rejected."
+msgstr ""
+
+#: auto-extracted
+msgid "%d posts unpinned."
+msgstr ""
+
+#: auto-extracted
+msgid "%s ago"
+msgstr ""
+
+#: auto-extracted
 msgid "%s comments"
 msgstr ""
 
-#: templates/partials/social-card.php
-#, php-format
-msgid "%s ago"
+#: auto-extracted
+msgid "(no title)"
 msgstr ""
+
+#: auto-extracted
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: auto-extracted
+msgid "(unknown tool)"
+msgstr ""
+
+#: auto-extracted
+msgid "(untitled)"
+msgstr ""
+
+#: auto-extracted
+msgid "+ Add link"
+msgstr ""
+
+#: auto-extracted
+msgid "AI Features"
+msgstr ""
+
+#: auto-extracted
+msgid "AI feature keyword map"
+msgstr ""
+
+#: auto-extracted
+msgid "AI features"
+msgstr ""
+
+#: auto-extracted
+msgid "Add"
+msgstr ""
+
+#: auto-extracted
+msgid "Add Post"
+msgstr ""
+
+#: auto-extracted
+msgid "Add Social Post"
+msgstr ""
+
+#: auto-extracted
+msgid "Add to AI First Community"
+msgstr ""
+
+#: auto-extracted
+msgid "All"
+msgstr ""
+
+#: auto-extracted
+msgid "All Links"
+msgstr ""
+
+#: auto-extracted
+msgid "All community link URLs must use https://"
+msgstr ""
+
+#: auto-extracted
+msgid "All community links have been reviewed in the last 90 days."
+msgstr ""
+
+#: auto-extracted
+msgid "All features"
+msgstr ""
+
+#: auto-extracted
+msgid "All platforms"
+msgstr ""
+
+#: auto-extracted
+msgid "All sources"
+msgstr ""
+
+#: auto-extracted
+msgid "All tiers"
+msgstr ""
+
+#: auto-extracted
+msgid "Approve"
+msgstr ""
+
+#: auto-extracted
+msgid "Author"
+msgstr ""
+
+#: auto-extracted
+msgid "Author URL"
+msgstr ""
+
+#: auto-extracted
+msgid "Author handle"
+msgstr ""
+
+#: auto-extracted
+msgid "Author kind"
+msgstr ""
+
+#: auto-extracted
+msgid "Author name"
+msgstr ""
+
+#: auto-extracted
+msgid "Author tier"
+msgstr ""
+
+#: auto-extracted
+msgid "Auto-matched from title + snippet. Re-runs on save."
+msgstr ""
+
+#: auto-extracted
+msgid "Auto-publish policy"
+msgstr ""
+
+#: auto-extracted
+msgid "Auto-tagged from keyword map. Re-runs on save."
+msgstr ""
+
+#: auto-extracted
+msgid "Back to list"
+msgstr ""
+
+#: auto-extracted
+msgid "Blocked domains"
+msgstr ""
+
+#: auto-extracted
+msgid "Bluesky"
+msgstr ""
+
+#: auto-extracted
+msgid "Bookmarklet"
+msgstr ""
+
+#: auto-extracted
+msgid "Breadcrumb"
+msgstr ""
+
+#: auto-extracted
+msgid "Bulk Import"
+msgstr ""
+
+#: auto-extracted
+msgid "Bulk Import Community Links"
+msgstr ""
+
+#: auto-extracted
+msgid "By default, duplicate links are skipped. Check this to overwrite label and description of existing links."
+msgstr ""
+
+#: auto-extracted
+msgid "CSV Format"
+msgstr ""
+
+#: auto-extracted
+msgid "CSV file"
+msgstr ""
+
+#: auto-extracted
+msgid "Collector"
+msgstr ""
+
+#: auto-extracted
+msgid "Comma-separated keywords for each AI feature type. Posts matching these keywords are auto-tagged."
+msgstr ""
+
+#: auto-extracted
+msgid "Community"
+msgstr ""
+
+#: auto-extracted
+msgid "Community Discussion"
+msgstr ""
+
+#: auto-extracted
+msgid "Community Discussion Links"
+msgstr ""
+
+#: auto-extracted
+msgid "Community Links"
+msgstr ""
+
+#: auto-extracted
+msgid "Community Links Health"
+msgstr ""
+
+#: auto-extracted
+msgid "Community Settings"
+msgstr ""
+
+#: auto-extracted
+msgid "Community page template"
+msgstr ""
+
+#: auto-extracted
+msgid "Companies & Media"
+msgstr ""
+
+#: auto-extracted
+msgid "Company cap (%)"
+msgstr ""
+
+#: auto-extracted
+msgid "Could not open file."
+msgstr ""
+
+#: auto-extracted
+msgid "Could not save the post."
+msgstr ""
+
+#: auto-extracted
+msgid "Data"
+msgstr ""
+
+#: auto-extracted
+msgid "Deactivate"
+msgstr ""
+
+#: auto-extracted
+msgid "Delete"
+msgstr ""
+
+#: auto-extracted
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: auto-extracted
+msgid "Delete this link?"
+msgstr ""
+
+#: auto-extracted
+msgid "Delete this post?"
+msgstr ""
+
+#: auto-extracted
+msgid "Description (optional)"
+msgstr ""
+
+#: auto-extracted
+msgid "Dev.to"
+msgstr ""
+
+#: auto-extracted
+msgid "Dev.to article"
+msgstr ""
+
+#: auto-extracted
+msgid "Discord"
+msgstr ""
+
+#: auto-extracted
+msgid "Discord community"
+msgstr ""
+
+#: auto-extracted
+msgid "Display"
+msgstr ""
+
+#: auto-extracted
+msgid "Drag this button to your bookmarks bar!"
+msgstr ""
+
+#: auto-extracted
+msgid "Drag this to your bookmarks bar. Click it on any page to Quick Add that URL as a social post."
+msgstr ""
+
+#: auto-extracted
+msgid "Drag to bookmarks bar"
+msgstr ""
+
+#: auto-extracted
+msgid "Duplicate"
+msgstr ""
+
+#: auto-extracted
+msgid "Duplicates"
+msgstr ""
+
+#: auto-extracted
+msgid "Edit"
+msgstr ""
+
+#: auto-extracted
+msgid "Edit Social Post"
+msgstr ""
+
+#: auto-extracted
+msgid "Email the site admin when the feed goes stale (one email per stale period)"
+msgstr ""
+
+#: auto-extracted
+msgid "Empty CSV file."
+msgstr ""
+
+#: auto-extracted
+msgid "Engagement"
+msgstr ""
+
+#: auto-extracted
+msgid "Example"
+msgstr ""
+
+#: auto-extracted
+msgid "Feed window (days)"
+msgstr ""
+
+#: auto-extracted
+msgid "Filter"
+msgstr ""
+
+#: auto-extracted
+msgid "Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated."
+msgstr ""
+
+#: auto-extracted
+msgid "From"
+msgstr ""
+
+#: auto-extracted
+msgid "GitHub"
+msgstr ""
+
+#: auto-extracted
+msgid "Hacker News"
+msgstr ""
+
+#: auto-extracted
+msgid "Hacker News discussion"
+msgstr ""
+
+#: auto-extracted
+msgid "Half-life (hours)"
+msgstr ""
+
+#: auto-extracted
+msgid "Hidden"
+msgstr ""
+
+#: auto-extracted
+msgid "Hide"
+msgstr ""
+
+#: auto-extracted
+msgid "Home"
+msgstr ""
+
+#: auto-extracted
+msgid "Import"
+msgstr ""
+
+#: auto-extracted
+msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: auto-extracted
+msgid "Invalid upload."
+msgstr ""
+
+#: auto-extracted
+msgid "Label"
+msgstr ""
+
+#: auto-extracted
+msgid "Label (optional)"
+msgstr ""
+
+#: auto-extracted
+msgid "Last Reviewed"
+msgstr ""
+
+#: auto-extracted
+msgid "Leave blank for the default."
+msgstr ""
+
+#: auto-extracted
+msgid "Link deleted."
+msgstr ""
+
+#: auto-extracted
+msgid "LinkedIn"
+msgstr ""
+
+#: auto-extracted
+msgid "Links curated %s"
+msgstr ""
+
+#: auto-extracted
+msgid "Manual"
+msgstr ""
+
+#: auto-extracted
+msgid "Manual default percentile"
+msgstr ""
+
+#: auto-extracted
+msgid "Mark as reviewed"
+msgstr ""
+
+#: auto-extracted
+msgid "Matched tools"
+msgstr ""
+
+#: auto-extracted
+msgid "Maximum 10 links per tool."
+msgstr ""
+
+#: auto-extracted
+msgid "Maximum 10 links per tool. URLs must use https://."
+msgstr ""
+
+#: auto-extracted
+msgid "Missing required column: %s"
+msgstr ""
+
+#: auto-extracted
+msgid "Mix caps"
+msgstr ""
+
+#: auto-extracted
+msgid "Needs details"
+msgstr ""
+
+#: auto-extracted
+msgid "Never"
+msgstr ""
+
+#: auto-extracted
+msgid "Next"
+msgstr ""
+
+#: auto-extracted
+msgid "No aifirst_feature terms found. These are created by the core directory plugin."
+msgstr ""
+
+#: auto-extracted
+msgid "No community links have been added yet. Check back soon!"
+msgstr ""
+
+#: auto-extracted
+msgid "No file uploaded."
+msgstr ""
+
+#: auto-extracted
+msgid "No single platform over this %; company-kind posts max this %."
+msgstr ""
+
+#: auto-extracted
+msgid "None"
+msgstr ""
+
+#: auto-extracted
+msgid "Nothing (everything goes to Pending)"
+msgstr ""
+
+#: auto-extracted
+msgid "One domain per line. producthunt.com is always blocked and cannot be removed."
+msgstr ""
+
+#: auto-extracted
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: auto-extracted
+msgid "Pagination"
+msgstr ""
+
+#: auto-extracted
+msgid "Paste any post URL (X, Reddit, YouTube, HN, Bluesky, Dev.to, LinkedIn...)"
+msgstr ""
+
+#: auto-extracted
+msgid "Paste the URL of any social post and it will be added with details filled in automatically."
+msgstr ""
+
+#: auto-extracted
+msgid "Pending"
+msgstr ""
+
+#: auto-extracted
+msgid "People"
+msgstr ""
+
+#: auto-extracted
+msgid "Phase 1 stub (tools with community links)"
+msgstr ""
+
+#: auto-extracted
+msgid "Pin"
+msgstr ""
+
+#: auto-extracted
+msgid "Pin this post to the top of the feed"
+msgstr ""
+
+#: auto-extracted
+msgid "Pinned"
+msgstr ""
+
+#: auto-extracted
+msgid "Platform"
+msgstr ""
+
+#: auto-extracted
+msgid "Platform cap (%)"
+msgstr ""
+
+#: auto-extracted
+msgid "Please enter a URL."
+msgstr ""
+
+#: auto-extracted
+msgid "Post URL"
+msgstr ""
+
+#: auto-extracted
+msgid "Post added: %s"
+msgstr ""
+
+#: auto-extracted
+msgid "Post approved."
+msgstr ""
+
+#: auto-extracted
+msgid "Post deleted."
+msgstr ""
+
+#: auto-extracted
+msgid "Post hidden."
+msgstr ""
+
+#: auto-extracted
+msgid "Post not found."
+msgstr ""
+
+#: auto-extracted
+msgid "Post updated."
+msgstr ""
+
+#: auto-extracted
+msgid "Posted"
+msgstr ""
+
+#: auto-extracted
+msgid "Posted at"
+msgstr ""
+
+#: auto-extracted
+msgid "Previous"
+msgstr ""
+
+#: auto-extracted
+msgid "Public URL to the collector-generated posts.json file."
+msgstr ""
+
+#: auto-extracted
+msgid "Published"
+msgstr ""
+
+#: auto-extracted
+msgid "Published-to-web CSV URLs from the Tier A Google Sheet. People tab: name, x_handle, bluesky_handle, approve. Companies & Media tab: name, type, x_handle, approve."
+msgstr ""
+
+#: auto-extracted
+msgid "Ranking"
+msgstr ""
+
+#: auto-extracted
+msgid "Reddit"
+msgstr ""
+
+#: auto-extracted
+msgid "Reddit discussion"
+msgstr ""
+
+#: auto-extracted
+msgid "Reject"
+msgstr ""
+
+#: auto-extracted
+msgid "Rejected"
+msgstr ""
+
+#: auto-extracted
+msgid "Remove"
+msgstr ""
+
+#: auto-extracted
+msgid "Resources"
+msgstr ""
+
+#: auto-extracted
+msgid "Reviewed before"
+msgstr ""
+
+#: auto-extracted
+msgid "Row %1$d: invalid platform \"%2$s\"."
+msgstr ""
+
+#: auto-extracted
+msgid "Row %1$d: tool \"%2$s\" not found."
+msgstr ""
+
+#: auto-extracted
+msgid "Row %d: URL exceeds 2048 characters."
+msgstr ""
+
+#: auto-extracted
+msgid "Row %d: database insert failed."
+msgstr ""
+
+#: auto-extracted
+msgid "Row %d: missing required value (tool_slug, platform, or url)."
+msgstr ""
+
+#: auto-extracted
+msgid "Row %d: not enough columns."
+msgstr ""
+
+#: auto-extracted
+msgid "Save changes"
+msgstr ""
+
+#: auto-extracted
+msgid "Search posts"
+msgstr ""
+
+#: auto-extracted
+msgid "Search tools"
+msgstr ""
+
+#: auto-extracted
+msgid "Section subtitle"
+msgstr ""
+
+#: auto-extracted
+msgid "Section title"
+msgstr ""
+
+#: auto-extracted
+msgid "Security check failed."
+msgstr ""
+
+#: auto-extracted
+msgid "Select platform"
+msgstr ""
+
+#: auto-extracted
+msgid "Settings"
+msgstr ""
+
+#: auto-extracted
+msgid "Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron."
+msgstr ""
+
+#: auto-extracted
+msgid "Settings saved."
+msgstr ""
+
+#: auto-extracted
+msgid "Show Community Discussion section on tool pages"
+msgstr ""
+
+#: auto-extracted
+msgid "Show links last reviewed before this date"
+msgstr ""
+
+#: auto-extracted
+msgid "Slider minimum before backfill"
+msgstr ""
+
+#: auto-extracted
+msgid "Snippet"
+msgstr ""
+
+#: auto-extracted
+msgid "Social Feed"
+msgstr ""
+
+#: auto-extracted
+msgid "Social Posts"
+msgstr ""
+
+#: auto-extracted
+msgid "Social feed"
+msgstr ""
+
+#: auto-extracted
+msgid "Source"
+msgstr ""
+
+#: auto-extracted
+msgid "Stale alert (hours)"
+msgstr ""
+
+#: auto-extracted
+msgid "Status"
+msgstr ""
+
+#: auto-extracted
+msgid "Supported platforms"
+msgstr ""
+
+#: auto-extracted
+msgid "The AI First SaaS Directory plugin must be active to manage community links."
+msgstr ""
+
+#: auto-extracted
+msgid "This domain is blocked."
+msgstr ""
+
+#: auto-extracted
+msgid "Tier A + B (default)"
+msgstr ""
+
+#: auto-extracted
+msgid "Tier A boost"
+msgstr ""
+
+#: auto-extracted
+msgid "Tier A only"
+msgstr ""
+
+#: auto-extracted
+msgid "Tier B boost"
+msgstr ""
+
+#: auto-extracted
+msgid "Tier C always goes to Pending regardless of this setting."
+msgstr ""
+
+#: auto-extracted
+msgid "Tier C boost"
+msgstr ""
+
+#: auto-extracted
+msgid "Tier CSV URLs"
+msgstr ""
+
+#: auto-extracted
+msgid "Title"
+msgstr ""
+
+#: auto-extracted
+msgid "To"
+msgstr ""
+
+#: auto-extracted
+msgid "Tool"
+msgstr ""
+
+#: auto-extracted
+msgid "Tools"
+msgstr ""
+
+#: auto-extracted
+msgid "URL"
+msgstr ""
+
+#: auto-extracted
+msgid "URL exceeds 2048 characters."
+msgstr ""
+
+#: auto-extracted
+msgid "URL must use https://."
+msgstr ""
+
+#: auto-extracted
+msgid "Uninstall"
+msgstr ""
+
+#: auto-extracted
+msgid "Unpin"
+msgstr ""
+
+#: auto-extracted
+msgid "Update existing links (same tool + same URL)"
+msgstr ""
+
+#: auto-extracted
+msgid "Upload a CSV file with the following columns:"
+msgstr ""
+
+#: auto-extracted
+msgid "View on %s"
+msgstr ""
+
+#: auto-extracted
+msgid "View stale links"
+msgstr ""
+
+#: auto-extracted
+msgid "Web"
+msgstr ""
+
+#: auto-extracted
+msgid "Web link"
+msgstr ""
+
+#: auto-extracted
+msgid "When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
+msgstr ""
+
+#: auto-extracted
+msgid "Where people are talking about this tool"
+msgstr ""
+
+#: auto-extracted
+msgid "X/Twitter"
+msgstr ""
+
+#: auto-extracted
+msgid "X/Twitter discussion"
+msgstr ""
+
+#: auto-extracted
+msgid "You do not have permission to edit posts."
+msgstr ""
+
+#: auto-extracted
+msgid "You do not have permission."
+msgstr ""
+
+#: auto-extracted
+msgid "YouTube"
+msgstr ""
+
+#: auto-extracted
+msgid "https://..."
+msgstr ""
+
+#: auto-extracted
+msgid "posts.json URL"
+msgstr ""
+

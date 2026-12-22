@@ -116,25 +116,37 @@ class AIFirst_Community_Admin {
 			update_option( 'aifirst_community_delete_data', $delete_data );
 
 			// Save social feed settings.
+			$feature_kw = array();
+			if ( ! empty( $_POST['feature_keywords'] ) && is_array( $_POST['feature_keywords'] ) ) {
+				foreach ( $_POST['feature_keywords'] as $tid => $val ) {
+					$feature_kw[ (int) $tid ] = sanitize_text_field( wp_unslash( $val ) );
+				}
+			}
+
 			$feed_settings = array(
-				'posts_json_url'    => esc_url_raw( wp_unslash( $_POST['posts_json_url'] ?? '' ) ),
-				'tier_a_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_a_csv_url'] ?? '' ) ),
-				'tier_b_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_b_csv_url'] ?? '' ) ),
-				'tier_c_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_c_csv_url'] ?? '' ) ),
-				'auto_publish'      => sanitize_key( wp_unslash( $_POST['auto_publish'] ?? 'tier_ab' ) ),
-				'feed_window_days'  => absint( $_POST['feed_window_days'] ?? 90 ),
-				'slider_minimum'    => absint( $_POST['slider_minimum'] ?? 4 ),
-				'half_life_hours'   => absint( $_POST['half_life_hours'] ?? 36 ),
-				'tier_a_boost'      => (float) ( $_POST['tier_a_boost'] ?? 1.5 ),
-				'tier_b_boost'      => (float) ( $_POST['tier_b_boost'] ?? 1.0 ),
-				'tier_c_boost'      => (float) ( $_POST['tier_c_boost'] ?? 0.6 ),
-				'mix_cap_platform'  => absint( $_POST['mix_cap_platform'] ?? 3 ),
-				'mix_cap_author'    => absint( $_POST['mix_cap_author'] ?? 2 ),
-				'stale_alert_hours' => absint( $_POST['stale_alert_hours'] ?? 48 ),
-				'blocked_domains'   => sanitize_textarea_field( wp_unslash( $_POST['blocked_domains'] ?? '' ) ),
-				'feature_keywords'  => sanitize_textarea_field( wp_unslash( $_POST['feature_keywords'] ?? '' ) ),
+				'posts_json_url'         => esc_url_raw( wp_unslash( $_POST['posts_json_url'] ?? '' ) ),
+				'tier_people_csv_url'    => esc_url_raw( wp_unslash( $_POST['tier_people_csv_url'] ?? '' ) ),
+				'tier_companies_csv_url' => esc_url_raw( wp_unslash( $_POST['tier_companies_csv_url'] ?? '' ) ),
+				'auto_publish'           => sanitize_key( wp_unslash( $_POST['auto_publish'] ?? 'tier_ab' ) ),
+				'feed_window_days'       => absint( $_POST['feed_window_days'] ?? 30 ),
+				'slider_minimum'         => absint( $_POST['slider_minimum'] ?? 8 ),
+				'half_life_hours'        => absint( $_POST['half_life_hours'] ?? 72 ),
+				'tier_a_boost'           => (float) ( $_POST['tier_a_boost'] ?? 1.5 ),
+				'tier_b_boost'           => (float) ( $_POST['tier_b_boost'] ?? 1.0 ),
+				'tier_c_boost'           => (float) ( $_POST['tier_c_boost'] ?? 0.8 ),
+				'manual_default_pct'     => (float) ( $_POST['manual_default_pct'] ?? 0.8 ),
+				'mix_cap_platform_pct'   => absint( $_POST['mix_cap_platform_pct'] ?? 40 ),
+				'mix_cap_company_pct'    => absint( $_POST['mix_cap_company_pct'] ?? 20 ),
+				'stale_alert_hours'      => absint( $_POST['stale_alert_hours'] ?? 36 ),
+				'stale_email'            => isset( $_POST['stale_email'] ),
+				'community_page_mode'    => sanitize_key( wp_unslash( $_POST['community_page_mode'] ?? 'social_feed' ) ),
+				'blocked_domains'        => sanitize_textarea_field( wp_unslash( $_POST['blocked_domains'] ?? '' ) ),
+				'feature_keywords'       => $feature_kw,
 			);
 			update_option( 'aifirst_community_feed_settings', $feed_settings );
+
+			// Refresh tier CSV caches.
+			AIFirst_Community_Tiers::refresh_cache();
 
 			$saved = true;
 		}
@@ -211,19 +223,15 @@ class AIFirst_Community_Admin {
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Tier CSV URLs', 'aifirstsaas-community' ); ?></th>
 						<td>
-							<label for="tier_a_csv_url"><?php esc_html_e( 'Tier A', 'aifirstsaas-community' ); ?></label><br />
-							<input type="url" id="tier_a_csv_url" name="tier_a_csv_url" class="large-text"
-								value="<?php echo esc_attr( $feed_settings['tier_a_csv_url'] ?? '' ); ?>"
-								placeholder="https://..." /><br /><br />
-							<label for="tier_b_csv_url"><?php esc_html_e( 'Tier B', 'aifirstsaas-community' ); ?></label><br />
-							<input type="url" id="tier_b_csv_url" name="tier_b_csv_url" class="large-text"
-								value="<?php echo esc_attr( $feed_settings['tier_b_csv_url'] ?? '' ); ?>"
-								placeholder="https://..." /><br /><br />
-							<label for="tier_c_csv_url"><?php esc_html_e( 'Tier C', 'aifirstsaas-community' ); ?></label><br />
-							<input type="url" id="tier_c_csv_url" name="tier_c_csv_url" class="large-text"
-								value="<?php echo esc_attr( $feed_settings['tier_c_csv_url'] ?? '' ); ?>"
-								placeholder="https://..." />
-							<p class="description"><?php esc_html_e( 'CSV files mapping author handles to tiers (A, B, C). One handle per line: handle,tier', 'aifirstsaas-community' ); ?></p>
+							<label for="tier_people_csv_url"><?php esc_html_e( 'People', 'aifirstsaas-community' ); ?></label><br />
+							<input type="url" id="tier_people_csv_url" name="tier_people_csv_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['tier_people_csv_url'] ?? '' ); ?>"
+								placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" /><br /><br />
+							<label for="tier_companies_csv_url"><?php esc_html_e( 'Companies & Media', 'aifirstsaas-community' ); ?></label><br />
+							<input type="url" id="tier_companies_csv_url" name="tier_companies_csv_url" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['tier_companies_csv_url'] ?? '' ); ?>"
+								placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" />
+							<p class="description"><?php esc_html_e( 'Published-to-web CSV URLs from the Tier A Google Sheet. People tab: name, x_handle, bluesky_handle, approve. Companies & Media tab: name, type, x_handle, approve.', 'aifirstsaas-community' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -233,10 +241,22 @@ class AIFirst_Community_Admin {
 						<td>
 							<?php $auto_publish = $feed_settings['auto_publish'] ?? 'tier_ab'; ?>
 							<select id="auto_publish" name="auto_publish">
-								<option value="all" <?php selected( $auto_publish, 'all' ); ?>><?php esc_html_e( 'All posts', 'aifirstsaas-community' ); ?></option>
-								<option value="tier_ab" <?php selected( $auto_publish, 'tier_ab' ); ?>><?php esc_html_e( 'Tier A + B only', 'aifirstsaas-community' ); ?></option>
+								<option value="tier_ab" <?php selected( $auto_publish, 'tier_ab' ); ?>><?php esc_html_e( 'Tier A + B (default)', 'aifirstsaas-community' ); ?></option>
 								<option value="tier_a" <?php selected( $auto_publish, 'tier_a' ); ?>><?php esc_html_e( 'Tier A only', 'aifirstsaas-community' ); ?></option>
-								<option value="none" <?php selected( $auto_publish, 'none' ); ?>><?php esc_html_e( 'None (manual review)', 'aifirstsaas-community' ); ?></option>
+								<option value="none" <?php selected( $auto_publish, 'none' ); ?>><?php esc_html_e( 'Nothing (everything goes to Pending)', 'aifirstsaas-community' ); ?></option>
+							</select>
+							<p class="description"><?php esc_html_e( 'Tier C always goes to Pending regardless of this setting.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="community_page_mode"><?php esc_html_e( 'Community page template', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<?php $page_mode = $feed_settings['community_page_mode'] ?? 'social_feed'; ?>
+							<select id="community_page_mode" name="community_page_mode">
+								<option value="social_feed" <?php selected( $page_mode, 'social_feed' ); ?>><?php esc_html_e( 'Social feed', 'aifirstsaas-community' ); ?></option>
+								<option value="phase1_stub" <?php selected( $page_mode, 'phase1_stub' ); ?>><?php esc_html_e( 'Phase 1 stub (tools with community links)', 'aifirstsaas-community' ); ?></option>
 							</select>
 						</td>
 					</tr>
@@ -246,18 +266,16 @@ class AIFirst_Community_Admin {
 						</th>
 						<td>
 							<input type="number" id="feed_window_days" name="feed_window_days" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['feed_window_days'] ?? 90 ); ?>" min="7" max="365" />
-							<p class="description"><?php esc_html_e( 'Only show posts from the last N days on the public feed.', 'aifirstsaas-community' ); ?></p>
+								value="<?php echo esc_attr( $feed_settings['feed_window_days'] ?? 30 ); ?>" min="7" max="365" />
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<label for="slider_minimum"><?php esc_html_e( 'Slider minimum', 'aifirstsaas-community' ); ?></label>
+							<label for="slider_minimum"><?php esc_html_e( 'Slider minimum before backfill', 'aifirstsaas-community' ); ?></label>
 						</th>
 						<td>
 							<input type="number" id="slider_minimum" name="slider_minimum" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['slider_minimum'] ?? 4 ); ?>" min="1" max="20" />
-							<p class="description"><?php esc_html_e( 'Minimum published posts to show the slider shortcode.', 'aifirstsaas-community' ); ?></p>
+								value="<?php echo esc_attr( $feed_settings['slider_minimum'] ?? 8 ); ?>" min="1" max="20" />
 						</td>
 					</tr>
 					<tr>
@@ -265,7 +283,7 @@ class AIFirst_Community_Admin {
 						<td>
 							<label for="half_life_hours"><?php esc_html_e( 'Half-life (hours)', 'aifirstsaas-community' ); ?></label>
 							<input type="number" id="half_life_hours" name="half_life_hours" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['half_life_hours'] ?? 36 ); ?>" min="1" max="168" /><br /><br />
+								value="<?php echo esc_attr( $feed_settings['half_life_hours'] ?? 72 ); ?>" min="1" max="720" /><br /><br />
 							<label for="tier_a_boost"><?php esc_html_e( 'Tier A boost', 'aifirstsaas-community' ); ?></label>
 							<input type="number" id="tier_a_boost" name="tier_a_boost" class="small-text" step="0.1"
 								value="<?php echo esc_attr( $feed_settings['tier_a_boost'] ?? 1.5 ); ?>" min="0.1" max="10" />
@@ -274,19 +292,22 @@ class AIFirst_Community_Admin {
 								value="<?php echo esc_attr( $feed_settings['tier_b_boost'] ?? 1.0 ); ?>" min="0.1" max="10" />
 							<label for="tier_c_boost"><?php esc_html_e( 'Tier C boost', 'aifirstsaas-community' ); ?></label>
 							<input type="number" id="tier_c_boost" name="tier_c_boost" class="small-text" step="0.1"
-								value="<?php echo esc_attr( $feed_settings['tier_c_boost'] ?? 0.6 ); ?>" min="0.1" max="10" />
+								value="<?php echo esc_attr( $feed_settings['tier_c_boost'] ?? 0.8 ); ?>" min="0.1" max="10" /><br /><br />
+							<label for="manual_default_pct"><?php esc_html_e( 'Manual default percentile', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="manual_default_pct" name="manual_default_pct" class="small-text" step="0.05"
+								value="<?php echo esc_attr( $feed_settings['manual_default_pct'] ?? 0.8 ); ?>" min="0" max="1" />
 						</td>
 					</tr>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Mix caps', 'aifirstsaas-community' ); ?></th>
 						<td>
-							<label for="mix_cap_platform"><?php esc_html_e( 'Per platform', 'aifirstsaas-community' ); ?></label>
-							<input type="number" id="mix_cap_platform" name="mix_cap_platform" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['mix_cap_platform'] ?? 3 ); ?>" min="1" max="20" />
-							<label for="mix_cap_author"><?php esc_html_e( 'Per author', 'aifirstsaas-community' ); ?></label>
-							<input type="number" id="mix_cap_author" name="mix_cap_author" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['mix_cap_author'] ?? 2 ); ?>" min="1" max="10" />
-							<p class="description"><?php esc_html_e( 'Maximum posts from same platform/author in first 10 results.', 'aifirstsaas-community' ); ?></p>
+							<label for="mix_cap_platform_pct"><?php esc_html_e( 'Platform cap (%)', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="mix_cap_platform_pct" name="mix_cap_platform_pct" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['mix_cap_platform_pct'] ?? 40 ); ?>" min="10" max="100" />
+							<label for="mix_cap_company_pct"><?php esc_html_e( 'Company cap (%)', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="mix_cap_company_pct" name="mix_cap_company_pct" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['mix_cap_company_pct'] ?? 20 ); ?>" min="5" max="100" />
+							<p class="description"><?php esc_html_e( 'No single platform over this %; company-kind posts max this %.', 'aifirstsaas-community' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -295,8 +316,12 @@ class AIFirst_Community_Admin {
 						</th>
 						<td>
 							<input type="number" id="stale_alert_hours" name="stale_alert_hours" class="small-text"
-								value="<?php echo esc_attr( $feed_settings['stale_alert_hours'] ?? 48 ); ?>" min="1" max="720" />
-							<p class="description"><?php esc_html_e( 'Show admin notice when no new posts for this many hours.', 'aifirstsaas-community' ); ?></p>
+								value="<?php echo esc_attr( $feed_settings['stale_alert_hours'] ?? 36 ); ?>" min="1" max="720" />
+							<br />
+							<label>
+								<input type="checkbox" name="stale_email" value="1" <?php checked( $feed_settings['stale_email'] ?? false ); ?> />
+								<?php esc_html_e( 'Email the site admin when the feed goes stale (one email per stale period)', 'aifirstsaas-community' ); ?>
+							</label>
 						</td>
 					</tr>
 					<tr>
@@ -305,16 +330,30 @@ class AIFirst_Community_Admin {
 						</th>
 						<td>
 							<textarea id="blocked_domains" name="blocked_domains" rows="4" class="large-text"><?php echo esc_textarea( $feed_settings['blocked_domains'] ?? '' ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'One domain per line. producthunt.com is always blocked. Posts from these domains are rejected everywhere.', 'aifirstsaas-community' ); ?></p>
+							<p class="description"><?php esc_html_e( 'One domain per line. producthunt.com is always blocked and cannot be removed.', 'aifirstsaas-community' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row">
-							<label for="feature_keywords"><?php esc_html_e( 'AI feature keyword map', 'aifirstsaas-community' ); ?></label>
-						</th>
+						<th scope="row"><?php esc_html_e( 'AI feature keyword map', 'aifirstsaas-community' ); ?></th>
 						<td>
-							<textarea id="feature_keywords" name="feature_keywords" rows="6" class="large-text"><?php echo esc_textarea( $feed_settings['feature_keywords'] ?? '' ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'keyword|Feature Name — one per line. Used by the importer to auto-tag posts with AI features.', 'aifirstsaas-community' ); ?></p>
+							<?php
+							$feature_kw_saved = $feed_settings['feature_keywords'] ?? array();
+							if ( ! is_array( $feature_kw_saved ) ) {
+								$feature_kw_saved = array();
+							}
+							$feature_terms = get_terms( array( 'taxonomy' => 'aifirst_feature', 'hide_empty' => false ) );
+							if ( is_array( $feature_terms ) && ! empty( $feature_terms ) ) :
+								foreach ( $feature_terms as $ft ) :
+									$saved_val = $feature_kw_saved[ $ft->term_id ] ?? $ft->name;
+									?>
+									<label><?php echo esc_html( $ft->name ); ?></label><br />
+									<input type="text" name="feature_keywords[<?php echo esc_attr( $ft->term_id ); ?>]" class="large-text"
+										value="<?php echo esc_attr( $saved_val ); ?>" /><br /><br />
+								<?php endforeach;
+							else : ?>
+								<p class="description"><?php esc_html_e( 'No aifirst_feature terms found. These are created by the core directory plugin.', 'aifirstsaas-community' ); ?></p>
+							<?php endif; ?>
+							<p class="description"><?php esc_html_e( 'Comma-separated keywords for each AI feature type. Posts matching these keywords are auto-tagged.', 'aifirstsaas-community' ); ?></p>
 						</td>
 					</tr>
 				</table>

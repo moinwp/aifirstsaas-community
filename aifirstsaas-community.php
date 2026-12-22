@@ -3,7 +3,7 @@
  * Plugin Name: AI First SaaS Community
  * Plugin URI:  https://aifirstsaas.com
  * Description: Community discussion links for AI First SaaS directory tools — curated links to Reddit, GitHub, X/Twitter conversations and more.
- * Version:     1.1.0
+ * Version:     1.1.1
  * Author:      AI First SaaS
  * Author URI:  https://aifirstsaas.com
  * License:     GPL-2.0-or-later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIFIRST_COMMUNITY_VERSION', '1.1.0' );
+define( 'AIFIRST_COMMUNITY_VERSION', '1.1.1' );
 define( 'AIFIRST_COMMUNITY_FILE', __FILE__ );
 define( 'AIFIRST_COMMUNITY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIFIRST_COMMUNITY_DIR', AIFIRST_COMMUNITY_PATH );
@@ -38,6 +38,8 @@ require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-rest.php'
 require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-posts-query.php';
 require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-posts-admin.php';
 require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-quick-add.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-tiers.php';
+require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-matchers.php';
 require_once AIFIRST_COMMUNITY_DIR . 'includes/interface-aifirst-community-source.php';
 require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-source-reddit.php';
 require_once AIFIRST_COMMUNITY_DIR . 'includes/class-aifirst-community-source-github.php';

@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin: Social Posts list page, Add Social Post page.
+ * Admin: Social Posts list page, Add Social Post page, Edit Social Post page.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -11,6 +11,7 @@ class AIFirst_Community_Posts_Admin {
 
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
+		add_action( 'admin_init', array( $this, 'handle_edit_save' ) );
 	}
 
 	public function register_menus(): void {
@@ -34,10 +35,28 @@ class AIFirst_Community_Posts_Admin {
 	}
 
 	/* ================================================================== */
-	/* Social Posts list page                                             */
+	/* Router: list vs edit                                               */
 	/* ================================================================== */
 
 	public function render_posts_page(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$action = sanitize_key( wp_unslash( $_GET['action'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_id = absint( $_GET['post_id'] ?? 0 );
+
+		if ( 'edit' === $action && $post_id ) {
+			$this->render_edit_page( $post_id );
+			return;
+		}
+
+		$this->render_list_page();
+	}
+
+	/* ================================================================== */
+	/* Social Posts list page                                             */
+	/* ================================================================== */
+
+	private function render_list_page(): void {
 		if ( ! class_exists( 'WP_List_Table' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 		}
@@ -51,6 +70,9 @@ class AIFirst_Community_Posts_Admin {
 			delete_transient( 'aifirst_community_quickadd_notice' );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$bulk_msg = sanitize_text_field( wp_unslash( $_GET['bulk_msg'] ?? '' ) );
+
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'Social Posts', 'aifirstsaas-community' ) . '</h1>';
 
@@ -60,6 +82,9 @@ class AIFirst_Community_Posts_Admin {
 				esc_attr( $notice['type'] ),
 				esc_html( $notice['message'] )
 			);
+		}
+		if ( $bulk_msg ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $bulk_msg ) . '</p></div>';
 		}
 
 		// Quick Add bar.
@@ -79,7 +104,6 @@ class AIFirst_Community_Posts_Admin {
 
 		echo '<form method="get">';
 		echo '<input type="hidden" name="page" value="aifirst-community-posts" />';
-		// Preserve current status tab.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$current_status = sanitize_key( wp_unslash( $_GET['status'] ?? '' ) );
 		if ( $current_status ) {
@@ -93,12 +117,13 @@ class AIFirst_Community_Posts_Admin {
 
 	private function render_status_tabs(): void {
 		$statuses = array(
-			''          => __( 'All', 'aifirstsaas-community' ),
-			'published' => __( 'Published', 'aifirstsaas-community' ),
-			'pending'   => __( 'Pending', 'aifirstsaas-community' ),
-			'rejected'  => __( 'Rejected', 'aifirstsaas-community' ),
-			'hidden'    => __( 'Hidden', 'aifirstsaas-community' ),
-			'duplicate' => __( 'Duplicate', 'aifirstsaas-community' ),
+			''             => __( 'All', 'aifirstsaas-community' ),
+			'published'    => __( 'Published', 'aifirstsaas-community' ),
+			'pending'      => __( 'Pending', 'aifirstsaas-community' ),
+			'needs_detail' => __( 'Needs details', 'aifirstsaas-community' ),
+			'rejected'     => __( 'Rejected', 'aifirstsaas-community' ),
+			'hidden'       => __( 'Hidden', 'aifirstsaas-community' ),
+			'duplicate'    => __( 'Duplicate', 'aifirstsaas-community' ),
 		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -107,9 +132,13 @@ class AIFirst_Community_Posts_Admin {
 		echo '<ul class="subsubsub">';
 		$items = array();
 		foreach ( $statuses as $key => $label ) {
-			$count = '' === $key
-				? AIFirst_Community_Posts_Query::count_all()
-				: AIFirst_Community_Posts_Query::count_by_status( $key );
+			if ( '' === $key ) {
+				$count = AIFirst_Community_Posts_Query::count_all();
+			} elseif ( 'needs_detail' === $key ) {
+				$count = AIFirst_Community_Posts_Query::count_needs_detail();
+			} else {
+				$count = AIFirst_Community_Posts_Query::count_by_status( $key );
+			}
 
 			$url   = add_query_arg( array( 'page' => 'aifirst-community-posts', 'status' => $key ), admin_url( 'admin.php' ) );
 			$class = $current === $key ? ' class="current"' : '';
@@ -125,6 +154,235 @@ class AIFirst_Community_Posts_Admin {
 		echo implode( ' | ', $items );
 		echo '</ul>';
 		echo '<br class="clear" />';
+	}
+
+	/* ================================================================== */
+	/* Edit Social Post page                                              */
+	/* ================================================================== */
+
+	private function render_edit_page( int $post_id ): void {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_die( esc_html__( 'You do not have permission to edit posts.', 'aifirstsaas-community' ) );
+		}
+
+		$post = AIFirst_Community_Posts_Query::get_by_id( $post_id );
+		if ( ! $post ) {
+			echo '<div class="wrap"><div class="notice notice-error"><p>' . esc_html__( 'Post not found.', 'aifirstsaas-community' ) . '</p></div></div>';
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$saved = isset( $_GET['saved'] );
+
+		$tools    = AIFirst_Community_Matchers::get_post_tools( $post_id );
+		$features = AIFirst_Community_Matchers::get_post_features( $post_id );
+
+		$platforms = AIFirst_Community_Posts_Query::get_all_platforms();
+		$back_url  = add_query_arg( 'page', 'aifirst-community-posts', admin_url( 'admin.php' ) );
+
+		echo '<div class="wrap">';
+		printf(
+			'<h1>%s <a href="%s" class="page-title-action">%s</a></h1>',
+			esc_html__( 'Edit Social Post', 'aifirstsaas-community' ),
+			esc_url( $back_url ),
+			esc_html__( 'Back to list', 'aifirstsaas-community' )
+		);
+
+		if ( $saved ) {
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Post updated.', 'aifirstsaas-community' ) . '</p></div>';
+		}
+
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'aifirst_community_edit_post_' . $post_id, 'aifirst_community_edit_nonce' );
+		echo '<input type="hidden" name="action" value="aifirst_community_save_post" />';
+		echo '<input type="hidden" name="post_id" value="' . esc_attr( $post_id ) . '" />';
+
+		echo '<table class="form-table" role="presentation">';
+
+		// URL (read-only).
+		printf(
+			'<tr><th>%s</th><td><a href="%s" target="_blank" rel="noopener">%s</a></td></tr>',
+			esc_html__( 'URL', 'aifirstsaas-community' ),
+			esc_url( $post['post_url'] ),
+			esc_html( $post['post_url'] )
+		);
+
+		// Platform.
+		echo '<tr><th><label for="platform">' . esc_html__( 'Platform', 'aifirstsaas-community' ) . '</label></th><td>';
+		echo '<select id="platform" name="platform">';
+		foreach ( $platforms as $slug => $p ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $slug ), selected( $post['platform'], $slug, false ), esc_html( $p['name'] ) );
+		}
+		echo '</select></td></tr>';
+
+		// Status.
+		echo '<tr><th><label for="status">' . esc_html__( 'Status', 'aifirstsaas-community' ) . '</label></th><td>';
+		echo '<select id="status" name="status">';
+		$all_statuses = array( 'published', 'pending', 'rejected', 'hidden', 'duplicate' );
+		foreach ( $all_statuses as $s ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $s ), selected( $post['status'], $s, false ), esc_html( ucfirst( $s ) ) );
+		}
+		echo '</select></td></tr>';
+
+		// Title.
+		printf(
+			'<tr><th><label for="title">%s</label></th><td><input type="text" id="title" name="title" class="large-text" value="%s" /></td></tr>',
+			esc_html__( 'Title', 'aifirstsaas-community' ),
+			esc_attr( $post['title'] )
+		);
+
+		// Snippet.
+		printf(
+			'<tr><th><label for="snippet">%s</label></th><td><textarea id="snippet" name="snippet" rows="3" class="large-text">%s</textarea></td></tr>',
+			esc_html__( 'Snippet', 'aifirstsaas-community' ),
+			esc_textarea( $post['snippet'] )
+		);
+
+		// Author name.
+		printf(
+			'<tr><th><label for="author_name">%s</label></th><td><input type="text" id="author_name" name="author_name" class="regular-text" value="%s" /></td></tr>',
+			esc_html__( 'Author name', 'aifirstsaas-community' ),
+			esc_attr( $post['author_name'] )
+		);
+
+		// Author handle.
+		printf(
+			'<tr><th><label for="author_handle">%s</label></th><td><input type="text" id="author_handle" name="author_handle" class="regular-text" value="%s" /></td></tr>',
+			esc_html__( 'Author handle', 'aifirstsaas-community' ),
+			esc_attr( $post['author_handle'] )
+		);
+
+		// Author URL.
+		printf(
+			'<tr><th><label for="author_url">%s</label></th><td><input type="url" id="author_url" name="author_url" class="large-text" value="%s" /></td></tr>',
+			esc_html__( 'Author URL', 'aifirstsaas-community' ),
+			esc_attr( $post['author_url'] )
+		);
+
+		// Author tier.
+		echo '<tr><th><label for="author_tier">' . esc_html__( 'Author tier', 'aifirstsaas-community' ) . '</label></th><td>';
+		echo '<select id="author_tier" name="author_tier">';
+		foreach ( array( 'A', 'B', 'C' ) as $t ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $t ), selected( $post['author_tier'], $t, false ), esc_html( $t ) );
+		}
+		echo '</select></td></tr>';
+
+		// Author kind.
+		echo '<tr><th><label for="author_kind">' . esc_html__( 'Author kind', 'aifirstsaas-community' ) . '</label></th><td>';
+		echo '<select id="author_kind" name="author_kind">';
+		foreach ( array( 'person', 'company', 'media' ) as $k ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $k ), selected( $post['author_kind'] ?? 'person', $k, false ), esc_html( ucfirst( $k ) ) );
+		}
+		echo '</select></td></tr>';
+
+		// Pinned.
+		printf(
+			'<tr><th>%s</th><td><label><input type="checkbox" name="is_pinned" value="1" %s /> %s</label></td></tr>',
+			esc_html__( 'Pinned', 'aifirstsaas-community' ),
+			checked( (int) $post['is_pinned'], 1, false ),
+			esc_html__( 'Pin this post to the top of the feed', 'aifirstsaas-community' )
+		);
+
+		// Posted at.
+		$posted_local = $post['posted_at'] && ! str_starts_with( $post['posted_at'], '0000' )
+			? date_i18n( 'Y-m-d\TH:i', strtotime( $post['posted_at'] ) )
+			: '';
+		printf(
+			'<tr><th><label for="posted_at">%s</label></th><td><input type="datetime-local" id="posted_at" name="posted_at" value="%s" /></td></tr>',
+			esc_html__( 'Posted at', 'aifirstsaas-community' ),
+			esc_attr( $posted_local )
+		);
+
+		// Tools (read-only display, managed by matchers).
+		echo '<tr><th>' . esc_html__( 'Matched tools', 'aifirstsaas-community' ) . '</th><td>';
+		echo $tools ? esc_html( implode( ', ', $tools ) ) : '<span style="color:#94a3b8;">' . esc_html__( 'None', 'aifirstsaas-community' ) . '</span>';
+		echo '<p class="description">' . esc_html__( 'Auto-matched from title + snippet. Re-runs on save.', 'aifirstsaas-community' ) . '</p>';
+		echo '</td></tr>';
+
+		// Features (read-only display, managed by matchers).
+		echo '<tr><th>' . esc_html__( 'AI features', 'aifirstsaas-community' ) . '</th><td>';
+		echo $features ? esc_html( implode( ', ', $features ) ) : '<span style="color:#94a3b8;">' . esc_html__( 'None', 'aifirstsaas-community' ) . '</span>';
+		echo '<p class="description">' . esc_html__( 'Auto-tagged from keyword map. Re-runs on save.', 'aifirstsaas-community' ) . '</p>';
+		echo '</td></tr>';
+
+		// Source type + UID (read-only).
+		printf(
+			'<tr><th>%s</th><td><code>%s</code> &middot; UID: <code>%s</code></td></tr>',
+			esc_html__( 'Source', 'aifirstsaas-community' ),
+			esc_html( $post['source_type'] ),
+			esc_html( $post['uid'] )
+		);
+
+		echo '</table>';
+		submit_button( __( 'Save changes', 'aifirstsaas-community' ) );
+		echo '</form>';
+		echo '</div>';
+	}
+
+	/* ================================================================== */
+	/* Handle edit form save (admin-post.php action)                      */
+	/* ================================================================== */
+
+	public function handle_edit_save(): void {
+		if ( ! isset( $_POST['action'] ) || 'aifirst_community_save_post' !== $_POST['action'] ) {
+			return;
+		}
+
+		$post_id = absint( $_POST['post_id'] ?? 0 );
+		if ( ! $post_id ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['aifirst_community_edit_nonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aifirst_community_edit_nonce'] ) ), 'aifirst_community_edit_post_' . $post_id )
+		) {
+			wp_die( esc_html__( 'Security check failed.', 'aifirstsaas-community' ) );
+		}
+
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_die( esc_html__( 'You do not have permission.', 'aifirstsaas-community' ) );
+		}
+
+		$existing = AIFirst_Community_Posts_Query::get_by_id( $post_id );
+		if ( ! $existing ) {
+			wp_die( esc_html__( 'Post not found.', 'aifirstsaas-community' ) );
+		}
+
+		$title   = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );
+		$snippet = sanitize_textarea_field( wp_unslash( $_POST['snippet'] ?? '' ) );
+		if ( mb_strlen( $snippet ) > 200 ) {
+			$snippet = mb_substr( $snippet, 0, 197 ) . '...';
+		}
+
+		$posted_at_input = sanitize_text_field( wp_unslash( $_POST['posted_at'] ?? '' ) );
+		$posted_at = $posted_at_input
+			? gmdate( 'Y-m-d H:i:s', strtotime( $posted_at_input ) )
+			: $existing['posted_at'];
+
+		$data = array(
+			'platform'      => sanitize_key( wp_unslash( $_POST['platform'] ?? $existing['platform'] ) ),
+			'status'        => sanitize_key( wp_unslash( $_POST['status'] ?? $existing['status'] ) ),
+			'title'         => $title,
+			'snippet'       => $snippet,
+			'author_name'   => sanitize_text_field( wp_unslash( $_POST['author_name'] ?? '' ) ),
+			'author_handle' => sanitize_text_field( wp_unslash( $_POST['author_handle'] ?? '' ) ),
+			'author_url'    => esc_url_raw( wp_unslash( $_POST['author_url'] ?? '' ) ),
+			'author_tier'   => sanitize_key( wp_unslash( $_POST['author_tier'] ?? 'B' ) ),
+			'author_kind'   => sanitize_key( wp_unslash( $_POST['author_kind'] ?? 'person' ) ),
+			'is_pinned'     => isset( $_POST['is_pinned'] ) ? 1 : 0,
+			'posted_at'     => $posted_at,
+		);
+
+		AIFirst_Community_Posts_Query::update( $post_id, $data );
+
+		// Re-run matchers on updated content.
+		AIFirst_Community_Matchers::match_all( $post_id, $title, $snippet );
+
+		wp_safe_redirect( add_query_arg(
+			array( 'page' => 'aifirst-community-posts', 'action' => 'edit', 'post_id' => $post_id, 'saved' => 1 ),
+			admin_url( 'admin.php' )
+		) );
+		exit;
 	}
 
 	/* ================================================================== */
@@ -203,8 +461,9 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 			'platform'    => __( 'Platform', 'aifirstsaas-community' ),
 			'author_info' => __( 'Author', 'aifirstsaas-community' ),
 			'posted_at'   => __( 'Posted', 'aifirstsaas-community' ),
+			'tools'       => __( 'Tools', 'aifirstsaas-community' ),
+			'features'    => __( 'AI Features', 'aifirstsaas-community' ),
 			'engagement'  => __( 'Engagement', 'aifirstsaas-community' ),
-			'rank_score'  => __( 'Rank', 'aifirstsaas-community' ),
 			'source_type' => __( 'Source', 'aifirstsaas-community' ),
 		);
 	}
@@ -212,7 +471,6 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 	public function get_sortable_columns(): array {
 		return array(
 			'posted_at'  => array( 'posted_at', true ),
-			'rank_score' => array( 'rank_score', false ),
 			'platform'   => array( 'platform', false ),
 			'title'      => array( 'title', false ),
 		);
@@ -243,6 +501,14 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 
 		$actions = array();
 
+		// Edit link.
+		$edit_url = add_query_arg(
+			array( 'page' => 'aifirst-community-posts', 'action' => 'edit', 'post_id' => $item['post_id'] ),
+			admin_url( 'admin.php' )
+		);
+		$actions['edit'] = '<a href="' . esc_url( $edit_url ) . '">' . esc_html__( 'Edit', 'aifirstsaas-community' ) . '</a>';
+
+		// Delete link.
 		$delete_url = wp_nonce_url(
 			add_query_arg(
 				array( 'page' => 'aifirst-community-posts', 'action' => 'delete_post', 'post_id' => $item['post_id'] ),
@@ -287,12 +553,14 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 		$name   = esc_html( $item['author_name'] ?: '—' );
 		$handle = esc_html( $item['author_handle'] );
 		$tier   = esc_html( $item['author_tier'] );
+		$kind   = esc_html( $item['author_kind'] ?? 'person' );
 
 		$out = $name;
 		if ( $handle ) {
 			$out .= ' <span style="color:#94a3b8;">' . $handle . '</span>';
 		}
 		$out .= ' <span class="aifirst-tier-badge aifirst-tier-' . esc_attr( strtolower( $tier ) ) . '">' . $tier . '</span>';
+		$out .= ' <small style="color:#94a3b8;">(' . $kind . ')</small>';
 		return $out;
 	}
 
@@ -301,6 +569,23 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 			return '<span style="color:#94a3b8;">—</span>';
 		}
 		return esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $item['posted_at'] ) ) );
+	}
+
+	protected function column_tools( $item ): string {
+		$tools = AIFirst_Community_Matchers::get_post_tools( (int) $item['post_id'] );
+		if ( ! $tools ) {
+			return '<span style="color:#94a3b8;">—</span>';
+		}
+		return esc_html( implode( ', ', array_slice( $tools, 0, 3 ) ) )
+			. ( count( $tools ) > 3 ? ' <small>(+' . ( count( $tools ) - 3 ) . ')</small>' : '' );
+	}
+
+	protected function column_features( $item ): string {
+		$features = AIFirst_Community_Matchers::get_post_features( (int) $item['post_id'] );
+		if ( ! $features ) {
+			return '<span style="color:#94a3b8;">—</span>';
+		}
+		return esc_html( implode( ', ', $features ) );
 	}
 
 	protected function column_engagement( $item ): string {
@@ -313,10 +598,6 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 			$parts[] = sprintf( __( '%s comments', 'aifirstsaas-community' ), number_format_i18n( (int) $item['eng_comments'] ) );
 		}
 		return $parts ? esc_html( implode( ' / ', $parts ) ) : '<span style="color:#94a3b8;">—</span>';
-	}
-
-	protected function column_rank_score( $item ): string {
-		return esc_html( number_format( (float) $item['rank_score'], 2 ) );
 	}
 
 	protected function column_source_type( $item ): string {
@@ -436,9 +717,18 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 		$current_platform = sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$current_source = sanitize_key( wp_unslash( $_GET['source'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$current_tier = sanitize_key( wp_unslash( $_GET['tier'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$current_feature = sanitize_key( wp_unslash( $_GET['feature'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$date_from = sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$date_to = sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) );
 
 		echo '<div class="alignleft actions">';
 
+		// Platform filter.
 		echo '<select name="platform">';
 		echo '<option value="">' . esc_html__( 'All platforms', 'aifirstsaas-community' ) . '</option>';
 		foreach ( $platforms as $slug => $p ) {
@@ -451,11 +741,43 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 		}
 		echo '</select>';
 
+		// Source filter.
 		echo '<select name="source">';
 		echo '<option value="">' . esc_html__( 'All sources', 'aifirstsaas-community' ) . '</option>';
 		printf( '<option value="collector" %s>%s</option>', selected( $current_source, 'collector', false ), esc_html__( 'Collector', 'aifirstsaas-community' ) );
 		printf( '<option value="manual" %s>%s</option>', selected( $current_source, 'manual', false ), esc_html__( 'Manual', 'aifirstsaas-community' ) );
 		echo '</select>';
+
+		// Tier filter.
+		echo '<select name="tier">';
+		echo '<option value="">' . esc_html__( 'All tiers', 'aifirstsaas-community' ) . '</option>';
+		foreach ( array( 'A', 'B', 'C' ) as $t ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $t ), selected( $current_tier, $t, false ), esc_html( 'Tier ' . $t ) );
+		}
+		echo '</select>';
+
+		// Feature filter.
+		$feature_terms = get_terms( array( 'taxonomy' => 'aifirst_feature', 'hide_empty' => false ) );
+		if ( is_array( $feature_terms ) && ! empty( $feature_terms ) ) {
+			echo '<select name="feature">';
+			echo '<option value="">' . esc_html__( 'All features', 'aifirstsaas-community' ) . '</option>';
+			foreach ( $feature_terms as $ft ) {
+				printf( '<option value="%s" %s>%s</option>', esc_attr( $ft->term_id ), selected( $current_feature, (string) $ft->term_id, false ), esc_html( $ft->name ) );
+			}
+			echo '</select>';
+		}
+
+		// Date range.
+		printf(
+			' <input type="date" name="date_from" value="%s" placeholder="%s" style="width:140px;" />',
+			esc_attr( $date_from ),
+			esc_attr__( 'From', 'aifirstsaas-community' )
+		);
+		printf(
+			' <input type="date" name="date_to" value="%s" placeholder="%s" style="width:140px;" />',
+			esc_attr( $date_to ),
+			esc_attr__( 'To', 'aifirstsaas-community' )
+		);
 
 		submit_button( __( 'Filter', 'aifirstsaas-community' ), '', 'filter_action', false );
 		echo '</div>';
@@ -467,14 +789,18 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended
 		$args = array(
-			'status'   => sanitize_key( wp_unslash( $_GET['status'] ?? '' ) ),
-			'platform' => sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) ),
-			'source'   => sanitize_key( wp_unslash( $_GET['source'] ?? '' ) ),
-			'search'   => sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) ),
-			'orderby'  => sanitize_key( wp_unslash( $_GET['orderby'] ?? 'posted_at' ) ),
-			'order'    => sanitize_key( wp_unslash( $_GET['order'] ?? 'DESC' ) ),
-			'per_page' => $per_page,
-			'offset'   => ( $paged - 1 ) * $per_page,
+			'status'    => sanitize_key( wp_unslash( $_GET['status'] ?? '' ) ),
+			'platform'  => sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) ),
+			'source'    => sanitize_key( wp_unslash( $_GET['source'] ?? '' ) ),
+			'tier'      => sanitize_key( wp_unslash( $_GET['tier'] ?? '' ) ),
+			'feature'   => sanitize_key( wp_unslash( $_GET['feature'] ?? '' ) ),
+			'date_from' => sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) ),
+			'date_to'   => sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) ),
+			'search'    => sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) ),
+			'orderby'   => sanitize_key( wp_unslash( $_GET['orderby'] ?? 'posted_at' ) ),
+			'order'     => sanitize_key( wp_unslash( $_GET['order'] ?? 'DESC' ) ),
+			'per_page'  => $per_page,
+			'offset'    => ( $paged - 1 ) * $per_page,
 		);
 		// phpcs:enable
 

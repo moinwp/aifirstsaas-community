@@ -441,9 +441,9 @@
 
 .aifirst-social-card {
 	border: 1px solid var(--af-color-slate-200);
-	border-radius: var(--af-radius-lg);
-	padding: var(--af-space-5);
-	background: var(--af-color-white);
+	border-radius: 12px;
+	padding: 20px;
+	background: #fff;
 	transition: box-shadow var(--af-transition-fast), border-color var(--af-transition-fast);
 }
 
@@ -452,15 +452,28 @@
 	border-color: var(--af-color-slate-400);
 }
 
-.aifirst-social-card__header {
+/* Header: platform badge + time ------------------------------------ */
+
+.aifirst-social-card__meta {
 	display: flex;
 	align-items: center;
-	gap: var(--af-space-2);
+	justify-content: space-between;
 	margin-bottom: var(--af-space-3);
 }
 
-.aifirst-social-card__icon {
-	display: flex;
+.aifirst-social-card__platform {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--af-text-caption);
+	font-weight: 500;
+	color: var(--af-color-slate-600);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.aifirst-social-card__platform .platform-icon {
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 18px;
@@ -469,69 +482,36 @@
 	color: var(--af-color-slate-400);
 }
 
-.aifirst-social-card__icon svg {
+.aifirst-social-card__platform .platform-icon svg {
 	width: 100%;
 	height: 100%;
 }
 
-.aifirst-social-card__platform {
-	font-size: var(--af-text-caption);
-	font-weight: 500;
-	color: var(--af-color-slate-600);
-	text-transform: uppercase;
-	letter-spacing: 0.03em;
-}
-
-.aifirst-social-card__pinned {
-	font-size: 14px;
-	margin-left: auto;
-}
-
-.aifirst-social-card__title {
-	font-size: var(--af-text-body);
-	font-weight: 600;
-	line-height: 1.4;
-	margin: 0 0 var(--af-space-2) 0;
-	color: var(--af-color-slate-800);
-}
-
-.aifirst-social-card__title a {
-	color: inherit;
-	text-decoration: none;
-}
-
-.aifirst-social-card__title a:hover {
-	color: var(--af-color-brand-primary);
-}
-
-.aifirst-social-card__title a:focus-visible {
-	outline: 3px solid rgba(37, 99, 235, 0.2);
-	outline-offset: 2px;
-}
-
-.aifirst-social-card__snippet {
-	font-size: var(--af-text-body-sm);
-	color: var(--af-color-slate-600);
-	line-height: 1.5;
-	margin: 0 0 var(--af-space-3) 0;
-	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-}
-
-.aifirst-social-card__meta {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--af-space-2);
+.aifirst-social-card__time {
 	font-size: var(--af-text-caption);
 	color: var(--af-color-slate-400);
 }
 
-.aifirst-social-card__meta > *:not(:last-child)::after {
-	content: '\00B7';
-	margin-left: var(--af-space-2);
+/* Title ------------------------------------------------------------ */
+
+.aifirst-social-card__title {
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0 0 var(--af-space-2) 0;
+	color: var(--af-color-ink);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Author line ------------------------------------------------------ */
+
+.aifirst-social-card__author {
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-slate-600);
+	margin: 0 0 var(--af-space-2) 0;
 }
 
 .aifirst-social-card__author a {
@@ -542,6 +522,47 @@
 .aifirst-social-card__author a:hover {
 	color: var(--af-color-brand-primary);
 	text-decoration: underline;
+}
+
+.aifirst-social-card__handle {
+	color: var(--af-color-slate-400);
+}
+
+/* Snippet ---------------------------------------------------------- */
+
+.aifirst-social-card__snippet {
+	font-size: var(--af-text-body-sm);
+	color: var(--af-color-slate-600);
+	line-height: 1.5;
+	margin: 0 0 var(--af-space-3) 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* CTA: ghost button ------------------------------------------------ */
+
+.aifirst-social-card__cta {
+	display: inline-block;
+	padding: var(--af-space-2) var(--af-space-4);
+	font-size: var(--af-text-body-sm);
+	font-weight: 500;
+	color: var(--af-color-brand-primary);
+	border: 1px solid var(--af-color-brand-primary);
+	border-radius: var(--af-radius-md);
+	text-decoration: none;
+	transition: background var(--af-transition-fast), color var(--af-transition-fast);
+}
+
+.aifirst-social-card__cta:hover {
+	background: var(--af-color-brand-primary);
+	color: #fff;
+}
+
+.aifirst-social-card__cta:focus-visible {
+	outline: 3px solid rgba(37, 99, 235, 0.2);
+	outline-offset: 2px;
 }
 
 /* Tier badges — reused in admin and frontend */
@@ -576,6 +597,14 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.aifirst-social-card {
+		transition: none;
+	}
+
+	.aifirst-social-card:hover {
+		box-shadow: none;
+	}
+
+	.aifirst-social-card__cta {
 		transition: none;
 	}
 }

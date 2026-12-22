@@ -13,9 +13,6 @@ class AIFirst_Community_Quick_Add {
 		add_action( 'admin_init', array( $this, 'handle_quick_add' ) );
 	}
 
-	/**
-	 * Process a Quick Add form submission.
-	 */
 	public function handle_quick_add(): void {
 		if ( ! isset( $_POST['aifirst_community_quickadd_nonce'] ) ) {
 			return;
@@ -85,7 +82,6 @@ class AIFirst_Community_Quick_Add {
 			return new \WP_Error( 'blocked_domain', __( 'This domain is blocked.', 'aifirstsaas-community' ) );
 		}
 
-		// Check for duplicate.
 		$existing = AIFirst_Community_Posts_Query::get_by_canonical_url( $canonical );
 		if ( $existing ) {
 			return array(
@@ -117,6 +113,12 @@ class AIFirst_Community_Quick_Add {
 			? gmdate( 'Y-m-d H:i:s', strtotime( $details['posted_at'] ) )
 			: current_time( 'mysql', true );
 
+		// Tier auto-fill from People + Companies & Media CSVs.
+		$tier_lookup  = AIFirst_Community_Tiers::lookup( $author_handle, $platform );
+		$author_tier  = $tier_lookup['tier'];
+		$author_kind  = $tier_lookup['kind'];
+
+		// Status: published if we got a title, pending ("needs details") if not.
 		$status = ( '' === $title ) ? 'pending' : 'published';
 
 		$data = array(
@@ -131,8 +133,8 @@ class AIFirst_Community_Quick_Add {
 			'author_name'   => $author_name,
 			'author_handle' => $author_handle,
 			'author_url'    => $author_url,
-			'author_tier'   => 'B',
-			'author_kind'   => 'person',
+			'author_tier'   => $author_tier,
+			'author_kind'   => $author_kind,
 			'posted_at'     => $posted_at,
 			'eng_primary'   => ! empty( $details['eng_primary'] ) ? (int) $details['eng_primary'] : null,
 			'eng_comments'  => ! empty( $details['eng_comments'] ) ? (int) $details['eng_comments'] : null,
@@ -144,6 +146,9 @@ class AIFirst_Community_Quick_Add {
 		if ( ! $post_id ) {
 			return new \WP_Error( 'insert_failed', __( 'Could not save the post.', 'aifirstsaas-community' ) );
 		}
+
+		// Run matchers: tool matching + AI feature tagging.
+		AIFirst_Community_Matchers::match_all( $post_id, $title, $snippet );
 
 		return array(
 			'post_id'  => $post_id,
@@ -164,13 +169,11 @@ class AIFirst_Community_Quick_Add {
 
 		$host = strtolower( $parsed['host'] );
 
-		// Unify domains.
 		$host = str_replace( 'twitter.com', 'x.com', $host );
 		$host = preg_replace( '/^(old|np)\.reddit\.com$/', 'www.reddit.com', $host );
 
 		$path = $parsed['path'] ?? '/';
 
-		// Expand youtu.be short URLs.
 		if ( 'youtu.be' === $host ) {
 			$video_id = ltrim( $path, '/' );
 			$host     = 'www.youtube.com';
@@ -178,7 +181,6 @@ class AIFirst_Community_Quick_Add {
 			$parsed['query'] = 'v=' . $video_id;
 		}
 
-		// Strip tracking params.
 		$query = '';
 		if ( ! empty( $parsed['query'] ) ) {
 			parse_str( $parsed['query'], $params );
@@ -191,7 +193,6 @@ class AIFirst_Community_Quick_Add {
 			}
 		}
 
-		// Strip trailing slash.
 		$path = rtrim( $path, '/' );
 		if ( '' === $path ) {
 			$path = '';
@@ -260,8 +261,6 @@ class AIFirst_Community_Quick_Add {
 	/* ------------------------------------------------------------------ */
 
 	/**
-	 * Look up post details from one source: oEmbed, public API, or OG tags.
-	 *
 	 * @return array{title: string, snippet: string, author_name: string, author_handle: string, author_url: string, posted_at: string, site_name: string, eng_primary: int|null, eng_comments: int|null}
 	 */
 	private function lookup_details( string $url, string $platform ): array {
@@ -295,9 +294,6 @@ class AIFirst_Community_Quick_Add {
 		}
 	}
 
-	/**
-	 * Generic oEmbed lookup. Strips HTML, extracts only text fields.
-	 */
 	private function lookup_oembed( string $oembed_url, string $platform ): ?array {
 		$response = wp_remote_get( $oembed_url, array( 'timeout' => 10 ) );
 
@@ -331,7 +327,6 @@ class AIFirst_Community_Quick_Add {
 		} elseif ( 'reddit' === $platform ) {
 			$result['title'] = sanitize_text_field( $data['title'] ?? '' );
 		} else {
-			// X, Bluesky — extract plain text from the HTML field.
 			$html_text = wp_strip_all_tags( $data['html'] ?? '' );
 			$html_text = html_entity_decode( $html_text, ENT_QUOTES, 'UTF-8' );
 			$html_text = trim( preg_replace( '/\s+/', ' ', $html_text ) );
@@ -406,7 +401,7 @@ class AIFirst_Community_Quick_Add {
 			'title'         => sanitize_text_field( $data['title'] ?? '' ),
 			'snippet'       => sanitize_text_field( $data['description'] ?? '' ),
 			'author_name'   => sanitize_text_field( $user['name'] ?? '' ),
-			'author_handle' => sanitize_text_field( $user['username'] ?? '' ),
+			'author_handle' => ! empty( $user['username'] ) ? '@' . sanitize_text_field( $user['username'] ) : '',
 			'author_url'    => ! empty( $user['username'] ) ? 'https://dev.to/' . rawurlencode( $user['username'] ) : '',
 			'posted_at'     => $data['published_at'] ?? '',
 			'site_name'     => '',
@@ -473,7 +468,6 @@ class AIFirst_Community_Quick_Add {
 		if ( preg_match( $pattern, $html, $matches ) ) {
 			return sanitize_text_field( html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' ) );
 		}
-		// Try reversed attribute order.
 		$pattern2 = '/<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']' . preg_quote( $property, '/' ) . '["\'][^>]*>/i';
 		if ( preg_match( $pattern2, $html, $matches ) ) {
 			return sanitize_text_field( html_entity_decode( $matches[1], ENT_QUOTES, 'UTF-8' ) );
@@ -481,7 +475,7 @@ class AIFirst_Community_Quick_Add {
 		return '';
 	}
 
-	private static function extract_handle_from_url( string $url ): string {
+	public static function extract_handle_from_url( string $url ): string {
 		$path = wp_parse_url( $url, PHP_URL_PATH );
 		if ( ! $path ) {
 			return '';
