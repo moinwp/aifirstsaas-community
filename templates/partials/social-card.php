@@ -45,10 +45,31 @@ if ( file_exists( $icon_path ) ) {
 $display_name  = AIFirst_Community_Posts_Query::get_platform_name( $platform, $site_name );
 $post_url      = esc_url( $post['post_url'] );
 $title         = esc_html( $post['title'] ?: __( '(untitled)', 'aifirstsaas-community' ) );
-$snippet       = esc_html( $post['snippet'] );
-$author_name   = esc_html( $post['author_name'] );
-$author_handle = esc_html( $post['author_handle'] );
-$author_url    = esc_url( $post['author_url'] );
+$raw_snippet   = $post['snippet'];
+
+// Hide snippet when it starts with the same text as the title.
+if ( '' !== $raw_snippet && '' !== $post['title'] ) {
+	$title_norm   = mb_strtolower( trim( $post['title'] ) );
+	$snippet_norm = mb_strtolower( trim( $raw_snippet ) );
+	if ( str_starts_with( $snippet_norm, $title_norm ) ) {
+		$raw_snippet = '';
+	}
+}
+$snippet = esc_html( $raw_snippet );
+$raw_name   = $post['author_name'];
+$raw_handle = $post['author_handle'];
+$author_url = esc_url( $post['author_url'] );
+
+// Deduplicate: if name equals handle (ignoring @ and case), show once as @handle.
+$norm_name   = strtolower( ltrim( $raw_name, '@' ) );
+$norm_handle = strtolower( ltrim( $raw_handle, '@' ) );
+if ( '' !== $norm_name && $norm_name === $norm_handle ) {
+	$raw_name   = '';
+	$raw_handle = str_starts_with( $raw_handle, '@' ) ? $raw_handle : '@' . $raw_handle;
+}
+
+$author_name   = esc_html( $raw_name );
+$author_handle = esc_html( $raw_handle );
 
 // Time display: relative if < 30 days, date otherwise.
 $time_display = '';

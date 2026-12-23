@@ -338,9 +338,10 @@ class AIFirst_Community_Quick_Add {
 			$html_text = trim( preg_replace( '/\s+/', ' ', $html_text ) );
 
 			if ( $html_text ) {
-				$first_sentence = self::first_sentence( $html_text, 120 );
+				$first_sentence    = self::first_sentence( $html_text, 120 );
 				$result['title']   = $first_sentence;
-				$result['snippet'] = mb_substr( $html_text, 0, 200 );
+				$remainder         = trim( mb_substr( $html_text, mb_strlen( $first_sentence ) ) );
+				$result['snippet'] = '' !== $remainder ? mb_substr( $remainder, 0, 200 ) : '';
 			}
 		}
 

@@ -56,8 +56,14 @@ $base_url = home_url( '/pulse/' );
 
 		<header class="aifirst-community-landing__header">
 			<h1><?php esc_html_e( 'AI Pulse', 'aifirstsaas-community' ); ?></h1>
+			<?php
+			$pulse_intro = $settings['pulse_intro'] ?? '';
+			if ( '' === $pulse_intro ) {
+				$pulse_intro = __( 'What builders, founders and users are saying about AI SaaS tools right now, gathered from across the web.', 'aifirstsaas-community' );
+			}
+			?>
 			<p class="aifirst-community-landing__intro">
-				<?php esc_html_e( 'Real posts about AI SaaS from across the web — curated, not scraped.', 'aifirstsaas-community' ); ?>
+				<?php echo esc_html( $pulse_intro ); ?>
 			</p>
 		</header>
 

@@ -149,6 +149,7 @@ class AIFirst_Community_Admin {
 				'show_tool_slider'       => isset( $_POST['show_tool_slider'] ),
 				'tool_slider_count'      => min( max( 1, absint( $_POST['tool_slider_count'] ?? 6 ) ), 20 ),
 				'feature_keywords'       => $feature_kw,
+				'pulse_intro'            => sanitize_text_field( wp_unslash( $_POST['pulse_intro'] ?? '' ) ),
 			);
 			update_option( 'aifirst_community_feed_settings', $feed_settings );
 
@@ -226,6 +227,17 @@ class AIFirst_Community_Admin {
 				<p class="description"><?php esc_html_e( 'Settings for the AI Pulse feed. The collector writes posts.json; WordPress pulls it on cron.', 'aifirstsaas-community' ); ?></p>
 
 				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row">
+							<label for="pulse_intro"><?php esc_html_e( 'Intro text', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="pulse_intro" name="pulse_intro" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['pulse_intro'] ?? '' ); ?>"
+								placeholder="<?php esc_attr_e( 'What builders, founders and users are saying about AI SaaS tools right now, gathered from across the web.', 'aifirstsaas-community' ); ?>" />
+							<p class="description"><?php esc_html_e( 'Shown below the AI Pulse heading. Leave blank for the default.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row">
 							<label for="posts_json_url"><?php esc_html_e( 'posts.json URL', 'aifirstsaas-community' ); ?></label>

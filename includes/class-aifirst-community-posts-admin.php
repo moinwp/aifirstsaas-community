@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class AIFirst_Community_Posts_Admin {
 
 	public function __construct() {
-		add_action( 'admin_menu', array( $this, 'register_menus' ) );
+		add_action( 'admin_menu', array( $this, 'register_menus' ), 20 );
 		add_action( 'admin_init', array( $this, 'handle_edit_save' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ) );
 	}

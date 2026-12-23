@@ -27,7 +27,7 @@ $total_pages = (int) ceil( $total_tools / $per_page );
 		<header class="aifirst-community-landing__header">
 			<h1><?php esc_html_e( 'AI Pulse', 'aifirstsaas-community' ); ?></h1>
 			<p class="aifirst-community-landing__intro">
-				<?php esc_html_e( 'Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated.', 'aifirstsaas-community' ); ?>
+				<?php esc_html_e( 'Find where people are talking about AI SaaS tools: Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated.', 'aifirstsaas-community' ); ?>
 			</p>
 		</header>
 

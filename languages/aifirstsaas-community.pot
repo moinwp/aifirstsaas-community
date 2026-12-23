@@ -1,1235 +1,1369 @@
-# Translation file for aifirstsaas-community.
-# Copyright (C) 2026 AI First SaaS
-# This file is distributed under the same license as the plugin.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AI First SaaS
+# This file is distributed under the same license as the AI First SaaS: AI Pulse package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: AI First SaaS AI Pulse 1.3.4\n"
-"POT-Creation-Date: 2026-12-23 18:58+0000\n"
+"Project-Id-Version: AI First SaaS: AI Pulse 1.3.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 19:49+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: auto-extracted
-msgid "%1$s (%2$s ago)"
-msgstr ""
-
-#: auto-extracted
-msgid "%1$s (in %2$s)"
-msgstr ""
-
-#: auto-extracted
-msgid "%d fetched"
-msgstr ""
-
-#: auto-extracted
-msgid "%d kept"
-msgstr ""
-
-#: auto-extracted
-msgid "%d link deactivated."
-msgstr ""
-
-#: auto-extracted
-msgid "%d link deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "%d link marked as reviewed."
-msgstr ""
-
-#: auto-extracted
-msgid "%d links deactivated."
-msgstr ""
-
-#: auto-extracted
-msgid "%d links deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "%d links marked as reviewed."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post approved."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post hidden."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post pinned."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post rejected."
-msgstr ""
-
-#: auto-extracted
-msgid "%d post unpinned."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts approved."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts hidden."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts pinned."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts rejected."
-msgstr ""
-
-#: auto-extracted
-msgid "%d posts unpinned."
-msgstr ""
-
-#: auto-extracted
-msgid "%d rejected"
-msgstr ""
-
-#: auto-extracted
-msgid "%d tool link has not been reviewed in 90+ days."
-msgstr ""
-
-#: auto-extracted
-msgid "%d tool links have not been reviewed in 90+ days."
-msgstr ""
-
-#: auto-extracted
-msgid "%s ago"
-msgstr ""
-
-#: auto-extracted
-msgid "%s comments"
-msgstr ""
-
-#: auto-extracted
-msgid "%s post"
-msgstr ""
-
-#: auto-extracted
-msgid "%s posts"
-msgstr ""
-
-#: auto-extracted
-msgid "(no title)"
-msgstr ""
-
-#: auto-extracted
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: auto-extracted
-msgid "(unknown tool)"
-msgstr ""
-
-#: auto-extracted
-msgid "(untitled)"
-msgstr ""
-
-#: auto-extracted
-msgid "+ Add link"
-msgstr ""
-
-#: auto-extracted
-msgid "AI Features"
-msgstr ""
-
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:26
+#: includes/class-aifirst-community-admin.php:27
+#: templates/public/pulse-feed.php:54 templates/public/pulse-feed.php:58
+#: templates/public/pulse-phase1.php:24 templates/public/pulse-phase1.php:28
 msgid "AI Pulse"
 msgstr ""
 
-#: auto-extracted
-msgid "AI Pulse Settings"
-msgstr ""
-
-#: auto-extracted
-msgid "AI Pulse page template"
-msgstr ""
-
-#: auto-extracted
-msgid "AI Pulse posts are on the way. Check back soon."
-msgstr ""
-
-#: auto-extracted
-msgid "AI Pulse: posts about %s"
-msgstr ""
-
-#: auto-extracted
-msgid "AI Pulse: the slug \"pulse\" is already used by a page, post or term. The /pulse/ page cannot load until this conflict is resolved."
-msgstr ""
-
-#: auto-extracted
-msgid "AI feature"
-msgstr ""
-
-#: auto-extracted
-msgid "AI feature keyword map"
-msgstr ""
-
-#: auto-extracted
-msgid "AI features"
-msgstr ""
-
-#: auto-extracted
-msgid "Add"
-msgstr ""
-
-#: auto-extracted
-msgid "Add Post"
-msgstr ""
-
-#: auto-extracted
-msgid "Add to AI Pulse"
-msgstr ""
-
-#: auto-extracted
-msgid "Added"
-msgstr ""
-
-#: auto-extracted
-msgid "All"
-msgstr ""
-
-#: auto-extracted
-msgid "All features"
-msgstr ""
-
-#: auto-extracted
-msgid "All link URLs must use https://"
-msgstr ""
-
-#: auto-extracted
-msgid "All platforms"
-msgstr ""
-
-#: auto-extracted
-msgid "All sources"
-msgstr ""
-
-#: auto-extracted
-msgid "All tiers"
-msgstr ""
-
-#: auto-extracted
-msgid "All time"
-msgstr ""
-
-#: auto-extracted
-msgid "All tool links have been reviewed in the last 90 days."
-msgstr ""
-
-#: auto-extracted
-msgid "Approve"
-msgstr ""
-
-#: auto-extracted
-msgid "Author"
-msgstr ""
-
-#: auto-extracted
-msgid "Author URL"
-msgstr ""
-
-#: auto-extracted
-msgid "Author handle"
-msgstr ""
-
-#: auto-extracted
-msgid "Author kind"
-msgstr ""
-
-#: auto-extracted
-msgid "Author name"
-msgstr ""
-
-#: auto-extracted
-msgid "Author tier"
-msgstr ""
-
-#: auto-extracted
-msgid "Auto-matched from title + snippet. Re-runs on save."
-msgstr ""
-
-#: auto-extracted
-msgid "Auto-publish policy"
-msgstr ""
-
-#: auto-extracted
-msgid "Auto-tagged from keyword map. Re-runs on save."
-msgstr ""
-
-#: auto-extracted
-msgid "Back to list"
-msgstr ""
-
-#: auto-extracted
-msgid "Blocked domains"
-msgstr ""
-
-#: auto-extracted
-msgid "Bluesky"
-msgstr ""
-
-#: auto-extracted
-msgid "Bluesky URL must be a post (e.g. bsky.app/profile/handle/post/id)."
-msgstr ""
-
-#: auto-extracted
-msgid "Bookmarklet"
-msgstr ""
-
-#: auto-extracted
-msgid "Breadcrumb"
-msgstr ""
-
-#: auto-extracted
-msgid "By default, duplicate links are skipped. Check this to overwrite label and description of existing links."
-msgstr ""
-
-#: auto-extracted
-msgid "CSV Format"
-msgstr ""
-
-#: auto-extracted
-msgid "CSV file"
-msgstr ""
-
-#: auto-extracted
-msgid "Card Preview"
-msgstr ""
-
-#: auto-extracted
-msgid "Clear filters"
-msgstr ""
-
-#: auto-extracted
-msgid "Collector"
-msgstr ""
-
-#: auto-extracted
-msgid "Collector Run Report"
-msgstr ""
-
-#: auto-extracted
-msgid "Comma-separated keywords for each AI feature type. Posts matching these keywords are auto-tagged."
-msgstr ""
-
-#: auto-extracted
-msgid "Community Discussion"
-msgstr ""
-
-#: auto-extracted
-msgid "Companies & Media"
-msgstr ""
-
-#: auto-extracted
-msgid "Company cap (%)"
-msgstr ""
-
-#: auto-extracted
-msgid "Could not open file."
-msgstr ""
-
-#: auto-extracted
-msgid "Could not save the post."
-msgstr ""
-
-#: auto-extracted
-msgid "Data"
-msgstr ""
-
-#: auto-extracted
-msgid "Deactivate"
-msgstr ""
-
-#: auto-extracted
-msgid "Delete"
-msgstr ""
-
-#: auto-extracted
-msgid "Delete plugin data on uninstall"
-msgstr ""
-
-#: auto-extracted
-msgid "Delete this link?"
-msgstr ""
-
-#: auto-extracted
-msgid "Delete this post?"
-msgstr ""
-
-#: auto-extracted
-msgid "Description (optional)"
-msgstr ""
-
-#: auto-extracted
-msgid "Dev.to"
-msgstr ""
-
-#: auto-extracted
-msgid "Dev.to URL must be an article (e.g. dev.to/user/article-slug)."
-msgstr ""
-
-#: auto-extracted
-msgid "Dev.to article"
-msgstr ""
-
-#: auto-extracted
-msgid "Discord"
-msgstr ""
-
-#: auto-extracted
-msgid "Discord community"
-msgstr ""
-
-#: auto-extracted
-msgid "Display"
-msgstr ""
-
-#: auto-extracted
-msgid "Drag this button to your bookmarks bar!"
-msgstr ""
-
-#: auto-extracted
-msgid "Drag this to your bookmarks bar. Click it on any page to Quick Add that URL as a social post."
-msgstr ""
-
-#: auto-extracted
-msgid "Drag to bookmarks bar"
-msgstr ""
-
-#: auto-extracted
-msgid "Duplicate"
-msgstr ""
-
-#: auto-extracted
-msgid "Duplicates"
-msgstr ""
-
-#: auto-extracted
-msgid "Dups"
-msgstr ""
-
-#: auto-extracted
-msgid "Duration"
-msgstr ""
-
-#: auto-extracted
-msgid "Edit"
-msgstr ""
-
-#: auto-extracted
-msgid "Edit Post"
-msgstr ""
-
-#: auto-extracted
-msgid "Email the site admin when the feed goes stale (one email per stale period)"
-msgstr ""
-
-#: auto-extracted
-msgid "Empty CSV file."
-msgstr ""
-
-#: auto-extracted
-msgid "Engagement"
-msgstr ""
-
-#: auto-extracted
-msgid "Error"
-msgstr ""
-
-#: auto-extracted
-msgid "Errors"
-msgstr ""
-
-#: auto-extracted
-msgid "Example"
-msgstr ""
-
-#: auto-extracted
-msgid "Feed"
-msgstr ""
-
-#: auto-extracted
-msgid "Feed Sync"
-msgstr ""
-
-#: auto-extracted
-msgid "Feed is stale."
-msgstr ""
-
-#: auto-extracted
-msgid "Feed window (days)"
-msgstr ""
-
-#: auto-extracted
-msgid "Fetched"
-msgstr ""
-
-#: auto-extracted
-msgid "Field"
-msgstr ""
-
-#: auto-extracted
-msgid "Filter"
-msgstr ""
-
-#: auto-extracted
-msgid "Filter by platform"
-msgstr ""
-
-#: auto-extracted
-msgid "Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated."
-msgstr ""
-
-#: auto-extracted
-msgid "For reliable scheduling, add a real server cron in Hostinger hPanel that hits %s every 15 minutes."
-msgstr ""
-
-#: auto-extracted
-msgid "From"
-msgstr ""
-
-#: auto-extracted
-msgid "Generated"
-msgstr ""
-
-#: auto-extracted
-msgid "GitHub"
-msgstr ""
-
-#: auto-extracted
-msgid "Go to Sync"
-msgstr ""
-
-#: auto-extracted
-msgid "HTTP %d from posts.json URL."
-msgstr ""
-
-#: auto-extracted
-msgid "Hacker News"
-msgstr ""
-
-#: auto-extracted
-msgid "Hacker News URL must be an item (e.g. news.ycombinator.com/item?id=123)."
-msgstr ""
-
-#: auto-extracted
-msgid "Hacker News discussion"
-msgstr ""
-
-#: auto-extracted
-msgid "Half-life (hours)"
-msgstr ""
-
-#: auto-extracted
-msgid "Hidden"
-msgstr ""
-
-#: auto-extracted
-msgid "Hide"
-msgstr ""
-
-#: auto-extracted
-msgid "Home"
-msgstr ""
-
-#: auto-extracted
-msgid "Import"
-msgstr ""
-
-#: auto-extracted
-msgid "Import Tool Links"
-msgstr ""
-
-#: auto-extracted
-msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
-msgstr ""
-
-#: auto-extracted
-msgid "Invalid JSON in posts.json."
-msgstr ""
-
-#: auto-extracted
-msgid "Invalid upload."
-msgstr ""
-
-#: auto-extracted
-msgid "Label"
-msgstr ""
-
-#: auto-extracted
-msgid "Label (optional)"
-msgstr ""
-
-#: auto-extracted
-msgid "Last 30 days"
-msgstr ""
-
-#: auto-extracted
-msgid "Last 7 days"
-msgstr ""
-
-#: auto-extracted
-msgid "Last Reviewed"
-msgstr ""
-
-#: auto-extracted
-msgid "Last successful import"
-msgstr ""
-
-#: auto-extracted
-msgid "Last successful import: %s ago."
-msgstr ""
-
-#: auto-extracted
-msgid "Leave blank for the default."
-msgstr ""
-
-#: auto-extracted
-msgid "Link deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "LinkedIn"
-msgstr ""
-
-#: auto-extracted
-msgid "LinkedIn URL must be a post (/posts/... or /feed/update/...)."
-msgstr ""
-
-#: auto-extracted
-msgid "Links curated %s"
-msgstr ""
-
-#: auto-extracted
-msgid "Manual"
-msgstr ""
-
-#: auto-extracted
-msgid "Manual default percentile"
-msgstr ""
-
-#: auto-extracted
-msgid "Mark as reviewed"
-msgstr ""
-
-#: auto-extracted
-msgid "Matched tools"
-msgstr ""
-
-#: auto-extracted
-msgid "Maximum 10 links per tool."
-msgstr ""
-
-#: auto-extracted
-msgid "Maximum 10 links per tool. URLs must use https://."
-msgstr ""
-
-#: auto-extracted
-msgid "Meta description"
-msgstr ""
-
-#: auto-extracted
-msgid "Missing posts array."
-msgstr ""
-
-#: auto-extracted
-msgid "Missing required column: %s"
-msgstr ""
-
-#: auto-extracted
-msgid "Mix caps"
-msgstr ""
-
-#: auto-extracted
-msgid "Most popular"
-msgstr ""
-
-#: auto-extracted
-msgid "Needs details"
-msgstr ""
-
-#: auto-extracted
-msgid "Never"
-msgstr ""
-
-#: auto-extracted
-msgid "Newest"
-msgstr ""
-
-#: auto-extracted
-msgid "Next"
-msgstr ""
-
-#: auto-extracted
-msgid "Next page"
-msgstr ""
-
-#: auto-extracted
-msgid "Next scheduled run"
-msgstr ""
-
-#: auto-extracted
-msgid "No aifirst_feature terms found. These are created by the core directory plugin."
-msgstr ""
-
-#: auto-extracted
-msgid "No file uploaded."
-msgstr ""
-
-#: auto-extracted
-msgid "No posts match these filters."
-msgstr ""
-
-#: auto-extracted
-msgid "No posts.json URL configured."
-msgstr ""
-
-#: auto-extracted
-msgid "No published posts yet."
-msgstr ""
-
-#: auto-extracted
-msgid "No single platform over this %; company-kind posts max this %."
-msgstr ""
-
-#: auto-extracted
-msgid "No sync runs yet."
-msgstr ""
-
-#: auto-extracted
-msgid "None"
-msgstr ""
-
-#: auto-extracted
-msgid "Not scheduled"
-msgstr ""
-
-#: auto-extracted
-msgid "Nothing (everything goes to Pending)"
-msgstr ""
-
-#: auto-extracted
-msgid "Older"
-msgstr ""
-
-#: auto-extracted
-msgid "One domain per line. producthunt.com is always blocked and cannot be removed."
-msgstr ""
-
-#: auto-extracted
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#: auto-extracted
-msgid "Pagination"
-msgstr ""
-
-#: auto-extracted
-msgid "Paste any post URL (X, Reddit, YouTube, HN, Bluesky, Dev.to, LinkedIn...)"
-msgstr ""
-
-#: auto-extracted
-msgid "Paste the URL of any social post and it will be added with details filled in automatically."
-msgstr ""
-
-#: auto-extracted
-msgid "Pending"
-msgstr ""
-
-#: auto-extracted
-msgid "People"
-msgstr ""
-
-#: auto-extracted
-msgid "Phase 1 stub (tools with community links)"
-msgstr ""
-
-#: auto-extracted
-msgid "Pin"
-msgstr ""
-
-#: auto-extracted
-msgid "Pin this post to the top of the feed"
-msgstr ""
-
-#: auto-extracted
-msgid "Pinned"
-msgstr ""
-
-#: auto-extracted
-msgid "Platform"
-msgstr ""
-
-#: auto-extracted
-msgid "Platform cap (%)"
-msgstr ""
-
-#: auto-extracted
-msgid "Please enter a URL."
-msgstr ""
-
-#: auto-extracted
-msgid "Post URL"
-msgstr ""
-
-#: auto-extracted
-msgid "Post added: %s"
-msgstr ""
-
-#: auto-extracted
-msgid "Post approved."
-msgstr ""
-
-#: auto-extracted
-msgid "Post deleted."
-msgstr ""
-
-#: auto-extracted
-msgid "Post hidden."
-msgstr ""
-
-#: auto-extracted
-msgid "Post not found."
-msgstr ""
-
-#: auto-extracted
-msgid "Post updated."
-msgstr ""
-
-#: auto-extracted
-msgid "Posted"
-msgstr ""
-
-#: auto-extracted
-msgid "Posted at"
-msgstr ""
-
-#: auto-extracted
-msgid "Posts"
-msgstr ""
-
-#: auto-extracted
-msgid "Preview"
-msgstr ""
-
-#: auto-extracted
-msgid "Previous"
-msgstr ""
-
-#: auto-extracted
-msgid "Previous page"
-msgstr ""
-
-#: auto-extracted
-msgid "Public URL to the collector-generated posts.json file."
-msgstr ""
-
-#: auto-extracted
-msgid "Published"
-msgstr ""
-
-#: auto-extracted
-msgid "Published-to-web CSV URLs from the Tier A Google Sheet. People tab: name, x_handle, bluesky_handle, approve. Companies & Media tab: name, type, x_handle, approve."
-msgstr ""
-
-#: auto-extracted
-msgid "Ranking"
-msgstr ""
-
-#: auto-extracted
-msgid "Real posts about AI SaaS from across the web — curated, not scraped."
-msgstr ""
-
-#: auto-extracted
-msgid "Real posts about AI SaaS from across the web."
-msgstr ""
-
-#: auto-extracted
-msgid "Reddit"
-msgstr ""
-
-#: auto-extracted
-msgid "Reddit URL must be a post (e.g. reddit.com/r/sub/comments/id/...)."
-msgstr ""
-
-#: auto-extracted
-msgid "Reddit discussion"
-msgstr ""
-
-#: auto-extracted
-msgid "Reject"
-msgstr ""
-
-#: auto-extracted
-msgid "Rejected"
-msgstr ""
-
-#: auto-extracted
-msgid "Remove"
-msgstr ""
-
-#: auto-extracted
-msgid "Reviewed before"
-msgstr ""
-
-#: auto-extracted
-msgid "Row %1$d: invalid platform \"%2$s\"."
-msgstr ""
-
-#: auto-extracted
-msgid "Row %1$d: tool \"%2$s\" not found."
-msgstr ""
-
-#: auto-extracted
-msgid "Row %d: URL exceeds 2048 characters."
-msgstr ""
-
-#: auto-extracted
-msgid "Row %d: database insert failed."
-msgstr ""
-
-#: auto-extracted
-msgid "Row %d: missing required value (tool_slug, platform, or url)."
-msgstr ""
-
-#: auto-extracted
-msgid "Row %d: not enough columns."
-msgstr ""
-
-#: auto-extracted
-msgid "Run ID"
-msgstr ""
-
-#: auto-extracted
-msgid "SEO page title"
-msgstr ""
-
-#: auto-extracted
-msgid "Save changes"
-msgstr ""
-
-#: auto-extracted
-msgid "Search posts"
-msgstr ""
-
-#: auto-extracted
-msgid "Search tools"
-msgstr ""
-
-#: auto-extracted
-msgid "Section subtitle"
-msgstr ""
-
-#: auto-extracted
-msgid "Section title"
-msgstr ""
-
-#: auto-extracted
-msgid "Security check failed."
-msgstr ""
-
-#: auto-extracted
-msgid "See all in AI Pulse"
-msgstr ""
-
-#: auto-extracted
-msgid "Select platform"
-msgstr ""
-
-#: auto-extracted
-msgid "Settings"
-msgstr ""
-
-#: auto-extracted
-msgid "Settings for the AI Pulse feed. The collector writes posts.json; WordPress pulls it on cron."
-msgstr ""
-
-#: auto-extracted
-msgid "Settings saved."
-msgstr ""
-
-#: auto-extracted
-msgid "Setup Note"
-msgstr ""
-
-#: auto-extracted
-msgid "Show AI Pulse posts on tool pages"
-msgstr ""
-
-#: auto-extracted
-msgid "Show links last reviewed before this date"
-msgstr ""
-
-#: auto-extracted
-msgid "Show tool page links"
-msgstr ""
-
-#: auto-extracted
-msgid "Skip"
-msgstr ""
-
-#: auto-extracted
-msgid "Slider minimum before backfill"
-msgstr ""
-
-#: auto-extracted
-msgid "Snippet"
-msgstr ""
-
-#: auto-extracted
-msgid "Social feed is stale."
-msgstr ""
-
-#: auto-extracted
-msgid "Social posts"
-msgstr ""
-
-#: auto-extracted
-msgid "Sort order"
-msgstr ""
-
-#: auto-extracted
-msgid "Source"
-msgstr ""
-
-#: auto-extracted
-msgid "Stale alert (hours)"
-msgstr ""
-
-#: auto-extracted
-msgid "Started"
-msgstr ""
-
-#: auto-extracted
-msgid "Status"
-msgstr ""
-
-#: auto-extracted
-msgid "Supported platforms"
-msgstr ""
-
-#: auto-extracted
-msgid "Sync"
-msgstr ""
-
-#: auto-extracted
-msgid "Sync Log (last 50 runs)"
-msgstr ""
-
-#: auto-extracted
-msgid "Sync Now"
-msgstr ""
-
-#: auto-extracted
-msgid "Sync complete: %1$d fetched, %2$d added, %3$d updated, %4$d duplicates, %5$d skipped."
-msgstr ""
-
-#: auto-extracted
-msgid "The AI First SaaS Directory plugin must be active to manage community links."
-msgstr ""
-
-#: auto-extracted
-msgid "This domain is blocked."
-msgstr ""
-
-#: auto-extracted
-msgid "Tier A + B (default)"
-msgstr ""
-
-#: auto-extracted
-msgid "Tier A boost"
-msgstr ""
-
-#: auto-extracted
-msgid "Tier A only"
-msgstr ""
-
-#: auto-extracted
-msgid "Tier B boost"
-msgstr ""
-
-#: auto-extracted
-msgid "Tier C always goes to Pending regardless of this setting."
-msgstr ""
-
-#: auto-extracted
-msgid "Tier C boost"
-msgstr ""
-
-#: auto-extracted
-msgid "Tier CSV URLs"
-msgstr ""
-
-#: auto-extracted
-msgid "Time range"
-msgstr ""
-
-#: auto-extracted
-msgid "Title"
-msgstr ""
-
-#: auto-extracted
-msgid "Title tag for /pulse/. Uses Rank Math when active, WordPress title filters as fallback."
-msgstr ""
-
-#: auto-extracted
-msgid "To"
-msgstr ""
-
-#: auto-extracted
-msgid "Tool"
-msgstr ""
-
-#: auto-extracted
-msgid "Tool Discussion Links"
-msgstr ""
-
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:37
+#: includes/class-aifirst-community-admin.php:38
+#: includes/class-aifirst-community-admin.php:80
 msgid "Tool Links"
 msgstr ""
 
-#: auto-extracted
-msgid "Tool Links Health"
+#: includes/class-aifirst-community-admin.php:47
+#: includes/class-aifirst-community-admin.php:172
+msgid "AI Pulse Settings"
 msgstr ""
 
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:48
+msgid "Settings"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:57
+#: includes/class-aifirst-community-admin.php:58
+#: includes/class-aifirst-community-admin.php:464
+msgid "Import Tool Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:91
+msgid "Search tools"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:176
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:185
+msgid "Display"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:189
+msgid "Show tool page links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:194
+msgid "Show AI Pulse posts on tool pages"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:197
 msgid "Tool page slider count"
 msgstr ""
 
-#: auto-extracted
-msgid "Tools"
+#: includes/class-aifirst-community-admin.php:204
+msgid "Section title"
 msgstr ""
 
-#: auto-extracted
-msgid "URL"
+#: includes/class-aifirst-community-admin.php:209
+#: templates/partials/community-section.php:17
+msgid "Community Discussion"
 msgstr ""
 
-#: auto-extracted
-msgid "URL exceeds 2048 characters."
+#: includes/class-aifirst-community-admin.php:210
+msgid "Leave blank for the default."
 msgstr ""
 
-#: auto-extracted
-msgid "URL must use https://."
+#: includes/class-aifirst-community-admin.php:215
+msgid "Section subtitle"
 msgstr ""
 
-#: auto-extracted
-msgid "Uninstall"
-msgstr ""
-
-#: auto-extracted
-msgid "Unpin"
-msgstr ""
-
-#: auto-extracted
-msgid "Unsupported schema_version (expected 1)."
-msgstr ""
-
-#: auto-extracted
-msgid "Update existing links (same tool + same URL)"
-msgstr ""
-
-#: auto-extracted
-msgid "Updated"
-msgstr ""
-
-#: auto-extracted
-msgid "Upload a CSV file with the following columns:"
-msgstr ""
-
-#: auto-extracted
-msgid "Value"
-msgstr ""
-
-#: auto-extracted
-msgid "View on %s"
-msgstr ""
-
-#: auto-extracted
-msgid "View stale links"
-msgstr ""
-
-#: auto-extracted
-msgid "Web"
-msgstr ""
-
-#: auto-extracted
-msgid "Web link"
-msgstr ""
-
-#: auto-extracted
-msgid "When checked, all tool link and feed post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
-msgstr ""
-
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:220
+#: templates/partials/community-section.php:18
 msgid "Where people are talking about this tool"
 msgstr ""
 
-#: auto-extracted
-msgid "X/Twitter"
+#: includes/class-aifirst-community-admin.php:226
+#: includes/class-aifirst-community-admin.php:287
+msgid "Feed"
 msgstr ""
 
-#: auto-extracted
-msgid "X/Twitter URL must be a post (e.g. x.com/user/status/123)."
+#: includes/class-aifirst-community-admin.php:227
+msgid ""
+"Settings for the AI Pulse feed. The collector writes posts.json; WordPress "
+"pulls it on cron."
 msgstr ""
 
-#: auto-extracted
-msgid "X/Twitter discussion"
+#: includes/class-aifirst-community-admin.php:232
+msgid "Intro text"
 msgstr ""
 
-#: auto-extracted
-msgid "You do not have permission to edit posts."
+#: includes/class-aifirst-community-admin.php:237
+#: templates/public/pulse-feed.php:62
+msgid ""
+"What builders, founders and users are saying about AI SaaS tools right now, "
+"gathered from across the web."
 msgstr ""
 
-#: auto-extracted
-msgid "You do not have permission."
+#: includes/class-aifirst-community-admin.php:238
+msgid "Shown below the AI Pulse heading. Leave blank for the default."
 msgstr ""
 
-#: auto-extracted
-msgid "YouTube"
-msgstr ""
-
-#: auto-extracted
-msgid "YouTube Quota Used"
-msgstr ""
-
-#: auto-extracted
-msgid "YouTube URL must be a video (watch?v=, youtu.be/id, or /shorts/id)."
-msgstr ""
-
-#: auto-extracted
-msgid "[%s] Social feed is stale"
-msgstr ""
-
-#: auto-extracted
-msgid "https://..."
-msgstr ""
-
-#: auto-extracted
-msgid "never"
-msgstr ""
-
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:243
 msgid "posts.json URL"
 msgstr ""
 
-#: auto-extracted
+#: includes/class-aifirst-community-admin.php:249
+msgid "Public URL to the collector-generated posts.json file."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:253
+msgid "Tier CSV URLs"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:255
+msgid "People"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:259
+msgid "Companies & Media"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:263
+msgid ""
+"Published-to-web CSV URLs from the Tier A Google Sheet. People tab: name, "
+"x_handle, bluesky_handle, approve. Companies & Media tab: name, type, "
+"x_handle, approve."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:268
+msgid "Auto-publish policy"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:273
+msgid "Tier A + B (default)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:274
+msgid "Tier A only"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:275
+msgid "Nothing (everything goes to Pending)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:277
+msgid "Tier C always goes to Pending regardless of this setting."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:282
+msgid "AI Pulse page template"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:288
+msgid "Phase 1 stub (tools with community links)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:294
+msgid "Feed window (days)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:303
+msgid "Slider minimum before backfill"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:311
+msgid "Ranking"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:313
+msgid "Half-life (hours)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:316
+msgid "Tier A boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:319
+msgid "Tier B boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:322
+msgid "Tier C boost"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:325
+msgid "Manual default percentile"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:331
+msgid "Mix caps"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:333
+msgid "Platform cap (%)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:336
+msgid "Company cap (%)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:339
+msgid "No single platform over this %; company-kind posts max this %."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:344
+msgid "SEO page title"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:350
+msgid ""
+"Title tag for /pulse/. Uses Rank Math when active, WordPress title filters "
+"as fallback."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:355
+msgid "Meta description"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:360
+msgid "Real posts about AI SaaS from across the web."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:365
+msgid "Stale alert (hours)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:373
+msgid ""
+"Email the site admin when the feed goes stale (one email per stale period)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:379
+msgid "Blocked domains"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:383
+msgid ""
+"One domain per line. producthunt.com is always blocked and cannot be removed."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:387
+msgid "AI feature keyword map"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:404
+msgid ""
+"No aifirst_feature terms found. These are created by the core directory "
+"plugin."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:406
+msgid ""
+"Comma-separated keywords for each AI feature type. Posts matching these "
+"keywords are auto-tagged."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:412
+msgid "Bookmarklet"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:413
+msgid ""
+"Drag this to your bookmarks bar. Click it on any page to Quick Add that URL "
+"as a social post."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:424
+msgid "Drag this button to your bookmarks bar!"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:425
+msgid "Drag to bookmarks bar"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:426
+msgid "Add to AI Pulse"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:431
+msgid "Data"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:434
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:438
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:441
+msgid ""
+"When checked, all tool link and feed post data will be permanently deleted "
+"when the plugin is uninstalled. Default: OFF (data is preserved)."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:473
+msgid "CSV Format"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:474
+msgid "Upload a CSV file with the following columns:"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:477
+msgid "Example"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:482
+msgid "Supported platforms"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:497
+msgid "CSV file"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:504
+msgid "Duplicates"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:508
+msgid "Update existing links (same tool + same URL)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:511
+msgid ""
+"By default, duplicate links are skipped. Check this to overwrite label and "
+"description of existing links."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:517
+msgid "Import"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:534
+msgid "Tool Links Health"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:544
+msgid "All tool links have been reviewed in the last 90 days."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:561
+#, php-format
+msgid "%d tool link has not been reviewed in 90+ days."
+msgid_plural "%d tool links have not been reviewed in 90+ days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php:569
+msgid "View stale links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:580
+msgid "Tool Discussion Links"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:592
+msgid ""
+"The AI First SaaS Directory plugin must be active to manage community links."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:634
+msgid "+ Add link"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:638
+msgid "Maximum 10 links per tool. URLs must use https://."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:649
+#: includes/class-aifirst-community-admin.php:791
+msgid "Select platform"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:670
+msgid "Label (optional)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:676
+msgid "Description (optional)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:680
+#: includes/class-aifirst-community-admin.php:794
+msgid "Remove"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:792
+msgid "All link URLs must use https://"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:793
+msgid "Maximum 10 links per tool."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:824
+msgid "Tool"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:825
+#: includes/class-aifirst-community-posts-admin.php:314
+#: includes/class-aifirst-community-posts-admin.php:575
+msgid "Platform"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:826
+#: includes/class-aifirst-community-posts-admin.php:308
+msgid "URL"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:827
+msgid "Label"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:828
+msgid "Last Reviewed"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:848
+msgid "(unknown tool)"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:863
+#: includes/class-aifirst-community-posts-admin.php:119
+#: includes/class-aifirst-community-posts-admin.php:515
+#: includes/class-aifirst-community-posts-admin.php:623
+msgid "Edit"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:879
+msgid "Delete this link?"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:880
+#: includes/class-aifirst-community-admin.php:911
+#: includes/class-aifirst-community-posts-admin.php:642
+#: includes/class-aifirst-community-posts-admin.php:737
+msgid "Delete"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:902
+#: includes/class-aifirst-community-sync-admin.php:70
+msgid "Never"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:909
+msgid "Mark as reviewed"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:910
+msgid "Deactivate"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:931
+msgid "Link deleted."
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:955
+#, php-format
+msgid "%d link marked as reviewed."
+msgid_plural "%d links marked as reviewed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php:961
+#, php-format
+msgid "%d link deactivated."
+msgid_plural "%d links deactivated."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php:967
+#, php-format
+msgid "%d link deleted."
+msgid_plural "%d links deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-admin.php:994
+#: includes/class-aifirst-community-posts-admin.php:856
+msgid "All platforms"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:1008
+msgid "Reviewed before"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:1009
+msgid "Show links last reviewed before this date"
+msgstr ""
+
+#: includes/class-aifirst-community-admin.php:1012
+#: includes/class-aifirst-community-posts-admin.php:905
+#: templates/public/pulse-feed.php:121
+msgid "Filter"
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:36
+msgid "No file uploaded."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:43
+msgid "Invalid upload."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:53
+#, php-format
+msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:78
+msgid "Could not open file."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:86
+msgid "Empty CSV file."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:100
+#, php-format
+msgid "Missing required column: %s"
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:118
+#, php-format
+msgid "Row %d: not enough columns."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:134
+#, php-format
+msgid "Row %d: missing required value (tool_slug, platform, or url)."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:144
+#, php-format
+msgid "Row %1$d: invalid platform \"%2$s\"."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:155
+#, php-format
+msgid "Row %d: URL exceeds 2048 characters."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:166
+#, php-format
+msgid "Row %1$d: tool \"%2$s\" not found."
+msgstr ""
+
+#: includes/class-aifirst-community-importer.php:246
+#, php-format
+msgid "Row %d: database insert failed."
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:30
+msgid "Reddit"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:31
+msgid "Reddit discussion"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:36
+#: includes/class-aifirst-community-platforms.php:37
+msgid "GitHub"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:42
+msgid "X/Twitter"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:43
+msgid "X/Twitter discussion"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:48
+#: includes/class-aifirst-community-platforms.php:49
+msgid "LinkedIn"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:54
+#: includes/class-aifirst-community-platforms.php:55
+msgid "YouTube"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:60
+msgid "Discord"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:61
+msgid "Discord community"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:66
+msgid "Hacker News"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:67
+msgid "Hacker News discussion"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:72
+#: includes/class-aifirst-community-platforms.php:73
+msgid "Bluesky"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:78
+msgid "Dev.to"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:79
+msgid "Dev.to article"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:84
+msgid "Web"
+msgstr ""
+
+#: includes/class-aifirst-community-platforms.php:85
+msgid "Web link"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:33
+#: includes/class-aifirst-community-posts-admin.php:34
+#: includes/class-aifirst-community-posts-admin.php:103
+msgid "Posts"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:43
+#: includes/class-aifirst-community-posts-admin.php:44
+#: includes/class-aifirst-community-posts-admin.php:502
+#: includes/class-aifirst-community-posts-admin.php:545
+msgid "Add Post"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:105
+#: includes/class-aifirst-community-posts-admin.php:217
+msgid "Card Preview"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:144
+msgid ""
+"Paste any post URL (X, Reddit, YouTube, HN, Bluesky, Dev.to, LinkedIn...)"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:146
+msgid "Add"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:160
+msgid "Search posts"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:168
+#: templates/public/pulse-feed.php:86
+msgid "All"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:169
+msgid "Published"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:170
+#: includes/class-aifirst-community-posts-admin.php:607
+msgid "Pending"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:171
+msgid "Needs details"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:172
+#: includes/class-aifirst-community-posts-admin.php:609
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:173
+#: includes/class-aifirst-community-posts-admin.php:611
+msgid "Hidden"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:174
+#: includes/class-aifirst-community-posts-admin.php:613
+msgid "Duplicate"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:219
+#: includes/class-aifirst-community-posts-admin.php:291
+msgid "Back to list"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:225
+#: includes/class-aifirst-community-posts-admin.php:273
+#: includes/class-aifirst-community-posts-admin.php:451
+msgid "Post not found."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:247
+msgid "No published posts yet."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:268
+msgid "You do not have permission to edit posts."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:289
+msgid "Edit Post"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:295
+msgid "Post updated."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:322
+#: includes/class-aifirst-community-sync-admin.php:53
+#: includes/class-aifirst-community-sync-admin.php:176
+msgid "Status"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:333
+#: includes/class-aifirst-community-posts-admin.php:574
+msgid "Title"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:340
+msgid "Snippet"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:347
+msgid "Author name"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:354
+msgid "Author handle"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:361
+msgid "Author URL"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:366
+msgid "Author tier"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:374
+msgid "Author kind"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:384
+#: includes/class-aifirst-community-posts-admin.php:602
+msgid "Pinned"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:386
+msgid "Pin this post to the top of the feed"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:395
+msgid "Posted at"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:400
+msgid "Matched tools"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:401
+#: includes/class-aifirst-community-posts-admin.php:407
+msgid "None"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:402
+msgid "Auto-matched from title + snippet. Re-runs on save."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:406
+msgid "AI features"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:408
+msgid "Auto-tagged from keyword map. Re-runs on save."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:414
+#: includes/class-aifirst-community-posts-admin.php:581
+msgid "Source"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:420
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:442
+msgid "Security check failed."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:446
+msgid "You do not have permission."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:532
+msgid ""
+"Paste the URL of any social post and it will be added with details filled in "
+"automatically."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:536
+msgid "Post URL"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:542
+msgid "https://..."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:576
+msgid "Author"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:577
+msgid "Posted"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:578
+msgid "Tools"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:579
+msgid "AI Features"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:580
+msgid "Engagement"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:598
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:630
+msgid "Preview"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:641
+msgid "Delete this post?"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:652
+#: includes/class-aifirst-community-posts-admin.php:732
+msgid "Approve"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:663
+#: includes/class-aifirst-community-posts-admin.php:734
+msgid "Hide"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:719
+#, php-format
+msgid "%s comments"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:726
+#: includes/class-aifirst-community-posts-admin.php:871
+msgid "Manual"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:727
+#: includes/class-aifirst-community-posts-admin.php:870
+msgid "Collector"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:733
+msgid "Reject"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:735
+msgid "Pin"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:736
+msgid "Unpin"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:761
+msgid "Post deleted."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:765
+msgid "Post approved."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:769
+msgid "Post hidden."
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:796
+#, php-format
+msgid "%d post approved."
+msgid_plural "%d posts approved."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:801
+#, php-format
+msgid "%d post rejected."
+msgid_plural "%d posts rejected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:806
+#, php-format
+msgid "%d post hidden."
+msgid_plural "%d posts hidden."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:811
+#, php-format
+msgid "%d post pinned."
+msgid_plural "%d posts pinned."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:816
+#, php-format
+msgid "%d post unpinned."
+msgid_plural "%d posts unpinned."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:821
+#, php-format
+msgid "%d post deleted."
+msgid_plural "%d posts deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-aifirst-community-posts-admin.php:869
+msgid "All sources"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:876
+msgid "All tiers"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:886
+#: templates/public/pulse-feed.php:100
+msgid "All features"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:897
+msgid "From"
+msgstr ""
+
+#: includes/class-aifirst-community-posts-admin.php:902
+msgid "To"
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:38
+msgid "Please enter a URL."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:56
+#, php-format
+msgid "Post added: %s"
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:72
+msgid "URL must use https://."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:76
+msgid "URL exceeds 2048 characters."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:82
+msgid "This domain is blocked."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:153
+msgid "Could not save the post."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:489
+msgid "X/Twitter URL must be a post (e.g. x.com/user/status/123)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:495
+msgid "Reddit URL must be a post (e.g. reddit.com/r/sub/comments/id/...)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:501
+msgid "YouTube URL must be a video (watch?v=, youtu.be/id, or /shorts/id)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:507
+msgid "Bluesky URL must be a post (e.g. bsky.app/profile/handle/post/id)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:513
+msgid ""
+"Hacker News URL must be an item (e.g. news.ycombinator.com/item?id=123)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:519
+msgid "LinkedIn URL must be a post (/posts/... or /feed/update/...)."
+msgstr ""
+
+#: includes/class-aifirst-community-quick-add.php:526
+msgid "Dev.to URL must be an article (e.g. dev.to/user/article-slug)."
+msgstr ""
+
+#: includes/class-aifirst-community-render.php:128
+#, php-format
+msgid "AI Pulse: posts about %s"
+msgstr ""
+
+#: includes/class-aifirst-community-rewrite.php:160
+msgid ""
+"AI Pulse: the slug \"pulse\" is already used by a page, post or term. The /"
+"pulse/ page cannot load until this conflict is resolved."
+msgstr ""
+
+#: includes/class-aifirst-community-slider.php:84
+msgid "See all in AI Pulse"
+msgstr ""
+
+#: includes/class-aifirst-community-slider.php:102
+msgid "Social posts"
+msgstr ""
+
+#: includes/class-aifirst-community-slider.php:117
+#: templates/public/pulse-phase1.php:103
+msgid "Previous"
+msgstr ""
+
+#: includes/class-aifirst-community-slider.php:120
+#: templates/public/pulse-phase1.php:120
+msgid "Next"
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:33
+#: includes/class-aifirst-community-stale.php:78
+msgid "never"
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:38
+msgid "Social feed is stale."
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:41
+#, php-format
+msgid "Last successful import: %s ago."
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:45
+msgid "Go to Sync"
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:73
+#, php-format
+msgid "[%s] Social feed is stale"
+msgstr ""
+
+#: includes/class-aifirst-community-stale.php:83
+#, php-format
+msgid ""
+"The social feed has not had a successful import for %1$s.\n"
+"\n"
+"Existing posts are still showing, but no new posts are being imported.\n"
+"\n"
+"Sync page: %2$s"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:23
+#: includes/class-aifirst-community-sync-admin.php:24
+msgid "Sync"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:44
+msgid "Feed Sync"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:56
+msgid "Last successful import"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:63
+#, php-format
+msgid "%1$s (%2$s ago)"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:75
+msgid "Next scheduled run"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:82
+#, php-format
+msgid "%1$s (in %2$s)"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:89
+msgid "Not scheduled"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:96
+msgid "Feed is stale."
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:103
+msgid "Sync Now"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:109
+msgid "Collector Run Report"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:113
+msgid "Field"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:114
+msgid "Value"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:119
+msgid "Run ID"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:122
+msgid "Generated"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:125
+msgid "Duration"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:128
+msgid "YouTube Quota Used"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:138
+#, php-format
+msgid "%d fetched"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:141
+#, php-format
+msgid "%d kept"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:144
+#, php-format
+msgid "%d rejected"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:157
+msgid "Errors"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:167
+msgid "Sync Log (last 50 runs)"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:170
+msgid "No sync runs yet."
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:175
+msgid "Started"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:177
+msgid "Fetched"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:178
+msgid "Added"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:179
+msgid "Updated"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:180
+msgid "Dups"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:181
+msgid "Skip"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:182
+msgid "Error"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:209
+msgid "Setup Note"
+msgstr ""
+
+#: includes/class-aifirst-community-sync-admin.php:214
+#, php-format
+msgid ""
+"For reliable scheduling, add a real server cron in Hostinger hPanel that "
+"hits %s every 15 minutes."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:133
+msgid "No posts.json URL configured."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:137
 msgid "posts.json URL must be on raw.githubusercontent.com."
 msgstr ""
 
+#: includes/class-aifirst-community-sync.php:154
+#, php-format
+msgid "HTTP %d from posts.json URL."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:163
+msgid "Invalid JSON in posts.json."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:167
+msgid "Unsupported schema_version (expected 1)."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:171
+msgid "Missing posts array."
+msgstr ""
+
+#: includes/class-aifirst-community-sync.php:193
+#, php-format
+msgid ""
+"Sync complete: %1$d fetched, %2$d added, %3$d updated, %4$d duplicates, %5$d "
+"skipped."
+msgstr ""
+
+#: templates/partials/community-section.php:51
+#, php-format
+msgid "Links curated %s"
+msgstr ""
+
+#: templates/partials/social-card.php:47
+msgid "(untitled)"
+msgstr ""
+
+#: templates/partials/social-card.php:85
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: templates/partials/social-card.php:93
+#, php-format
+msgid "View on %s"
+msgstr ""
+
+#: templates/partials/social-card.php:131
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: templates/public/pulse-feed.php:51 templates/public/pulse-phase1.php:21
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/public/pulse-feed.php:52 templates/public/pulse-phase1.php:22
+msgid "Home"
+msgstr ""
+
+#: templates/public/pulse-feed.php:75 templates/public/pulse-phase1.php:36
+msgid "AI Pulse posts are on the way. Check back soon."
+msgstr ""
+
+#: templates/public/pulse-feed.php:83
+msgid "Filter by platform"
+msgstr ""
+
+#: templates/public/pulse-feed.php:99
+msgid "AI feature"
+msgstr ""
+
+#: templates/public/pulse-feed.php:109
+msgid "Time range"
+msgstr ""
+
+#: templates/public/pulse-feed.php:110
+msgid "All time"
+msgstr ""
+
+#: templates/public/pulse-feed.php:111
+msgid "Last 7 days"
+msgstr ""
+
+#: templates/public/pulse-feed.php:112
+msgid "Last 30 days"
+msgstr ""
+
+#: templates/public/pulse-feed.php:113
+msgid "Older"
+msgstr ""
+
+#: templates/public/pulse-feed.php:116
+msgid "Sort order"
+msgstr ""
+
+#: templates/public/pulse-feed.php:117
+msgid "Newest"
+msgstr ""
+
+#: templates/public/pulse-feed.php:118
+msgid "Most popular"
+msgstr ""
+
+#: templates/public/pulse-feed.php:129
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/public/pulse-feed.php:137
+msgid "No posts match these filters."
+msgstr ""
+
+#: templates/public/pulse-feed.php:139
+msgid "Clear filters"
+msgstr ""
+
+#: templates/public/pulse-feed.php:170 templates/public/pulse-phase1.php:96
+msgid "Pagination"
+msgstr ""
+
+#: templates/public/pulse-feed.php:178
+msgid "Previous page"
+msgstr ""
+
+#: templates/public/pulse-feed.php:231
+msgid "Next page"
+msgstr ""
+
+#: templates/public/pulse-phase1.php:30
+msgid ""
+"Find where people are talking about AI SaaS tools: Reddit threads, GitHub "
+"repos, Discord servers, and more. All links are manually curated."
+msgstr ""
+
+#: templates/public/pulse-phase1.php:111
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""

@@ -911,6 +911,97 @@ if ( 200 === $r['code'] ) {
 }
 
 
+echo "\n=== EXTERNAL LINK SECURITY CHECKS ===\n";
+
+/* ------------------------------------------------------------------ */
+/* Every external href must have rel="nofollow" and target="_blank"    */
+/* ------------------------------------------------------------------ */
+
+$ext_link_pages = array(
+	'AI Pulse page' => "$base_url/pulse/",
+);
+if ( $page_h ) {
+	$slug = get_post_field( 'post_name', $page_h );
+	$ext_link_pages['Slider page'] = "$base_url/$slug/";
+}
+if ( $tool_post_id ) {
+	$tool_slug_ext = get_post_field( 'post_name', $tool_post_id );
+	$ext_link_pages['Tool page'] = "$base_url/tools/$tool_slug_ext/";
+}
+
+$site_host = '127.0.0.1';
+
+// Markers that open an aifirst plugin section.
+$section_openers = array(
+	'aifirst-community-landing',
+	'aifirst-slider',
+	'aifirst-community-pulse',
+	'aifirst-social-card',
+);
+
+foreach ( $ext_link_pages as $page_label => $page_url ) {
+	$r = curl_get( $page_url );
+	if ( 200 !== $r['code'] ) {
+		report( "ExtLinks: $page_label loads", 'FAIL', "HTTP {$r['code']}" );
+		continue;
+	}
+
+	$content_body = $r['body'];
+
+	// Extract plugin-rendered HTML blocks by matching div/section/article
+	// elements whose class contains an aifirst- prefix.
+	$plugin_html = '';
+	preg_match_all(
+		'/<(?:div|section|article|aside)[^>]*class="[^"]*aifirst-[^"]*"[^>]*>.*?<\/(?:div|section|article|aside)>/si',
+		$content_body,
+		$blocks
+	);
+	// Join all matched blocks; this captures cards, sliders, landing sections.
+	$plugin_html = implode( "\n", $blocks[0] );
+
+	// Also capture standalone <a> tags with aifirst- class.
+	preg_match_all(
+		'/<a\s[^>]*class="[^"]*aifirst-[^"]*"[^>]*>.*?<\/a>/si',
+		$content_body,
+		$aifirst_links
+	);
+	$plugin_html .= "\n" . implode( "\n", $aifirst_links[0] );
+
+	// Find all external links in the plugin HTML.
+	preg_match_all( '/<a\s[^>]*href="(https?:\/\/[^"]+)"[^>]*>/i', $plugin_html, $a_matches, PREG_SET_ORDER );
+
+	$ext_ok   = true;
+	$failures = array();
+	foreach ( $a_matches as $am ) {
+		$href = $am[1];
+		$tag  = $am[0];
+
+		$link_host = parse_url( $href, PHP_URL_HOST );
+		if ( $link_host === $site_host || $link_host === 'localhost' ) {
+			continue;
+		}
+
+		$has_nofollow = (bool) preg_match( '/rel="[^"]*nofollow[^"]*"/', $tag );
+		$has_blank    = str_contains( $tag, 'target="_blank"' );
+
+		if ( ! $has_nofollow || ! $has_blank ) {
+			$ext_ok     = false;
+			$short_href = mb_substr( $href, 0, 60 );
+			$missing    = array();
+			if ( ! $has_nofollow ) $missing[] = 'nofollow';
+			if ( ! $has_blank )    $missing[] = 'target=_blank';
+			$failures[] = "$short_href missing " . implode( ', ', $missing );
+		}
+	}
+
+	report(
+		"ExtLinks: $page_label external links have nofollow + target=_blank",
+		$ext_ok ? 'PASS' : 'FAIL',
+		$ext_ok ? '' : implode( '; ', array_slice( $failures, 0, 3 ) )
+	);
+}
+
+
 echo "\n=== LOG CHECKS ===\n";
 
 /* ------------------------------------------------------------------ */
