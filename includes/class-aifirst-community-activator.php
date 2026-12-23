@@ -14,6 +14,7 @@ class AIFirst_Community_Activator {
 		self::maybe_migrate();
 		update_option( 'aifirst_community_version', AIFIRST_COMMUNITY_VERSION );
 		update_option( 'aifirst_community_flush_rewrite', true );
+		AIFirst_Community_Sync::schedule();
 	}
 
 	/**
