@@ -4,6 +4,8 @@
  *
  * GET /community/links/{tool_slug} — returns active links for a tool.
  * GET /community/platforms         — returns the platform registry.
+ * GET /community/posts             — returns published social posts (public, cached).
+ * POST /community/sync             — triggers an import (manage_options).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,6 +48,37 @@ class AIFirst_Community_REST {
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_platforms' ),
 				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/community/posts',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_posts' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'platform' => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key' ),
+					'feature'  => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key' ),
+					'tool'     => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key' ),
+					'time'     => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key', 'default' => 'all' ),
+					'sort'     => array( 'type' => 'string', 'sanitize_callback' => 'sanitize_key', 'default' => 'newest' ),
+					'page'     => array( 'type' => 'integer', 'default' => 1, 'minimum' => 1 ),
+					'per_page' => array( 'type' => 'integer', 'default' => 24, 'minimum' => 1, 'maximum' => 50 ),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/community/sync',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'trigger_sync' ),
+				'permission_callback' => function () {
+					return current_user_can( 'manage_options' );
+				},
 			)
 		);
 	}
@@ -103,6 +136,49 @@ class AIFirst_Community_REST {
 		set_transient( 'aifirst_community_platforms_rest', $data, HOUR_IN_SECONDS );
 
 		return new \WP_REST_Response( $data, 200 );
+	}
+
+	public function get_posts( \WP_REST_Request $request ): \WP_REST_Response {
+		$result = AIFirst_Community_Feed_Query::get( array(
+			'platform' => $request->get_param( 'platform' ) ?: '',
+			'feature'  => $request->get_param( 'feature' ) ?: '',
+			'tool'     => $request->get_param( 'tool' ) ?: '',
+			'time'     => $request->get_param( 'time' ) ?: 'all',
+			'sort'     => $request->get_param( 'sort' ) ?: 'newest',
+			'page'     => (int) $request->get_param( 'page' ),
+			'per_page' => (int) $request->get_param( 'per_page' ),
+		) );
+
+		$data = array(
+			'total' => $result['total'],
+			'pages' => $result['pages'],
+			'posts' => array_map( array( $this, 'format_post' ), $result['posts'] ),
+		);
+
+		return new \WP_REST_Response( $data, 200 );
+	}
+
+	public function trigger_sync( \WP_REST_Request $request ): \WP_REST_Response {
+		$sync = new AIFirst_Community_Sync();
+		$sync->run_import();
+
+		return new \WP_REST_Response( array( 'status' => 'ok' ), 200 );
+	}
+
+	private function format_post( array $post ): array {
+		return array(
+			'post_id'       => (int) $post['post_id'],
+			'uid'           => $post['uid'],
+			'platform'      => $post['platform'],
+			'site_name'     => $post['site_name'] ?? null,
+			'title'         => $post['title'],
+			'snippet'       => $post['snippet'],
+			'post_url'      => $post['post_url'],
+			'author_name'   => $post['author_name'],
+			'author_handle' => $post['author_handle'],
+			'author_url'    => $post['author_url'],
+			'posted_at'     => $post['posted_at'],
+		);
 	}
 
 	private function format_link( array $link ): array {

@@ -537,5 +537,7 @@ class AIFirst_Community_Sync {
 			 WHERE option_name LIKE '_transient_aifirst_community_feed_%'
 			    OR option_name LIKE '_transient_timeout_aifirst_community_feed_%'"
 		);
+
+		AIFirst_Community_Feed_Query::clear_cache();
 	}
 }

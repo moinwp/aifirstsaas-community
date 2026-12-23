@@ -764,6 +764,7 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 					break;
 			}
 
+			AIFirst_Community_Feed_Query::clear_cache();
 			wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
 			exit;
 		}
@@ -816,6 +817,7 @@ class AIFirst_Community_Posts_Table extends \WP_List_Table {
 		}
 
 		if ( $msg ) {
+			AIFirst_Community_Feed_Query::clear_cache();
 			$redirect_args['bulk_msg'] = $msg;
 			wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
 			exit;

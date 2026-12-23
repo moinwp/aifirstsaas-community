@@ -139,14 +139,17 @@ class AIFirst_Community_Admin {
 				'mix_cap_company_pct'    => absint( $_POST['mix_cap_company_pct'] ?? 20 ),
 				'stale_alert_hours'      => absint( $_POST['stale_alert_hours'] ?? 36 ),
 				'stale_email'            => isset( $_POST['stale_email'] ),
+				'seo_title'              => sanitize_text_field( wp_unslash( $_POST['seo_title'] ?? 'AI Pulse | AI First SaaS' ) ),
+				'seo_description'        => sanitize_text_field( wp_unslash( $_POST['seo_description'] ?? '' ) ),
 				'community_page_mode'    => sanitize_key( wp_unslash( $_POST['community_page_mode'] ?? 'social_feed' ) ),
 				'blocked_domains'        => sanitize_textarea_field( wp_unslash( $_POST['blocked_domains'] ?? '' ) ),
 				'feature_keywords'       => $feature_kw,
 			);
 			update_option( 'aifirst_community_feed_settings', $feed_settings );
 
-			// Refresh tier CSV caches.
+			// Refresh tier CSV caches and clear feed transients.
 			AIFirst_Community_Tiers::refresh_cache();
+			AIFirst_Community_Feed_Query::clear_cache();
 
 			$saved = true;
 		}
@@ -308,6 +311,27 @@ class AIFirst_Community_Admin {
 							<input type="number" id="mix_cap_company_pct" name="mix_cap_company_pct" class="small-text"
 								value="<?php echo esc_attr( $feed_settings['mix_cap_company_pct'] ?? 20 ); ?>" min="5" max="100" />
 							<p class="description"><?php esc_html_e( 'No single platform over this %; company-kind posts max this %.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="seo_title"><?php esc_html_e( 'SEO page title', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="seo_title" name="seo_title" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['seo_title'] ?? 'AI Pulse | AI First SaaS' ); ?>"
+								placeholder="AI Pulse | AI First SaaS" />
+							<p class="description"><?php esc_html_e( 'Title tag for /pulse/. Uses Rank Math when active, WordPress title filters as fallback.', 'aifirstsaas-community' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<label for="seo_description"><?php esc_html_e( 'Meta description', 'aifirstsaas-community' ); ?></label>
+						</th>
+						<td>
+							<input type="text" id="seo_description" name="seo_description" class="large-text"
+								value="<?php echo esc_attr( $feed_settings['seo_description'] ?? '' ); ?>"
+								placeholder="<?php esc_attr_e( 'Real posts about AI SaaS from across the web.', 'aifirstsaas-community' ); ?>" maxlength="160" />
 						</td>
 					</tr>
 					<tr>
