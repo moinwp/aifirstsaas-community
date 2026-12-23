@@ -44,6 +44,9 @@ $total_pages = (int) ceil( $total_tools / $per_page );
 					$post_id   = (int) $tool['post_id'];
 					$title     = $tool['title'] ?? '';
 					$logo_url  = $tool['logo_url'] ?? '';
+					if ( '' === $logo_url && class_exists( 'AIFirst_Logo' ) ) {
+						$logo_url = AIFirst_Logo::sources( $post_id )[0] ?? '';
+					}
 					$links     = AIFirst_Community_Query::get_links_for_tool( $tool_id, true );
 					$permalink = get_permalink( $post_id );
 					?>

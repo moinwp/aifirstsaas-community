@@ -11,7 +11,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class AIFirst_Community_Matchers {
 
-	private static array $stoplist = array( 'make', 'copy', 'bolt', 'base', 'flow', 'chat', 'note', 'task', 'link', 'play', 'aide' );
+	/** Names that are also ordinary words: only matched with exact case. */
+	private static array $stoplist = array(
+		'copy', 'bolt', 'base', 'flow', 'chat', 'note', 'task', 'link', 'play', 'aide',
+		'amplitude', 'confluence', 'cursor', 'doodle', 'fathom', 'framer', 'gamma', 'gong',
+		'greenhouse', 'gusto', 'harvey', 'intercom', 'ironclad', 'jasper', 'linear', 'looker',
+		'notion', 'runway', 'sentry', 'spellbook', 'zoom',
+	);
+
+	/**
+	 * Names so common that a capital letter proves nothing in a headline
+	 * ("How to Make AI Work", "Close the Gap"). They need their domain, or a
+	 * product verb right after the name ("Writer launches ...").
+	 */
+	private static array $strict_list = array(
+		'box', 'buffer', 'close', 'drip', 'guru', 'kit', 'later', 'lever', 'make', 'outreach',
+		'phrase', 'pitch', 'sage', 'tally', 'wave', 'writer',
+	);
 
 	/* ------------------------------------------------------------------ */
 	/* Tool matching                                                      */
@@ -51,7 +67,11 @@ class AIFirst_Community_Matchers {
 			$name_lower = mb_strtolower( $name );
 			$len        = mb_strlen( $name );
 
-			if ( $len < 4 ) {
+			if ( in_array( $name_lower, self::$strict_list, true ) ) {
+				if ( ! self::product_match( $text, $name ) && ! self::domain_match( $text_lower, $name_lower ) ) {
+					continue;
+				}
+			} elseif ( $len < 4 ) {
 				if ( ! self::exact_case_word_match( $text, $name ) ) {
 					continue;
 				}
@@ -78,30 +98,18 @@ class AIFirst_Community_Matchers {
 	}
 
 	/**
-	 * Get all published tools via the core bridge + WP posts.
+	 * Published tools, loaded once per request (imports match many posts).
 	 *
 	 * @return array<int, array{tool_id: int, title: string}>
 	 */
 	private static function get_published_tools(): array {
-		if ( ! AIFirst_Community_Core_Bridge::core_table_exists() ) {
-			return array();
+		static $tools = null;
+
+		if ( null === $tools ) {
+			$tools = AIFirst_Community_Core_Bridge::get_published_tools();
 		}
 
-		global $wpdb;
-
-		$meta_table = AIFirst_Community_Core_Bridge::get_tool_meta_table();
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$results = $wpdb->get_results(
-			"SELECT tm.tool_id, tm.tool_name AS title
-			 FROM {$meta_table} tm
-			 INNER JOIN {$wpdb->posts} p ON tm.post_id = p.ID
-			 WHERE p.post_status = 'publish'
-			 ORDER BY CHAR_LENGTH(tm.tool_name) DESC",
-			ARRAY_A
-		);
-
-		return $results ?: array();
+		return $tools;
 	}
 
 	private static function whole_word_match( string $haystack, string $needle ): bool {
@@ -114,10 +122,14 @@ class AIFirst_Community_Matchers {
 		return (bool) preg_match( '/\b' . $escaped . '\b/u', $haystack );
 	}
 
+	private static function product_match( string $haystack, string $needle ): bool {
+		$verbs = 'launch(?:es|ed)?|adds?|added|releases?|released|introduces?|introduced|announces?|announced|unveils?|unveiled|ships?|shipped|acquires?|acquired|raises?|raised';
+		return (bool) preg_match( '/\b' . preg_quote( $needle, '/' ) . '\s+(?i:' . $verbs . ')\b/u', $haystack );
+	}
+
 	private static function domain_match( string $haystack_lower, string $name_lower ): bool {
-		return str_contains( $haystack_lower, $name_lower . '.com' )
-			|| str_contains( $haystack_lower, $name_lower . '.io' )
-			|| str_contains( $haystack_lower, $name_lower . '.ai' );
+		// Bounded, so "dropbox.com" does not count as Box.
+		return (bool) preg_match( '/(?<![\p{L}\p{N}-])' . preg_quote( $name_lower, '/' ) . '\.(?:com|io|ai)\b/u', $haystack_lower );
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -220,14 +232,13 @@ class AIFirst_Community_Matchers {
 		}
 
 		$tools_table = $wpdb->prefix . 'aifirst_community_post_tools';
-		$meta_table  = AIFirst_Community_Core_Bridge::get_tool_meta_table();
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$results = $wpdb->get_col( $wpdb->prepare(
-			"SELECT tm.tool_name FROM {$tools_table} pt
-			 INNER JOIN {$meta_table} tm ON pt.tool_id = tm.tool_id
+			"SELECT p.post_title FROM {$tools_table} pt
+			 INNER JOIN {$wpdb->posts} p ON p.ID = pt.tool_id AND p.post_type = 'aifirst_tool'
 			 WHERE pt.post_id = %d
-			 ORDER BY tm.tool_name",
+			 ORDER BY p.post_title",
 			$post_id
 		) );
 

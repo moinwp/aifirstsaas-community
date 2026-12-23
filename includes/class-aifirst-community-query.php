@@ -20,7 +20,7 @@ class AIFirst_Community_Query {
 	/**
 	 * Get community links for a tool.
 	 *
-	 * @param int  $tool_id    The tool_id from wp_aifirst_tool_meta.
+	 * @param int  $tool_id    Numeric tool ID (the aifirst_tool post ID).
 	 * @param bool $active_only Whether to return only active links.
 	 * @return array<int, array<string, mixed>>
 	 */
@@ -48,7 +48,7 @@ class AIFirst_Community_Query {
 	 *
 	 * Replaces all manual links for the tool (delete + re-insert).
 	 *
-	 * @param int   $tool_id The tool_id from wp_aifirst_tool_meta.
+	 * @param int   $tool_id Numeric tool ID (the aifirst_tool post ID).
 	 * @param array $links   Array of link data arrays with keys: platform, url, label, description.
 	 */
 	public static function save_links_for_tool( int $tool_id, array $links ): void {
@@ -132,16 +132,9 @@ class AIFirst_Community_Query {
 		delete_transient( 'aifirst_community_links_' . $tool_id );
 
 		if ( AIFirst_Community_Core_Bridge::core_table_exists() ) {
-			global $wpdb;
-			$core_table = AIFirst_Community_Core_Bridge::get_tool_meta_table();
-			$slug       = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				$wpdb->prepare(
-					"SELECT tool_slug FROM {$core_table} WHERE tool_id = %d LIMIT 1",
-					$tool_id
-				)
-			);
-			if ( $slug ) {
-				delete_transient( 'aifirst_community_rest_' . $slug );
+			$tool = AIFirst_Community_Core_Bridge::get_tool_by_post_id( $tool_id );
+			if ( $tool ) {
+				delete_transient( 'aifirst_community_rest_' . $tool['tool_slug'] );
 			}
 		}
 	}
@@ -166,8 +159,7 @@ class AIFirst_Community_Query {
 	public static function get_paginated_links( array $args ): array {
 		global $wpdb;
 
-		$table      = self::table_name();
-		$core_table = AIFirst_Community_Core_Bridge::get_tool_meta_table();
+		$table = self::table_name();
 
 		$where  = array( '1=1' );
 		$values = array();
@@ -178,7 +170,7 @@ class AIFirst_Community_Query {
 		}
 
 		if ( ! empty( $args['search'] ) ) {
-			$where[]  = 'tm.tool_name LIKE %s';
+			$where[]  = 'tp.post_title LIKE %s';
 			$values[] = '%' . $wpdb->esc_like( $args['search'] ) . '%';
 		}
 
@@ -194,8 +186,8 @@ class AIFirst_Community_Query {
 			? $args['orderby']
 			: 'cl.last_reviewed';
 		if ( 'tool_name' === $orderby ) {
-			$orderby = 'tm.tool_name';
-		} elseif ( ! str_starts_with( $orderby, 'cl.' ) && ! str_starts_with( $orderby, 'tm.' ) ) {
+			$orderby = 'tp.post_title';
+		} elseif ( ! str_starts_with( $orderby, 'cl.' ) && ! str_starts_with( $orderby, 'tp.' ) ) {
 			$orderby = 'cl.' . $orderby;
 		}
 
@@ -209,9 +201,9 @@ class AIFirst_Community_Query {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT cl.*, tm.tool_name AS tool_name, tm.post_id AS tool_post_id
+				"SELECT cl.*, tp.post_title AS tool_name, tp.ID AS tool_post_id
 				 FROM {$table} cl
-				 LEFT JOIN {$core_table} tm ON cl.tool_id = tm.tool_id
+				 LEFT JOIN {$wpdb->posts} tp ON tp.ID = cl.tool_id AND tp.post_type = 'aifirst_tool'
 				 WHERE {$where_sql}
 				 ORDER BY {$orderby} {$order}
 				 LIMIT %d OFFSET %d",
@@ -229,8 +221,7 @@ class AIFirst_Community_Query {
 	public static function count_filtered_links( array $args ): int {
 		global $wpdb;
 
-		$table      = self::table_name();
-		$core_table = AIFirst_Community_Core_Bridge::get_tool_meta_table();
+		$table = self::table_name();
 
 		$where  = array( '1=1' );
 		$values = array();
@@ -241,7 +232,7 @@ class AIFirst_Community_Query {
 		}
 
 		if ( ! empty( $args['search'] ) ) {
-			$where[]  = 'tm.tool_name LIKE %s';
+			$where[]  = 'tp.post_title LIKE %s';
 			$values[] = '%' . $wpdb->esc_like( $args['search'] ) . '%';
 		}
 
@@ -255,14 +246,14 @@ class AIFirst_Community_Query {
 		if ( empty( $values ) ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			return (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM {$table} cl LEFT JOIN {$core_table} tm ON cl.tool_id = tm.tool_id WHERE {$where_sql}"
+				"SELECT COUNT(*) FROM {$table} cl LEFT JOIN {$wpdb->posts} tp ON tp.ID = cl.tool_id AND tp.post_type = 'aifirst_tool' WHERE {$where_sql}"
 			);
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} cl LEFT JOIN {$core_table} tm ON cl.tool_id = tm.tool_id WHERE {$where_sql}",
+				"SELECT COUNT(*) FROM {$table} cl LEFT JOIN {$wpdb->posts} tp ON tp.ID = cl.tool_id AND tp.post_type = 'aifirst_tool' WHERE {$where_sql}",
 				...$values
 			)
 		);

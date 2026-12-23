@@ -161,6 +161,22 @@ add_action( 'init', function() {
         'label'       => 'AI Tools',
     ) );
 }, 5 );
+
+// Simulate the core template's action hook on tool single pages.
+add_filter( 'the_content', function( $content ) {
+    if ( ! is_singular( 'aifirst_tool' ) || ! in_the_loop() ) {
+        return $content;
+    }
+    global $wpdb;
+    $post_id = get_the_ID();
+    $table   = $wpdb->prefix . 'aifirst_tool_meta';
+    $slug    = $wpdb->get_var( $wpdb->prepare(
+        "SELECT tool_id FROM {$table} WHERE post_id = %d LIMIT 1", $post_id
+    ) );
+    ob_start();
+    do_action( 'aifirst_after_expert_take', $slug ?: '', $post_id );
+    return $content . ob_get_clean();
+}, 99 );
 CPTPHP
 echo "Tool CPT mu-plugin installed."
 

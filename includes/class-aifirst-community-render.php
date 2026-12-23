@@ -4,10 +4,12 @@
  * 1. Phase 1 Community Discussion links section.
  * 2. Phase 2 AI Pulse slider (posts matched to that tool).
  *
- * Two hook strategies with deduplication:
- * 1. Action hook: aifirst_after_expert_take( $tool_id ) — renders both
- *    sections in the correct position and disables the fallback.
- * 2. Fallback: the_content filter (appends at end of content).
+ * Rendered by the core template's action:
+ *   do_action( 'aifirst_after_expert_take', $tool_id, $post_id )
+ *
+ * There is deliberately no the_content fallback: the core template prints
+ * the_content above the tabs, before this action, so a fallback would win
+ * and put the section in the wrong place.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,25 +21,26 @@ class AIFirst_Community_Render {
 	private static bool $rendered = false;
 
 	public function __construct() {
-		add_action( 'aifirst_after_expert_take', array( $this, 'render_section' ) );
-		add_filter( 'the_content', array( $this, 'maybe_append_to_content' ), 50 );
+		add_action( 'aifirst_after_expert_take', array( $this, 'render_section' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 	}
 
 	/**
 	 * Render links + tool slider on a tool page.
 	 *
-	 * Called by the aifirst_after_expert_take hook (passes $tool_id)
-	 * or by the the_content fallback (no argument).
+	 * The tool is resolved from the post ID only. The core plugin's own
+	 * tool_id is a slug, so the first argument is accepted but not used, and
+	 * neither argument is type-hinted so no value can cause a TypeError.
 	 *
-	 * @param int|null $tool_id The tool_id from aifirst_tool_meta, or null.
+	 * @param mixed $core_tool_id Core tool_id (slug). Unused.
+	 * @param mixed $post_id      aifirst_tool post ID.
 	 */
-	public function render_section( ?int $tool_id = null ): void {
+	public function render_section( $core_tool_id = null, $post_id = null ): void {
 		if ( self::$rendered ) {
 			return;
 		}
 
-		$post_id = get_the_ID();
+		$post_id = is_numeric( $post_id ) && (int) $post_id > 0 ? (int) $post_id : (int) get_the_ID();
 		if ( ! $post_id || 'aifirst_tool' !== get_post_type( $post_id ) ) {
 			return;
 		}
@@ -52,12 +55,10 @@ class AIFirst_Community_Render {
 			return;
 		}
 
-		$actual_tool_id = $tool_id ?: (int) $tool['tool_id'];
-
 		// Phase 1: Community Discussion links.
 		$show_links = $settings['show_section'] ?? true;
 		if ( $show_links ) {
-			$this->render_links( $actual_tool_id, $settings );
+			$this->render_links( $tool['tool_id'], $settings );
 		}
 
 		// Phase 2: AI Pulse tool slider.
@@ -135,31 +136,6 @@ class AIFirst_Community_Render {
 		if ( '' !== $html ) {
 			echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered by Slider::render, all output escaped there
 		}
-	}
-
-	/**
-	 * Fallback: append the section to the_content on tool pages.
-	 *
-	 * Only fires when the action-hook strategy has not already rendered.
-	 */
-	public function maybe_append_to_content( string $content ): string {
-		if ( self::$rendered ) {
-			return $content;
-		}
-
-		if ( ! is_singular( 'aifirst_tool' ) || ! in_the_loop() ) {
-			return $content;
-		}
-
-		ob_start();
-		$this->render_section();
-		$section = ob_get_clean();
-
-		if ( '' === $section ) {
-			return $content;
-		}
-
-		return $content . $section;
 	}
 
 	/**

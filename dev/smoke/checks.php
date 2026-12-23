@@ -766,15 +766,14 @@ echo "\n=== TOOL PAGE CHECKS ===\n";
 
 $tool_meta_table = $wpdb->prefix . 'aifirst_tool_meta';
 
-// Create the core plugin's tool_meta table if it doesn't exist.
+// Create the core plugin's tool_meta table (matches aifirstsaas-directory 0.12.0).
 $wpdb->query( "CREATE TABLE IF NOT EXISTS {$tool_meta_table} (
-	tool_id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	meta_id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	tool_id varchar(191) NOT NULL DEFAULT '',
 	post_id bigint(20) unsigned NOT NULL DEFAULT 0,
-	tool_name varchar(200) NOT NULL DEFAULT '',
-	tool_slug varchar(200) NOT NULL DEFAULT '',
-	logo_url varchar(2048) NOT NULL DEFAULT '',
-	PRIMARY KEY (tool_id),
-	UNIQUE KEY tool_slug (tool_slug)
+	logo_url varchar(500) NOT NULL DEFAULT '',
+	PRIMARY KEY (meta_id),
+	UNIQUE KEY post_id (post_id)
 )" );
 
 // Create a tool post.
@@ -785,14 +784,13 @@ $tool_post_id = wp_insert_post( array(
 	'post_type'    => 'aifirst_tool',
 ) );
 
-// Insert into tool_meta table.
+// Insert into tool_meta table (tool_id = slug string, post_id = WP post ID).
 $wpdb->insert( $tool_meta_table, array(
-	'post_id'   => $tool_post_id,
-	'tool_name' => 'Test AI Tool',
-	'tool_slug' => 'test-ai-tool',
-	'logo_url'  => '',
+	'tool_id'  => 'test-ai-tool',
+	'post_id'  => $tool_post_id,
+	'logo_url' => '',
 ) );
-$test_tool_id = (int) $wpdb->insert_id;
+$test_tool_id = (int) $tool_post_id;
 
 // Map 2 published social posts to this tool.
 $tool_map_table = $wpdb->prefix . 'aifirst_community_post_tools';
@@ -830,10 +828,9 @@ $tool_post_id_empty = wp_insert_post( array(
 	'post_type'    => 'aifirst_tool',
 ) );
 $wpdb->insert( $tool_meta_table, array(
-	'post_id'   => $tool_post_id_empty,
-	'tool_name' => 'Empty AI Tool',
-	'tool_slug' => 'empty-ai-tool',
-	'logo_url'  => '',
+	'tool_id'  => 'empty-ai-tool',
+	'post_id'  => $tool_post_id_empty,
+	'logo_url' => '',
 ) );
 
 // Clear feed transients so slider queries are fresh.

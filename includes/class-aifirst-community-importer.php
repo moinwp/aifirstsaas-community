@@ -203,6 +203,7 @@ class AIFirst_Community_Importer {
 						array( '%d' )
 					);
 					$result['imported']++;
+					AIFirst_Community_Query::clear_tool_cache( $tool_id );
 				} else {
 					$result['skipped']++;
 				}

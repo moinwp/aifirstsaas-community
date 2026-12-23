@@ -201,20 +201,27 @@ class AIFirst_Community_Feed_Query {
 			return array( 'posts' => array(), 'total' => 0, 'pages' => 0 );
 		}
 
-		// Fetch enough posts to fill the page after caps are applied.
+		// One fixed pool for every page, so page contents stay stable.
 		$fetch_args             = $args;
-		$fetch_args['per_page'] = min( $uncapped_total, 150 );
+		$fetch_args['per_page'] = min( $uncapped_total, 1000 );
 		$fetch_args['page']     = 1;
 
 		$pool_result = self::query_simple( $fetch_args );
 		$pool        = $pool_result['posts'];
 
-		$target = min( $args['per_page'], count( $pool ) );
-		$capped = self::apply_caps( $pool, $platform_cap, $company_cap, $target );
-
-		$page_offset = ( $args['page'] - 1 ) * $args['per_page'];
-		$page        = array_slice( $capped, $page_offset, $args['per_page'] );
-		$total       = count( $capped );
+		// Caps shape each page; they never drop posts from the feed. Walk the
+		// pool page by page, removing what earlier pages already showed.
+		$total = count( $pool );
+		$page  = array();
+		for ( $n = 1; $n <= $args['page'] && ! empty( $pool ); $n++ ) {
+			$target = min( $args['per_page'], count( $pool ) );
+			$page   = self::apply_caps( $pool, $platform_cap, $company_cap, $target );
+			$used   = array_flip( array_column( $page, 'post_id' ) );
+			$pool   = array_values( array_filter( $pool, static fn( $p ) => ! isset( $used[ $p['post_id'] ] ) ) );
+		}
+		if ( $args['page'] > (int) ceil( $total / $args['per_page'] ) ) {
+			$page = array();
+		}
 
 		return array(
 			'posts' => $page,
@@ -254,6 +261,9 @@ class AIFirst_Community_Feed_Query {
 		$company_count   = 0;
 
 		foreach ( $posts as $post ) {
+			if ( count( $result ) >= $target ) {
+				break;
+			}
 			$plat       = $post['platform'];
 			$plat_count = ( $platform_counts[ $plat ] ?? 0 );
 			$is_company = 'company' === ( $post['author_kind'] ?? 'person' );
@@ -377,6 +387,8 @@ class AIFirst_Community_Feed_Query {
 				$from    .= " INNER JOIN {$feat_table} pf ON p.post_id = pf.post_id";
 				$where[]  = 'pf.term_id = %d';
 				$values[] = (int) $term->term_id;
+			} else {
+				$where[] = '1 = 0'; // Unknown feature: match nothing, not everything.
 			}
 		}
 
@@ -386,6 +398,8 @@ class AIFirst_Community_Feed_Query {
 				$from    .= " INNER JOIN {$tool_table} pt ON p.post_id = pt.post_id";
 				$where[]  = 'pt.tool_id = %d';
 				$values[] = (int) $tool['tool_id'];
+			} else {
+				$where[] = '1 = 0'; // Unknown tool: match nothing, not everything.
 			}
 		}
 

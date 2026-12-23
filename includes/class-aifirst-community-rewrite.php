@@ -16,6 +16,7 @@ class AIFirst_Community_Rewrite {
 		add_action( 'init', array( $this, 'register_rules' ) );
 		add_filter( 'query_vars', array( $this, 'register_query_vars' ) );
 		add_filter( 'template_include', array( $this, 'template_loader' ) );
+		add_filter( 'pre_handle_404', array( $this, 'prevent_false_404' ), 10, 2 );
 		add_action( 'template_redirect', array( $this, 'legacy_redirects' ) );
 		add_action( 'admin_notices', array( $this, 'slug_conflict_notice' ) );
 		add_action( 'admin_init', array( $this, 'maybe_flush_on_upgrade' ) );
@@ -47,6 +48,42 @@ class AIFirst_Community_Rewrite {
 	public function register_query_vars( array $vars ): array {
 		$vars[] = 'aifirst_community_page';
 		return $vars;
+	}
+
+	/**
+	 * /pulse/page/N/ is not backed by the main WP query, so core would send
+	 * a 404 status whenever the blog has fewer than N pages of posts. Decide
+	 * from the feed's own page count instead.
+	 *
+	 * @param bool     $handled Whether the 404 check is already handled.
+	 * @param WP_Query $query   Main query.
+	 */
+	public function prevent_false_404( $handled, $query ) {
+		if ( ! $query->get( 'aifirst_community_page' ) || self::slug_is_taken() ) {
+			return $handled;
+		}
+
+		$settings = get_option( 'aifirst_community_feed_settings', array() );
+		$paged    = max( 1, (int) $query->get( 'paged' ) );
+
+		if ( $paged > 1 && 'phase1_stub' !== ( $settings['community_page_mode'] ?? 'social_feed' ) ) {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			$total = AIFirst_Community_Feed_Query::count_published( array(
+				'platform' => sanitize_key( wp_unslash( $_GET['platform'] ?? '' ) ),
+				'feature'  => sanitize_key( wp_unslash( $_GET['feature'] ?? '' ) ),
+				'time'     => sanitize_key( wp_unslash( $_GET['time'] ?? '' ) ) ?: 'all',
+			) );
+			// phpcs:enable
+			if ( $paged > (int) ceil( $total / 24 ) ) {
+				$query->set_404();
+				status_header( 404 );
+				nocache_headers();
+				return true;
+			}
+		}
+
+		status_header( 200 );
+		return true;
 	}
 
 	/**

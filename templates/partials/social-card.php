@@ -31,7 +31,7 @@ $icon_svg      = '';
 if ( file_exists( $icon_path ) ) {
 	$icon_svg = file_get_contents( $icon_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	$icon_svg = wp_kses( $icon_svg, array(
-		'svg'      => array( 'viewbox' => array(), 'xmlns' => array(), 'fill' => array(), 'width' => array(), 'height' => array(), 'class' => array(), 'role' => array(), 'aria-hidden' => array() ),
+		'svg'      => array( 'viewbox' => array(), 'xmlns' => array(), 'fill' => array(), 'stroke' => array(), 'stroke-width' => array(), 'stroke-linecap' => array(), 'stroke-linejoin' => array(), 'width' => array(), 'height' => array(), 'class' => array(), 'role' => array(), 'aria-hidden' => array() ),
 		'path'     => array( 'd' => array(), 'fill' => array(), 'fill-rule' => array(), 'clip-rule' => array(), 'stroke' => array(), 'stroke-width' => array(), 'stroke-linecap' => array(), 'stroke-linejoin' => array() ),
 		'circle'   => array( 'cx' => array(), 'cy' => array(), 'r' => array(), 'fill' => array(), 'stroke' => array(), 'stroke-width' => array() ),
 		'rect'     => array( 'x' => array(), 'y' => array(), 'width' => array(), 'height' => array(), 'rx' => array(), 'ry' => array(), 'fill' => array(), 'stroke' => array(), 'stroke-width' => array() ),

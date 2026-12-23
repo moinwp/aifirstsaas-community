@@ -22,10 +22,11 @@ wp_enqueue_style(
 
 get_header();
 
-if ( 'phase1_stub' === $community_mode ) {
-	include AIFIRST_COMMUNITY_DIR . 'templates/public/pulse-phase1.php';
-} else {
-	include AIFIRST_COMMUNITY_DIR . 'templates/public/pulse-feed.php';
-}
+// Own scope: WordPress loads templates in the global scope, and these views
+// use $post, $posts and $paged, which would overwrite the core globals that
+// the footer, admin bar and SEO plugins read.
+( static function ( string $view ): void {
+	include AIFIRST_COMMUNITY_DIR . 'templates/public/' . $view . '.php';
+} )( 'phase1_stub' === $community_mode ? 'pulse-phase1' : 'pulse-feed' );
 
 get_footer();

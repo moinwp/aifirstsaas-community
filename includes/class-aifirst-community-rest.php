@@ -92,7 +92,7 @@ class AIFirst_Community_REST {
 		}
 
 		$tool = AIFirst_Community_Core_Bridge::get_tool_by_slug( $slug );
-		if ( ! $tool ) {
+		if ( ! $tool || 'publish' !== $tool['post_status'] ) {
 			return new \WP_REST_Response(
 				array( 'code' => 'tool_not_found', 'message' => 'Tool not found.' ),
 				404
