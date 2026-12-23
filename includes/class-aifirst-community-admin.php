@@ -215,7 +215,7 @@ class AIFirst_Community_Admin {
 						</th>
 						<td>
 							<input type="url" id="posts_json_url" name="posts_json_url" class="large-text"
-								value="<?php echo esc_attr( $feed_settings['posts_json_url'] ?? '' ); ?>"
+								value="<?php echo esc_attr( $feed_settings['posts_json_url'] ?? 'https://raw.githubusercontent.com/moinwp/community-data-collecting/main/output/posts.json' ); ?>"
 								placeholder="https://raw.githubusercontent.com/..." />
 							<p class="description"><?php esc_html_e( 'Public URL to the collector-generated posts.json file.', 'aifirstsaas-community' ); ?></p>
 						</td>

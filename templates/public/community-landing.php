@@ -47,7 +47,7 @@ get_header();
 
 		<?php if ( empty( $tools ) ) : ?>
 			<p class="aifirst-community-landing__empty">
-				<?php esc_html_e( 'Community posts are on the way. Check back soon.', 'aifirstsaas-community' ); ?>
+				<?php esc_html_e( 'AI Pulse posts are on the way. Check back soon.', 'aifirstsaas-community' ); ?>
 			</p>
 		<?php else : ?>
 

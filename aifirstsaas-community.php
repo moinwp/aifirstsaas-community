@@ -3,7 +3,7 @@
  * Plugin Name: AI First SaaS Community
  * Plugin URI:  https://aifirstsaas.com
  * Description: Community discussion links for AI First SaaS directory tools — curated links to Reddit, GitHub, X/Twitter conversations and more.
- * Version:     1.1.3
+ * Version:     1.2.0
  * Author:      AI First SaaS
  * Author URI:  https://aifirstsaas.com
  * License:     GPL-2.0-or-later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIFIRST_COMMUNITY_VERSION', '1.1.3' );
+define( 'AIFIRST_COMMUNITY_VERSION', '1.2.0' );
 define( 'AIFIRST_COMMUNITY_FILE', __FILE__ );
 define( 'AIFIRST_COMMUNITY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIFIRST_COMMUNITY_DIR', AIFIRST_COMMUNITY_PATH );
@@ -79,6 +79,21 @@ function aifirst_community_init() {
 	new AIFirst_Community_REST();
 }
 add_action( 'plugins_loaded', 'aifirst_community_init' );
+
+/**
+ * Upgrade path: runs migrations, schedules crons, and flushes rewrites
+ * when the stored version differs from the code version. This covers
+ * zip-over-existing installs where the activation hook does not fire.
+ */
+function aifirst_community_maybe_upgrade(): void {
+	$stored = get_option( 'aifirst_community_version', '0.0.0' );
+	if ( $stored === AIFIRST_COMMUNITY_VERSION ) {
+		return;
+	}
+
+	AIFirst_Community_Activator::activate();
+}
+add_action( 'plugins_loaded', 'aifirst_community_maybe_upgrade', 5 );
 
 /**
  * Flush rewrite rules once after activation.

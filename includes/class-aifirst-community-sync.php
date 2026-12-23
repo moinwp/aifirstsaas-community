@@ -127,7 +127,7 @@ class AIFirst_Community_Sync {
 		);
 
 		$settings = get_option( 'aifirst_community_feed_settings', array() );
-		$url      = $settings['posts_json_url'] ?? '';
+		$url = $settings['posts_json_url'] ?? 'https://raw.githubusercontent.com/moinwp/community-data-collecting/main/output/posts.json';
 
 		if ( '' === $url ) {
 			return $this->finish_run( $run_id, $started, 'error', __( 'No posts.json URL configured.', 'aifirstsaas-community' ), $stats );
@@ -509,7 +509,7 @@ class AIFirst_Community_Sync {
 	 */
 	public static function get_run_report(): ?array {
 		$settings = get_option( 'aifirst_community_feed_settings', array() );
-		$url      = $settings['posts_json_url'] ?? '';
+		$url = $settings['posts_json_url'] ?? 'https://raw.githubusercontent.com/moinwp/community-data-collecting/main/output/posts.json';
 
 		if ( '' === $url ) {
 			return null;
