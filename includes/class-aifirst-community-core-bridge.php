@@ -132,7 +132,7 @@ class AIFirst_Community_Core_Bridge {
 	/**
 	 * Get tools that have active community links, with link count.
 	 *
-	 * Used by the /resources/community/ landing page.
+	 * Used by the /pulse/ landing page.
 	 *
 	 * @param int $per_page Results per page.
 	 * @param int $offset   Offset for pagination.

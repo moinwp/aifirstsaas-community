@@ -5,6 +5,7 @@
  * Expected variables:
  *   $post          (array) Row from community_posts table.
  *   $heading_level (string) Optional, default 'h3'.
+ *   $card_context  (string) Optional: 'pulse', 'slider', or 'admin_preview'.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,6 +17,7 @@ if ( empty( $post ) || ! is_array( $post ) ) {
 }
 
 $heading_level = ! empty( $heading_level ) ? $heading_level : 'h3';
+$card_context  = ! empty( $card_context ) ? $card_context : 'pulse';
 $allowed_h     = array( 'h2', 'h3', 'h4', 'h5', 'h6' );
 if ( ! in_array( $heading_level, $allowed_h, true ) ) {
 	$heading_level = 'h3';
@@ -103,8 +105,14 @@ $cta_text = sprintf( esc_html__( 'View on %s', 'aifirstsaas-community' ), esc_ht
 		<p class="aifirst-social-card__snippet"><?php echo $snippet; ?></p>
 	<?php endif; ?>
 
-	<a class="aifirst-social-card__cta" href="<?php echo $post_url; ?>" rel="nofollow noopener external" target="_blank">
-		<?php echo $cta_text; ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aifirstsaas-community' ); ?></span>
-	</a>
+	<footer class="aifirst-social-card__footer">
+		<a class="aifirst-social-card__cta" href="<?php echo $post_url; ?>" rel="nofollow noopener external" target="_blank">
+			<?php echo $cta_text; ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'aifirstsaas-community' ); ?></span>
+		</a>
+<?php
+// Raw values for hook consumers; $post is the full DB row.
+do_action( 'aifirst_community_card_footer', (int) $post['post_id'], $post['title'], $post['post_url'], $post, $card_context );
+?>
+	</footer>
 
 </article>

@@ -118,7 +118,7 @@ class AIFirst_Community_Render {
 	 * Enqueue public stylesheet on tool pages.
 	 */
 	public function enqueue_styles(): void {
-		if ( ! is_singular( 'aifirst_tool' ) ) {
+		if ( ! is_singular( 'aifirst_tool' ) && ! get_query_var( 'aifirst_community_page' ) ) {
 			return;
 		}
 

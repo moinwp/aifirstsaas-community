@@ -1,9 +1,9 @@
 <?php
 /**
- * URL rewrite rules for /resources/community/.
+ * URL rewrite rules for /pulse/ (AI Pulse page).
  *
- * Registers the rewrite rule, query var, and template loader.
- * Flush is triggered via a flag set during activation (see activator).
+ * Registers the rewrite rule, query var, template loader, legacy
+ * redirects, slug conflict detection, and version-based flush.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,20 +16,23 @@ class AIFirst_Community_Rewrite {
 		add_action( 'init', array( $this, 'register_rules' ) );
 		add_filter( 'query_vars', array( $this, 'register_query_vars' ) );
 		add_filter( 'template_include', array( $this, 'template_loader' ) );
+		add_action( 'template_redirect', array( $this, 'legacy_redirects' ) );
+		add_action( 'admin_notices', array( $this, 'slug_conflict_notice' ) );
+		add_action( 'admin_init', array( $this, 'maybe_flush_on_upgrade' ) );
 	}
 
 	/**
-	 * Register rewrite rules for the community landing page.
+	 * Register rewrite rules for /pulse/.
 	 */
 	public function register_rules(): void {
 		add_rewrite_rule(
-			'^resources/community/page/([0-9]+)/?$',
+			'^pulse/page/([0-9]+)/?$',
 			'index.php?aifirst_community_page=1&paged=$matches[1]',
 			'top'
 		);
 
 		add_rewrite_rule(
-			'^resources/community/?$',
+			'^pulse/?$',
 			'index.php?aifirst_community_page=1',
 			'top'
 		);
@@ -54,6 +57,10 @@ class AIFirst_Community_Rewrite {
 			return $template;
 		}
 
+		if ( self::slug_is_taken() ) {
+			return $template;
+		}
+
 		$custom = AIFIRST_COMMUNITY_DIR . 'templates/public/community-landing.php';
 
 		if ( file_exists( $custom ) ) {
@@ -61,5 +68,85 @@ class AIFirst_Community_Rewrite {
 		}
 
 		return $template;
+	}
+
+	/**
+	 * 301 redirect legacy paths to /pulse/.
+	 */
+	public function legacy_redirects(): void {
+		if ( is_admin() ) {
+			return;
+		}
+
+		$path = trim( $_SERVER['REQUEST_URI'] ?? '', '/' );
+		$path = explode( '?', $path, 2 );
+		$slug = $path[0];
+		$qs   = isset( $path[1] ) ? '?' . $path[1] : '';
+
+		$legacy = array(
+			'resources/community',
+			'resources/pulse',
+		);
+
+		$clean = rtrim( $slug, '/' );
+		if ( in_array( $clean, $legacy, true ) || str_starts_with( $clean, 'resources/community/' ) || str_starts_with( $clean, 'resources/pulse/' ) ) {
+			wp_safe_redirect( home_url( '/pulse/' . $qs ), 301 );
+			exit;
+		}
+	}
+
+	/**
+	 * Flush rewrite rules on version upgrade.
+	 */
+	public function maybe_flush_on_upgrade(): void {
+		$stored = get_option( 'aifirst_community_rewrite_version', '' );
+		if ( $stored !== AIFIRST_COMMUNITY_VERSION ) {
+			flush_rewrite_rules();
+			update_option( 'aifirst_community_rewrite_version', AIFIRST_COMMUNITY_VERSION, true );
+		}
+	}
+
+	/**
+	 * Show an admin notice if the "pulse" slug is already taken.
+	 */
+	public function slug_conflict_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( ! self::slug_is_taken() ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-error"><p>%s</p></div>',
+			esc_html__( 'AI Pulse: the slug "pulse" is already used by a page, post or term. The /pulse/ page cannot load until this conflict is resolved.', 'aifirstsaas-community' )
+		);
+	}
+
+	/**
+	 * Check if the "pulse" slug is already used by a page, post or term.
+	 */
+	public static function slug_is_taken(): bool {
+		static $taken = null;
+
+		if ( null !== $taken ) {
+			return $taken;
+		}
+
+		$post = get_page_by_path( 'pulse', OBJECT, array( 'page', 'post' ) );
+		if ( $post ) {
+			$taken = true;
+			return true;
+		}
+
+		$term = get_term_by( 'slug', 'pulse', 'category' );
+		if ( $term ) {
+			$taken = true;
+			return true;
+		}
+
+		$taken = false;
+		return false;
 	}
 }

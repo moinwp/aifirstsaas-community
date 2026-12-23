@@ -250,7 +250,7 @@ class AIFirst_Community_Admin {
 					</tr>
 					<tr>
 						<th scope="row">
-							<label for="community_page_mode"><?php esc_html_e( 'Community page template', 'aifirstsaas-community' ); ?></label>
+							<label for="community_page_mode"><?php esc_html_e( 'AI Pulse page template', 'aifirstsaas-community' ); ?></label>
 						</th>
 						<td>
 							<?php $page_mode = $feed_settings['community_page_mode'] ?? 'social_feed'; ?>

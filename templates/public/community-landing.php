@@ -1,6 +1,6 @@
 <?php
 /**
- * Template: /resources/community/ landing page.
+ * Template: /pulse/ landing page (AI Pulse).
  *
  * Shows all tools with community links, paginated 20/page,
  * sorted by last-reviewed descending.
@@ -35,13 +35,11 @@ get_header();
 		<nav class="aifirst-community-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'aifirstsaas-community' ); ?>">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'aifirstsaas-community' ); ?></a>
 			<span class="aifirst-community-breadcrumbs__sep" aria-hidden="true">/</span>
-			<a href="<?php echo esc_url( home_url( '/resources/' ) ); ?>"><?php esc_html_e( 'Resources', 'aifirstsaas-community' ); ?></a>
-			<span class="aifirst-community-breadcrumbs__sep" aria-hidden="true">/</span>
-			<span aria-current="page"><?php esc_html_e( 'Community', 'aifirstsaas-community' ); ?></span>
+			<span aria-current="page"><?php esc_html_e( 'AI Pulse', 'aifirstsaas-community' ); ?></span>
 		</nav>
 
 		<header class="aifirst-community-landing__header">
-			<h1><?php esc_html_e( 'Community Discussion Links', 'aifirstsaas-community' ); ?></h1>
+			<h1><?php esc_html_e( 'AI Pulse', 'aifirstsaas-community' ); ?></h1>
 			<p class="aifirst-community-landing__intro">
 				<?php esc_html_e( 'Find where people are talking about AI SaaS tools — Reddit threads, GitHub repos, Discord servers, and more. All links are manually curated.', 'aifirstsaas-community' ); ?>
 			</p>
@@ -49,7 +47,7 @@ get_header();
 
 		<?php if ( empty( $tools ) ) : ?>
 			<p class="aifirst-community-landing__empty">
-				<?php esc_html_e( 'No community links have been added yet. Check back soon!', 'aifirstsaas-community' ); ?>
+				<?php esc_html_e( 'Community posts are on the way. Check back soon.', 'aifirstsaas-community' ); ?>
 			</p>
 		<?php else : ?>
 
@@ -116,7 +114,7 @@ get_header();
 			<?php if ( $total_pages > 1 ) : ?>
 				<nav class="aifirst-community-pagination" aria-label="<?php esc_attr_e( 'Pagination', 'aifirstsaas-community' ); ?>">
 					<?php
-					$base_url = home_url( '/resources/community/' );
+					$base_url = home_url( '/pulse/' );
 
 					if ( $paged > 1 ) :
 						$prev_url = ( 2 === $paged ) ? $base_url : $base_url . 'page/' . ( $paged - 1 ) . '/';
