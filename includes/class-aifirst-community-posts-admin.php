@@ -121,6 +121,7 @@ class AIFirst_Community_Posts_Admin {
 				$post = AIFirst_Community_Posts_Query::get_by_id( (int) $notice['post_id'] );
 				if ( $post ) {
 					$heading_level = 'h4';
+					$card_context  = 'admin_preview';
 					echo '<div style="max-width:400px;margin:12px 0;">';
 					include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
 					echo '</div>';
@@ -224,6 +225,7 @@ class AIFirst_Community_Posts_Admin {
 				return;
 			}
 			$heading_level = 'h3';
+			$card_context  = 'admin_preview';
 			echo '<div style="max-width:400px;margin:20px 0;">';
 			include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
 			echo '</div>';
@@ -247,6 +249,7 @@ class AIFirst_Community_Posts_Admin {
 
 		echo '<div class="aifirst-social-card-grid" style="margin-top:20px;">';
 		$heading_level = 'h3';
+		$card_context  = 'admin_preview';
 		foreach ( $posts as $post ) {
 			include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
 		}
@@ -514,6 +517,7 @@ class AIFirst_Community_Posts_Admin {
 				$post = AIFirst_Community_Posts_Query::get_by_id( (int) $notice['post_id'] );
 				if ( $post ) {
 					$heading_level = 'h4';
+					$card_context  = 'admin_preview';
 					echo '<div style="max-width:400px;margin:12px 0;">';
 					include AIFIRST_COMMUNITY_PATH . 'templates/partials/social-card.php';
 					echo '</div>';

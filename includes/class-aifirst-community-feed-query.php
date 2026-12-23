@@ -185,26 +185,31 @@ class AIFirst_Community_Feed_Query {
 
 	/**
 	 * Query with mix caps: platform ≤40%, company ≤20% on "All platforms" views.
+	 *
+	 * Caps never reduce the visible card count below what is available.
 	 */
 	private static function query_with_caps( array $args ): array {
 		$settings     = get_option( 'aifirst_community_feed_settings', array() );
 		$platform_cap = ( (int) ( $settings['mix_cap_platform_pct'] ?? 40 ) ) / 100;
 		$company_cap  = ( (int) ( $settings['mix_cap_company_pct'] ?? 20 ) ) / 100;
 
-		$uncapped = $args;
-		$uncapped['per_page'] = min( $args['per_page'] * 3, 150 );
-		$uncapped['page']     = 1;
+		// Fetch the full uncapped total for correct pagination.
+		$uncapped_total = self::count_published( $args );
 
-		$total_needed = $args['per_page'];
-		$page_offset  = ( $args['page'] - 1 ) * $args['per_page'];
+		// Fetch enough posts to fill the page after caps are applied.
+		$fetch_args             = $args;
+		$fetch_args['per_page'] = min( $uncapped_total, 150 );
+		$fetch_args['page']     = 1;
 
-		// Fetch a larger pool, then apply caps.
-		$pool_result = self::query_simple( $uncapped );
+		$pool_result = self::query_simple( $fetch_args );
 		$pool        = $pool_result['posts'];
 
-		$capped   = self::apply_caps( $pool, $platform_cap, $company_cap );
-		$total    = count( $capped );
-		$page     = array_slice( $capped, $page_offset, $total_needed );
+		$target = min( $args['per_page'], count( $pool ) );
+		$capped = self::apply_caps( $pool, $platform_cap, $company_cap, $target );
+
+		$page_offset = ( $args['page'] - 1 ) * $args['per_page'];
+		$page        = array_slice( $capped, $page_offset, $args['per_page'] );
+		$total       = count( $capped );
 
 		return array(
 			'posts' => $page,
@@ -214,38 +219,87 @@ class AIFirst_Community_Feed_Query {
 	}
 
 	/**
-	 * Apply mix caps: iterate in rank order, skip a post if it would
-	 * push its platform past the cap or company posts past the cap.
+	 * Apply mix caps with absolute maximums.
+	 *
+	 * target = min(page size, posts available).
+	 * max_per_platform = max(1, floor(platform_cap × target)).
+	 * max_company      = floor(company_cap × target).
+	 *
+	 * Pass 1: fill in rank/sort order within those maxes.
+	 * Pass 2: if fewer than target, top up with skipped posts in order.
 	 */
-	private static function apply_caps( array $posts, float $platform_cap, float $company_cap ): array {
-		if ( empty( $posts ) ) {
+	private static function apply_caps( array $posts, float $platform_cap, float $company_cap, int $target ): array {
+		if ( empty( $posts ) || $target < 1 ) {
 			return array();
 		}
 
+		$max_company = (int) floor( $company_cap * $target );
+
+		// Count how many distinct platforms exist.
+		$platforms_in_pool = array();
+		foreach ( $posts as $p ) {
+			$platforms_in_pool[ $p['platform'] ] = true;
+		}
+
+		$max_per_platform = max( 1, (int) floor( $platform_cap * $target ) );
+
 		$result          = array();
+		$skipped         = array();
 		$platform_counts = array();
 		$company_count   = 0;
-		$total           = 0;
 
 		foreach ( $posts as $post ) {
-			$total++;
-			$plat = $post['platform'];
+			$plat       = $post['platform'];
+			$plat_count = ( $platform_counts[ $plat ] ?? 0 );
+			$is_company = 'company' === ( $post['author_kind'] ?? 'person' );
 
-			$plat_count    = ( $platform_counts[ $plat ] ?? 0 ) + 1;
-			$is_company    = 'company' === ( $post['author_kind'] ?? 'person' );
-			$new_company   = $company_count + ( $is_company ? 1 : 0 );
-			$result_size   = count( $result ) + 1;
+			$over_platform = $plat_count >= $max_per_platform;
+			$over_company  = $is_company && $company_count >= $max_company;
 
-			if ( $result_size > 1 && ( $plat_count / $result_size ) > $platform_cap ) {
-				continue;
-			}
-			if ( $result_size > 1 && $is_company && ( $new_company / $result_size ) > $company_cap ) {
+			if ( $over_platform || $over_company ) {
+				$skipped[] = $post;
 				continue;
 			}
 
-			$result[]                       = $post;
-			$platform_counts[ $plat ]       = $plat_count;
-			$company_count                  = $new_company;
+			$result[] = $post;
+			$platform_counts[ $plat ] = $plat_count + 1;
+			if ( $is_company ) {
+				$company_count++;
+			}
+		}
+
+		// Pass 2: top up with skipped posts, still respecting caps where possible.
+		if ( count( $result ) < $target && ! empty( $skipped ) ) {
+			$remaining = array();
+			foreach ( $skipped as $post ) {
+				if ( count( $result ) >= $target ) {
+					break;
+				}
+				$plat       = $post['platform'];
+				$plat_count = $platform_counts[ $plat ] ?? 0;
+				$is_company = 'company' === ( $post['author_kind'] ?? 'person' );
+
+				$still_over_plat = $plat_count >= $max_per_platform;
+				$still_over_co   = $is_company && $company_count >= $max_company;
+
+				if ( ! $still_over_plat && ! $still_over_co ) {
+					$result[] = $post;
+					$platform_counts[ $plat ] = $plat_count + 1;
+					if ( $is_company ) {
+						$company_count++;
+					}
+				} else {
+					$remaining[] = $post;
+				}
+			}
+
+			// Pass 3: if still short, add the rest regardless of caps.
+			foreach ( $remaining as $post ) {
+				if ( count( $result ) >= $target ) {
+					break;
+				}
+				$result[] = $post;
+			}
 		}
 
 		return $result;

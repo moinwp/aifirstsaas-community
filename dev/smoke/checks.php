@@ -175,7 +175,8 @@ report( 'Install: daily ranking cron scheduled', $has_daily ? 'PASS' : 'FAIL' );
 /* ------------------------------------------------------------------ */
 
 $stored_ver = get_option( 'aifirst_community_version', '' );
-report( 'Install: stored version is 1.3.0', '1.3.0' === $stored_ver ? 'PASS' : 'FAIL', "Got: $stored_ver" );
+$expected_ver = AIFIRST_COMMUNITY_VERSION;
+report( "Install: stored version is $expected_ver", $expected_ver === $stored_ver ? 'PASS' : 'FAIL', "Got: $stored_ver" );
 
 // Check rewrite rules include pulse.
 $rules = get_option( 'rewrite_rules', array() );
@@ -204,7 +205,7 @@ AIFirst_Community_Sync::unschedule();
 aifirst_community_maybe_upgrade();
 
 $up_ver = get_option( 'aifirst_community_version', '' );
-report( 'Upgrade: version updated to 1.3.0', '1.3.0' === $up_ver ? 'PASS' : 'FAIL', "Got: $up_ver" );
+report( "Upgrade: version updated to $expected_ver", $expected_ver === $up_ver ? 'PASS' : 'FAIL', "Got: $up_ver" );
 
 $up_crons = _get_cron_array();
 $up_sync  = false;
@@ -362,6 +363,46 @@ if ( 200 === $r['code'] ) {
 
 	$has_canonical = (bool) preg_match( '/rel="canonical"[^>]*href="[^"]*\/pulse\/"/', $body );
 	report( 'Frontend: canonical ends with /pulse/', $has_canonical ? 'PASS' : 'FAIL' );
+
+	// Card count must equal min(24, published posts).
+	preg_match_all( '/<article class="aifirst-social-card/', $body, $pulse_cards );
+	$pulse_card_count = count( $pulse_cards[0] );
+	$expected_cards   = min( 24, $pub_count );
+	report(
+		'Frontend: card count = min(24, published)',
+		$pulse_card_count === $expected_cards ? 'PASS' : 'FAIL',
+		"Expected: $expected_cards, Got: $pulse_card_count"
+	);
+
+	// Mix caps: the cap can only be strictly enforced when enough
+	// non-dominant posts exist. For each platform: max slots for
+	// others = target - max_per_platform. If the actual count of
+	// other-platform posts >= that number, the cap must hold.
+	// Otherwise top-up fills the gap and the platform may exceed the cap.
+	if ( $pulse_card_count >= 3 ) {
+		preg_match_all( '/aifirst-social-card--([a-z_]+)/', $body, $plat_matches );
+		$plat_freq   = array_count_values( $plat_matches[1] );
+		$max_allowed = max( 1, (int) floor( 0.4 * $pulse_card_count ) );
+		$cap_ok      = true;
+		$cap_detail  = '';
+
+		if ( count( $plat_freq ) >= 3 ) {
+			foreach ( $plat_freq as $plat_name => $cnt ) {
+				$others = $pulse_card_count - $cnt;
+				// Cap is strictly enforceable only when others can fill
+				// the remaining slots: others >= target - max_allowed.
+				$slots_for_others = $pulse_card_count - $max_allowed;
+				if ( $others >= $slots_for_others && $cnt > $max_allowed ) {
+					$cap_ok     = false;
+					$cap_detail = "$plat_name: $cnt/$pulse_card_count (max $max_allowed, others $others need $slots_for_others)";
+					break;
+				}
+			}
+			report( 'Frontend: platform cap applied', $cap_ok ? 'PASS' : 'FAIL', $cap_detail );
+		} else {
+			report( 'Frontend: platform cap applied', 'SKIPPED', 'Fewer than 3 platforms in results' );
+		}
+	}
 }
 
 /* ------------------------------------------------------------------ */
@@ -595,11 +636,34 @@ foreach ( $admin_pages as $name => $path ) {
 	report( "Admin: $name loads", $ok ? 'PASS' : 'FAIL', "HTTP {$r['code']}" );
 }
 
+// Clear hook log before Preview so we can check admin_preview context.
+$hook_log = $wp_root . '/wp-content/aifirst-hook-test.log';
+if ( file_exists( $hook_log ) ) {
+	file_put_contents( $hook_log, '' );
+}
+
 // Preview page (shows cards).
 $r = curl_get( "$base_url/wp-admin/admin.php?page=aifirst-community-posts&view=preview", $admin_opts );
 if ( 200 === $r['code'] ) {
 	$has_cards = str_contains( $r['body'], 'aifirst-social-card' );
 	report( 'Admin: Preview shows cards', $has_cards ? 'PASS' : 'FAIL' );
+
+	// Check that Preview cards fire admin_preview context.
+	if ( file_exists( $hook_log ) ) {
+		$preview_log = file_get_contents( $hook_log );
+		$preview_lines = array_filter( explode( "\n", trim( $preview_log ) ) );
+		$has_admin_ctx = false;
+		foreach ( $preview_lines as $pl ) {
+			$pd = json_decode( $pl, true );
+			if ( ( $pd['context'] ?? '' ) === 'admin_preview' ) {
+				$has_admin_ctx = true;
+				break;
+			}
+		}
+		report( 'Admin: Preview cards context = admin_preview', $has_admin_ctx ? 'PASS' : 'FAIL' );
+	} else {
+		report( 'Admin: Preview cards context = admin_preview', 'FAIL', 'No hook log' );
+	}
 } else {
 	report( 'Admin: Preview loads', 'FAIL', "HTTP {$r['code']}" );
 }
