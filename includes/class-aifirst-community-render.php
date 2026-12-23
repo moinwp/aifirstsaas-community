@@ -1,17 +1,13 @@
 <?php
 /**
- * Frontend rendering: Community Pulse section on tool pages.
+ * Frontend rendering on tool pages:
+ * 1. Phase 1 Community Discussion links section.
+ * 2. Phase 2 AI Pulse slider (posts matched to that tool).
  *
- * Uses two hook strategies with deduplication:
- * 1. Action hook: aifirst_after_expert_take (if the core plugin fires it).
- * 2. Fallback: the_content filter (appends section at end of content).
- *
- * FLAG FOR OWNER: Verify which hook the core plugin's tool-page template
- * provides. If aifirst_after_expert_take exists, strategy 1 fires in the
- * correct position (after Expert Take, before AI Radar). If not, strategy 2
- * appends the section at the end of the_content output. The owner can add
- * do_action('aifirst_after_expert_take') to the core template for precise
- * placement.
+ * Two hook strategies with deduplication:
+ * 1. Action hook: aifirst_after_expert_take( $tool_id ) — renders both
+ *    sections in the correct position and disables the fallback.
+ * 2. Fallback: the_content filter (appends at end of content).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,39 +25,52 @@ class AIFirst_Community_Render {
 	}
 
 	/**
-	 * Render the Community Pulse section.
+	 * Render links + tool slider on a tool page.
 	 *
-	 * Can be called directly in a template:
-	 *   do_action( 'aifirst_after_expert_take' );
-	 * or via the_content filter.
+	 * Called by the aifirst_after_expert_take hook (passes $tool_id)
+	 * or by the the_content fallback (no argument).
 	 *
-	 * @param int|null $post_id Optional post ID; defaults to current post.
+	 * @param int|null $tool_id The tool_id from aifirst_tool_meta, or null.
 	 */
-	public function render_section( ?int $post_id = null ): void {
+	public function render_section( ?int $tool_id = null ): void {
 		if ( self::$rendered ) {
 			return;
 		}
 
-		if ( ! $post_id ) {
-			$post_id = get_the_ID();
-		}
-
+		$post_id = get_the_ID();
 		if ( ! $post_id || 'aifirst_tool' !== get_post_type( $post_id ) ) {
 			return;
 		}
 
-		$settings     = get_option( 'aifirst_community_settings', array() );
-		$show_section = $settings['show_section'] ?? true;
+		self::$rendered = true;
 
-		if ( ! $show_section ) {
+		$settings      = get_option( 'aifirst_community_settings', array() );
+		$feed_settings = get_option( 'aifirst_community_feed_settings', array() );
+
+		$tool = AIFirst_Community_Core_Bridge::get_tool_by_post_id( $post_id );
+		if ( ! $tool ) {
 			return;
 		}
 
-		$tool_id = AIFirst_Community_Core_Bridge::get_tool_id( $post_id );
-		if ( ! $tool_id ) {
-			return;
+		$actual_tool_id = $tool_id ?: (int) $tool['tool_id'];
+
+		// Phase 1: Community Discussion links.
+		$show_links = $settings['show_section'] ?? true;
+		if ( $show_links ) {
+			$this->render_links( $actual_tool_id, $settings );
 		}
 
+		// Phase 2: AI Pulse tool slider.
+		$show_slider = $feed_settings['show_tool_slider'] ?? true;
+		if ( $show_slider ) {
+			$this->render_tool_slider( $tool, $feed_settings );
+		}
+	}
+
+	/**
+	 * Render Phase 1 Community Discussion links for a tool.
+	 */
+	private function render_links( int $tool_id, array $settings ): void {
 		$cache_key = 'aifirst_community_links_' . $tool_id;
 		$cached    = get_transient( $cache_key );
 
@@ -84,9 +93,48 @@ class AIFirst_Community_Render {
 			return;
 		}
 
-		self::$rendered = true;
-
 		include AIFIRST_COMMUNITY_DIR . 'templates/partials/community-section.php';
+	}
+
+	/**
+	 * Render Phase 2 tool-specific slider.
+	 *
+	 * Shows nothing (no heading, no empty box) when the tool has 0
+	 * matching published posts.
+	 *
+	 * @param array $tool        Row from get_tool_by_post_id.
+	 * @param array $feed_settings Feed settings.
+	 */
+	private function render_tool_slider( array $tool, array $feed_settings ): void {
+		$tool_slug = $tool['tool_slug'] ?? '';
+		if ( '' === $tool_slug ) {
+			return;
+		}
+
+		$count = (int) ( $feed_settings['tool_slider_count'] ?? 6 );
+		$count = min( max( 1, $count ), 20 );
+
+		$tool_name = $tool['title'] ?? '';
+
+		// "See all" always links to /pulse/ (no tool filter on /pulse/ yet).
+		$html = AIFirst_Community_Slider::render( array(
+			'orientation'  => 'horizontal',
+			'count'        => $count,
+			'tool'         => $tool_slug,
+			'time'         => 'all',
+			'title'        => sprintf(
+				/* translators: %s: tool name */
+				__( 'AI Pulse: posts about %s', 'aifirstsaas-community' ),
+				$tool_name
+			),
+			'heading_level' => 'h3',
+			'more_link'     => 'on',
+			'card_context'  => 'tool_page',
+		) );
+
+		if ( '' !== $html ) {
+			echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered by Slider::render, all output escaped there
+		}
 	}
 
 	/**

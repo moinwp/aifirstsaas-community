@@ -147,6 +147,24 @@ HOOKPHP
 echo "Footer hook test mu-plugin installed."
 
 # ---------------------------------------------------------------
+# 6b. Tool CPT mu-plugin (simulates core directory plugin)
+# ---------------------------------------------------------------
+cat > "$WP_ROOT/wp-content/mu-plugins/smoke-tool-cpt.php" <<'CPTPHP'
+<?php
+// Dev-only: register aifirst_tool CPT to test tool page integration.
+add_action( 'init', function() {
+    register_post_type( 'aifirst_tool', array(
+        'public'      => true,
+        'has_archive' => false,
+        'rewrite'     => array( 'slug' => 'tools' ),
+        'supports'    => array( 'title', 'editor' ),
+        'label'       => 'AI Tools',
+    ) );
+}, 5 );
+CPTPHP
+echo "Tool CPT mu-plugin installed."
+
+# ---------------------------------------------------------------
 # 7. Install WordPress
 # ---------------------------------------------------------------
 echo "--- Installing WordPress ---"

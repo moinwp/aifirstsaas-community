@@ -88,7 +88,8 @@ class AIFirst_Community_Feed_Query {
 		$posts  = $result['posts'];
 
 		// Backfill: if fewer than minimum, add older posts by rank.
-		if ( count( $posts ) < $minimum ) {
+		// Skip backfill for tool-specific queries (would add unrelated posts).
+		if ( count( $posts ) < $minimum && empty( $args['tool'] ) ) {
 			$existing_ids = array_column( $posts, 'post_id' );
 			$backfill     = self::backfill( $count - count( $posts ), $existing_ids, $args );
 			$posts        = array_merge( $posts, $backfill );
@@ -195,6 +196,10 @@ class AIFirst_Community_Feed_Query {
 
 		// Fetch the full uncapped total for correct pagination.
 		$uncapped_total = self::count_published( $args );
+
+		if ( 0 === $uncapped_total ) {
+			return array( 'posts' => array(), 'total' => 0, 'pages' => 0 );
+		}
 
 		// Fetch enough posts to fill the page after caps are applied.
 		$fetch_args             = $args;

@@ -733,6 +733,162 @@ if ( 200 === $r['code'] ) {
 @unlink( $cookie_jar );
 
 
+echo "\n=== TOOL PAGE CHECKS ===\n";
+
+/* ------------------------------------------------------------------ */
+/* Tool page: set up aifirst_tool_meta + test tool + post mappings     */
+/* ------------------------------------------------------------------ */
+
+$tool_meta_table = $wpdb->prefix . 'aifirst_tool_meta';
+
+// Create the core plugin's tool_meta table if it doesn't exist.
+$wpdb->query( "CREATE TABLE IF NOT EXISTS {$tool_meta_table} (
+	tool_id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	post_id bigint(20) unsigned NOT NULL DEFAULT 0,
+	tool_name varchar(200) NOT NULL DEFAULT '',
+	tool_slug varchar(200) NOT NULL DEFAULT '',
+	logo_url varchar(2048) NOT NULL DEFAULT '',
+	PRIMARY KEY (tool_id),
+	UNIQUE KEY tool_slug (tool_slug)
+)" );
+
+// Create a tool post.
+$tool_post_id = wp_insert_post( array(
+	'post_title'   => 'Test AI Tool',
+	'post_content' => 'This is a test AI tool page.',
+	'post_status'  => 'publish',
+	'post_type'    => 'aifirst_tool',
+) );
+
+// Insert into tool_meta table.
+$wpdb->insert( $tool_meta_table, array(
+	'post_id'   => $tool_post_id,
+	'tool_name' => 'Test AI Tool',
+	'tool_slug' => 'test-ai-tool',
+	'logo_url'  => '',
+) );
+$test_tool_id = (int) $wpdb->insert_id;
+
+// Map 2 published social posts to this tool.
+$tool_map_table = $wpdb->prefix . 'aifirst_community_post_tools';
+$mapped_posts   = $wpdb->get_results(
+	"SELECT post_id FROM {$wpdb->prefix}aifirst_community_posts WHERE status = 'published' LIMIT 2",
+	ARRAY_A
+);
+$mapped_count = 0;
+foreach ( $mapped_posts as $mp ) {
+	$wpdb->insert( $tool_map_table, array(
+		'post_id' => (int) $mp['post_id'],
+		'tool_id' => $test_tool_id,
+	) );
+	$mapped_count++;
+}
+
+// Add a community link for this tool so Phase 1 section renders.
+$links_table = $wpdb->prefix . 'aifirst_community_links';
+$wpdb->insert( $links_table, array(
+	'tool_id'       => $test_tool_id,
+	'platform'      => 'reddit',
+	'url'           => 'https://reddit.com/r/test-ai-tool',
+	'label'         => 'Reddit Discussion',
+	'description'   => 'Community discussion on Reddit',
+	'display_order' => 1,
+	'is_active'     => 1,
+	'last_reviewed' => gmdate( 'Y-m-d' ),
+) );
+
+// Create a second tool with 0 matched social posts.
+$tool_post_id_empty = wp_insert_post( array(
+	'post_title'   => 'Empty AI Tool',
+	'post_content' => 'This tool has no social posts.',
+	'post_status'  => 'publish',
+	'post_type'    => 'aifirst_tool',
+) );
+$wpdb->insert( $tool_meta_table, array(
+	'post_id'   => $tool_post_id_empty,
+	'tool_name' => 'Empty AI Tool',
+	'tool_slug' => 'empty-ai-tool',
+	'logo_url'  => '',
+) );
+
+// Clear feed transients so slider queries are fresh.
+AIFirst_Community_Feed_Query::clear_cache();
+
+// Flush rewrites after creating CPT posts.
+flush_rewrite_rules( true );
+
+// Clear hook log before tool page tests.
+$hook_log = $wp_root . '/wp-content/aifirst-hook-test.log';
+if ( file_exists( $hook_log ) ) {
+	file_put_contents( $hook_log, '' );
+}
+
+/* ------------------------------------------------------------------ */
+/* Tool page with matched posts: slider + links                        */
+/* ------------------------------------------------------------------ */
+
+$tool_slug = get_post_field( 'post_name', $tool_post_id );
+$r = curl_get( "$base_url/tools/$tool_slug/" );
+
+if ( 200 === $r['code'] ) {
+	$body = $r['body'];
+
+	// Slider should render with exactly 2 cards.
+	$has_slider = str_contains( $body, 'aifirst-slider' );
+	preg_match_all( '/<div class="aifirst-slider__slide">/', $body, $slider_slides );
+	$slider_card_count = count( $slider_slides[0] );
+	report(
+		'Tool page: slider with 2 matched posts',
+		$has_slider && 2 === $slider_card_count ? 'PASS' : 'FAIL',
+		"Slider: " . ( $has_slider ? 'yes' : 'no' ) . ", cards: $slider_card_count"
+	);
+
+	// Slider title includes tool name.
+	$has_title = str_contains( $body, 'AI Pulse: posts about Test AI Tool' );
+	report( 'Tool page: slider title has tool name', $has_title ? 'PASS' : 'FAIL' );
+
+	// Links section should appear exactly once.
+	preg_match_all( '/class="aifirst-community-pulse"/', $body, $link_sections );
+	$link_section_count = count( $link_sections[0] );
+	report(
+		'Tool page: links section appears once',
+		1 === $link_section_count ? 'PASS' : 'FAIL',
+		"Count: $link_section_count"
+	);
+
+	// Check card footer hook fired with tool_page context.
+	if ( file_exists( $hook_log ) ) {
+		$tool_hook_data  = file_get_contents( $hook_log );
+		$tool_hook_lines = array_filter( explode( "\n", trim( $tool_hook_data ) ) );
+		$has_tool_ctx    = false;
+		foreach ( $tool_hook_lines as $thl ) {
+			$td = json_decode( $thl, true );
+			if ( ( $td['context'] ?? '' ) === 'tool_page' ) {
+				$has_tool_ctx = true;
+				break;
+			}
+		}
+		report( 'Tool page: card context = tool_page', $has_tool_ctx ? 'PASS' : 'FAIL' );
+	}
+} else {
+	report( 'Tool page: loads', 'FAIL', "HTTP {$r['code']}" );
+}
+
+/* ------------------------------------------------------------------ */
+/* Tool page with 0 matched posts: no slider                           */
+/* ------------------------------------------------------------------ */
+
+$empty_slug = get_post_field( 'post_name', $tool_post_id_empty );
+$r = curl_get( "$base_url/tools/$empty_slug/" );
+
+if ( 200 === $r['code'] ) {
+	$has_slider = str_contains( $r['body'], 'aifirst-slider' );
+	report( 'Tool page: 0 posts = no slider', ! $has_slider ? 'PASS' : 'FAIL' );
+} else {
+	report( 'Tool page: empty tool loads', 'FAIL', "HTTP {$r['code']}" );
+}
+
+
 echo "\n=== LOG CHECKS ===\n";
 
 /* ------------------------------------------------------------------ */

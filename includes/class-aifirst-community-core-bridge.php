@@ -32,7 +32,7 @@ class AIFirst_Community_Core_Bridge {
 
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT tool_id, post_id, tool_name AS title, logo_url
+				"SELECT tool_id, post_id, tool_name AS title, tool_slug, logo_url
 				 FROM {$table}
 				 WHERE post_id = %d
 				 LIMIT 1",

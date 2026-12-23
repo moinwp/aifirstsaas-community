@@ -35,6 +35,7 @@ class AIFirst_Community_Slider {
 			'title'         => '',
 			'heading_level' => 'h3',
 			'more_link'     => 'on',
+			'card_context'  => '',
 		);
 	}
 
@@ -103,7 +104,7 @@ class AIFirst_Community_Slider {
 					<?php
 					$card_heading = ( 'h2' === $heading_level ) ? 'h3' : 'h4';
 					foreach ( $posts as $post ) :
-						$card_context = 'slider';
+						$card_context = $args['card_context'] ?: 'slider';
 						?>
 						<div class="aifirst-slider__slide">
 							<?php include AIFIRST_COMMUNITY_DIR . 'templates/partials/social-card.php'; ?>
@@ -136,6 +137,13 @@ class AIFirst_Community_Slider {
 
 		if ( get_query_var( 'aifirst_community_page' ) ) {
 			$should_enqueue = true;
+		}
+
+		if ( is_singular( 'aifirst_tool' ) ) {
+			$feed_settings = get_option( 'aifirst_community_feed_settings', array() );
+			if ( $feed_settings['show_tool_slider'] ?? true ) {
+				$should_enqueue = true;
+			}
 		}
 
 		if ( $should_enqueue ) {

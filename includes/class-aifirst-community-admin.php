@@ -143,6 +143,8 @@ class AIFirst_Community_Admin {
 				'seo_description'        => sanitize_text_field( wp_unslash( $_POST['seo_description'] ?? '' ) ),
 				'community_page_mode'    => sanitize_key( wp_unslash( $_POST['community_page_mode'] ?? 'social_feed' ) ),
 				'blocked_domains'        => sanitize_textarea_field( wp_unslash( $_POST['blocked_domains'] ?? '' ) ),
+				'show_tool_slider'       => isset( $_POST['show_tool_slider'] ),
+				'tool_slider_count'      => min( max( 1, absint( $_POST['tool_slider_count'] ?? 6 ) ), 20 ),
 				'feature_keywords'       => $feature_kw,
 			);
 			update_option( 'aifirst_community_feed_settings', $feed_settings );
@@ -182,6 +184,15 @@ class AIFirst_Community_Admin {
 								<input type="checkbox" name="show_section" value="1" <?php checked( $show_section ); ?> />
 								<?php esc_html_e( 'Show Community Discussion section on tool pages', 'aifirstsaas-community' ); ?>
 							</label>
+							<br /><br />
+							<label>
+								<input type="checkbox" name="show_tool_slider" value="1" <?php checked( $feed_settings['show_tool_slider'] ?? true ); ?> />
+								<?php esc_html_e( 'Show AI Pulse posts on tool pages', 'aifirstsaas-community' ); ?>
+							</label>
+							<br />
+							<label for="tool_slider_count"><?php esc_html_e( 'Tool page slider count', 'aifirstsaas-community' ); ?></label>
+							<input type="number" id="tool_slider_count" name="tool_slider_count" class="small-text"
+								value="<?php echo esc_attr( $feed_settings['tool_slider_count'] ?? 6 ); ?>" min="1" max="20" />
 						</td>
 					</tr>
 					<tr>
