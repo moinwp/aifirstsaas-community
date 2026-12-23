@@ -23,40 +23,43 @@ class AIFirst_Community_Admin {
 
 	public function register_admin_menu(): void {
 		add_menu_page(
-			__( 'Community Links', 'aifirstsaas-community' ),
-			__( 'Community', 'aifirstsaas-community' ),
+			__( 'AI Pulse', 'aifirstsaas-community' ),
+			__( 'AI Pulse', 'aifirstsaas-community' ),
 			'edit_posts',
 			'aifirst-community',
 			array( $this, 'render_all_links_page' ),
-			'dashicons-groups',
+			'dashicons-chart-line',
 			30
 		);
 
 		add_submenu_page(
 			'aifirst-community',
-			__( 'All Links', 'aifirstsaas-community' ),
-			__( 'All Links', 'aifirstsaas-community' ),
+			__( 'Tool Links', 'aifirstsaas-community' ),
+			__( 'Tool Links', 'aifirstsaas-community' ),
 			'edit_posts',
 			'aifirst-community',
-			array( $this, 'render_all_links_page' )
+			array( $this, 'render_all_links_page' ),
+			50
 		);
 
 		add_submenu_page(
 			'aifirst-community',
-			__( 'Settings', 'aifirstsaas-community' ),
+			__( 'AI Pulse Settings', 'aifirstsaas-community' ),
 			__( 'Settings', 'aifirstsaas-community' ),
 			'manage_options',
 			'aifirst-community-settings',
-			array( $this, 'render_settings_page' )
+			array( $this, 'render_settings_page' ),
+			40
 		);
 
 		add_submenu_page(
 			'aifirst-community',
-			__( 'Bulk Import', 'aifirstsaas-community' ),
-			__( 'Bulk Import', 'aifirstsaas-community' ),
+			__( 'Import Tool Links', 'aifirstsaas-community' ),
+			__( 'Import Tool Links', 'aifirstsaas-community' ),
 			'edit_posts',
 			'aifirst-community-import',
-			array( $this, 'render_bulk_import_page' )
+			array( $this, 'render_bulk_import_page' ),
+			60
 		);
 	}
 
@@ -74,7 +77,7 @@ class AIFirst_Community_Admin {
 		$table->prepare_items();
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Community Links', 'aifirstsaas-community' ) . '</h1>';
+		echo '<h1>' . esc_html__( 'Tool Links', 'aifirstsaas-community' ) . '</h1>';
 
 		// Admin notices for bulk actions.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -165,7 +168,7 @@ class AIFirst_Community_Admin {
 		$section_subtitle = $settings['section_subtitle'] ?? '';
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Community Settings', 'aifirstsaas-community' ); ?></h1>
+			<h1><?php esc_html_e( 'AI Pulse Settings', 'aifirstsaas-community' ); ?></h1>
 
 			<?php if ( $saved ) : ?>
 				<div class="notice notice-success is-dismissible">
@@ -182,7 +185,7 @@ class AIFirst_Community_Admin {
 						<td>
 							<label>
 								<input type="checkbox" name="show_section" value="1" <?php checked( $show_section ); ?> />
-								<?php esc_html_e( 'Show Community Discussion section on tool pages', 'aifirstsaas-community' ); ?>
+								<?php esc_html_e( 'Show tool page links', 'aifirstsaas-community' ); ?>
 							</label>
 							<br /><br />
 							<label>
@@ -219,8 +222,8 @@ class AIFirst_Community_Admin {
 				</table>
 
 				<hr />
-				<h2><?php esc_html_e( 'Social Feed', 'aifirstsaas-community' ); ?></h2>
-				<p class="description"><?php esc_html_e( 'Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron.', 'aifirstsaas-community' ); ?></p>
+				<h2><?php esc_html_e( 'Feed', 'aifirstsaas-community' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Settings for the AI Pulse feed. The collector writes posts.json; WordPress pulls it on cron.', 'aifirstsaas-community' ); ?></p>
 
 				<table class="form-table" role="presentation">
 					<tr>
@@ -269,7 +272,7 @@ class AIFirst_Community_Admin {
 						<td>
 							<?php $page_mode = $feed_settings['community_page_mode'] ?? 'social_feed'; ?>
 							<select id="community_page_mode" name="community_page_mode">
-								<option value="social_feed" <?php selected( $page_mode, 'social_feed' ); ?>><?php esc_html_e( 'Social feed', 'aifirstsaas-community' ); ?></option>
+								<option value="social_feed" <?php selected( $page_mode, 'social_feed' ); ?>><?php esc_html_e( 'Feed', 'aifirstsaas-community' ); ?></option>
 								<option value="phase1_stub" <?php selected( $page_mode, 'phase1_stub' ); ?>><?php esc_html_e( 'Phase 1 stub (tools with community links)', 'aifirstsaas-community' ); ?></option>
 							</select>
 						</td>
@@ -408,7 +411,7 @@ class AIFirst_Community_Admin {
 						class="button button-secondary"
 						onclick="alert('<?php echo esc_js( __( 'Drag this button to your bookmarks bar!', 'aifirstsaas-community' ) ); ?>');return false;"
 						title="<?php esc_attr_e( 'Drag to bookmarks bar', 'aifirstsaas-community' ); ?>">
-						&#128278; <?php esc_html_e( 'Add to AI First Community', 'aifirstsaas-community' ); ?>
+						&#128278; <?php esc_html_e( 'Add to AI Pulse', 'aifirstsaas-community' ); ?>
 					</a>
 				</p>
 
@@ -423,7 +426,7 @@ class AIFirst_Community_Admin {
 								<?php esc_html_e( 'Delete plugin data on uninstall', 'aifirstsaas-community' ); ?>
 							</label>
 							<p class="description">
-								<?php esc_html_e( 'When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved).', 'aifirstsaas-community' ); ?>
+								<?php esc_html_e( 'When checked, all tool link and feed post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved).', 'aifirstsaas-community' ); ?>
 							</p>
 						</td>
 					</tr>
@@ -446,7 +449,7 @@ class AIFirst_Community_Admin {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Bulk Import Community Links', 'aifirstsaas-community' ); ?></h1>
+			<h1><?php esc_html_e( 'Import Tool Links', 'aifirstsaas-community' ); ?></h1>
 
 			<?php if ( $notice ) : ?>
 				<div class="notice notice-<?php echo esc_attr( $notice['type'] ); ?> is-dismissible">
@@ -516,7 +519,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 
 		wp_add_dashboard_widget(
 			'aifirst_community_stale_links',
-			__( 'Community Links Health', 'aifirstsaas-community' ),
+			__( 'Tool Links Health', 'aifirstsaas-community' ),
 			array( $this, 'render_dashboard_widget' )
 		);
 	}
@@ -526,7 +529,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 		$threshold   = gmdate( 'Y-m-d', strtotime( '-90 days' ) );
 
 		if ( 0 === $stale_count ) {
-			echo '<p>' . esc_html__( 'All community links have been reviewed in the last 90 days.', 'aifirstsaas-community' ) . '</p>';
+			echo '<p>' . esc_html__( 'All tool links have been reviewed in the last 90 days.', 'aifirstsaas-community' ) . '</p>';
 			return;
 		}
 
@@ -541,10 +544,10 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 		printf(
 			'<p>%s</p><p><a href="%s" class="button">%s</a></p>',
 			sprintf(
-				/* translators: %d: number of stale community links */
+				/* translators: %d: number of stale tool links */
 				esc_html( _n(
-					'%d community link has not been reviewed in 90+ days.',
-					'%d community links have not been reviewed in 90+ days.',
+					'%d tool link has not been reviewed in 90+ days.',
+					'%d tool links have not been reviewed in 90+ days.',
 					$stale_count,
 					'aifirstsaas-community'
 				) ),
@@ -562,7 +565,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 	public function register_meta_box(): void {
 		add_meta_box(
 			'aifirst-community-links',
-			__( 'Community Discussion Links', 'aifirstsaas-community' ),
+			__( 'Tool Discussion Links', 'aifirstsaas-community' ),
 			array( $this, 'render_meta_box' ),
 			'aifirst_tool',
 			'normal',
@@ -774,7 +777,7 @@ make,reddit,https://www.reddit.com/r/Integromat/,r/Integromat community,</pre>
 					'maxLinks'  => 10,
 					'i18n'      => array(
 						'selectPlatform' => __( 'Select platform', 'aifirstsaas-community' ),
-						'httpsRequired'  => __( 'All community link URLs must use https://', 'aifirstsaas-community' ),
+						'httpsRequired'  => __( 'All link URLs must use https://', 'aifirstsaas-community' ),
 						'maxReached'     => __( 'Maximum 10 links per tool.', 'aifirstsaas-community' ),
 						'remove'         => __( 'Remove', 'aifirstsaas-community' ),
 					),

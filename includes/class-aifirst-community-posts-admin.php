@@ -30,20 +30,22 @@ class AIFirst_Community_Posts_Admin {
 	public function register_menus(): void {
 		add_submenu_page(
 			'aifirst-community',
-			__( 'Social Posts', 'aifirstsaas-community' ),
-			__( 'Social Posts', 'aifirstsaas-community' ),
+			__( 'Posts', 'aifirstsaas-community' ),
+			__( 'Posts', 'aifirstsaas-community' ),
 			'edit_posts',
 			'aifirst-community-posts',
-			array( $this, 'render_posts_page' )
+			array( $this, 'render_posts_page' ),
+			10
 		);
 
 		add_submenu_page(
 			'aifirst-community',
-			__( 'Add Social Post', 'aifirstsaas-community' ),
-			__( 'Add Social Post', 'aifirstsaas-community' ),
+			__( 'Add Post', 'aifirstsaas-community' ),
+			__( 'Add Post', 'aifirstsaas-community' ),
 			'edit_posts',
 			'aifirst-community-add-post',
-			array( $this, 'render_add_post_page' )
+			array( $this, 'render_add_post_page' ),
+			20
 		);
 	}
 
@@ -98,7 +100,7 @@ class AIFirst_Community_Posts_Admin {
 		echo '<div class="wrap">';
 		printf(
 			'<h1>%s <a href="%s" class="page-title-action">%s</a></h1>',
-			esc_html__( 'Social Posts', 'aifirstsaas-community' ),
+			esc_html__( 'Posts', 'aifirstsaas-community' ),
 			esc_url( $preview_url ),
 			esc_html__( 'Card Preview', 'aifirstsaas-community' )
 		);
@@ -284,7 +286,7 @@ class AIFirst_Community_Posts_Admin {
 		echo '<div class="wrap">';
 		printf(
 			'<h1>%s <a href="%s" class="page-title-action">%s</a></h1>',
-			esc_html__( 'Edit Social Post', 'aifirstsaas-community' ),
+			esc_html__( 'Edit Post', 'aifirstsaas-community' ),
 			esc_url( $back_url ),
 			esc_html__( 'Back to list', 'aifirstsaas-community' )
 		);
@@ -497,7 +499,7 @@ class AIFirst_Community_Posts_Admin {
 		}
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Add Social Post', 'aifirstsaas-community' ) . '</h1>';
+		echo '<h1>' . esc_html__( 'Add Post', 'aifirstsaas-community' ) . '</h1>';
 
 		if ( $notice ) {
 			printf(

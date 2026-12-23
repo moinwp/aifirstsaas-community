@@ -3,18 +3,26 @@
 # This file is distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI First SaaS Community 1.1.1\n"
-"POT-Creation-Date: 2026-12-22 20:46+0000\n"
+"Project-Id-Version: AI First SaaS AI Pulse 1.3.3\n"
+"POT-Creation-Date: 2026-12-23 16:11+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: auto-extracted
-msgid "%d community link has not been reviewed in 90+ days."
+msgid "%1$s (%2$s ago)"
 msgstr ""
 
 #: auto-extracted
-msgid "%d community links have not been reviewed in 90+ days."
+msgid "%1$s (in %2$s)"
+msgstr ""
+
+#: auto-extracted
+msgid "%d fetched"
+msgstr ""
+
+#: auto-extracted
+msgid "%d kept"
 msgstr ""
 
 #: auto-extracted
@@ -90,11 +98,31 @@ msgid "%d posts unpinned."
 msgstr ""
 
 #: auto-extracted
+msgid "%d rejected"
+msgstr ""
+
+#: auto-extracted
+msgid "%d tool link has not been reviewed in 90+ days."
+msgstr ""
+
+#: auto-extracted
+msgid "%d tool links have not been reviewed in 90+ days."
+msgstr ""
+
+#: auto-extracted
 msgid "%s ago"
 msgstr ""
 
 #: auto-extracted
 msgid "%s comments"
+msgstr ""
+
+#: auto-extracted
+msgid "%s post"
+msgstr ""
+
+#: auto-extracted
+msgid "%s posts"
 msgstr ""
 
 #: auto-extracted
@@ -122,6 +150,34 @@ msgid "AI Features"
 msgstr ""
 
 #: auto-extracted
+msgid "AI Pulse"
+msgstr ""
+
+#: auto-extracted
+msgid "AI Pulse Settings"
+msgstr ""
+
+#: auto-extracted
+msgid "AI Pulse page template"
+msgstr ""
+
+#: auto-extracted
+msgid "AI Pulse posts are on the way. Check back soon."
+msgstr ""
+
+#: auto-extracted
+msgid "AI Pulse: posts about %s"
+msgstr ""
+
+#: auto-extracted
+msgid "AI Pulse: the slug \"pulse\" is already used by a page, post or term. The /pulse/ page cannot load until this conflict is resolved."
+msgstr ""
+
+#: auto-extracted
+msgid "AI feature"
+msgstr ""
+
+#: auto-extracted
 msgid "AI feature keyword map"
 msgstr ""
 
@@ -138,11 +194,11 @@ msgid "Add Post"
 msgstr ""
 
 #: auto-extracted
-msgid "Add Social Post"
+msgid "Add to AI Pulse"
 msgstr ""
 
 #: auto-extracted
-msgid "Add to AI First Community"
+msgid "Added"
 msgstr ""
 
 #: auto-extracted
@@ -150,19 +206,11 @@ msgid "All"
 msgstr ""
 
 #: auto-extracted
-msgid "All Links"
-msgstr ""
-
-#: auto-extracted
-msgid "All community link URLs must use https://"
-msgstr ""
-
-#: auto-extracted
-msgid "All community links have been reviewed in the last 90 days."
-msgstr ""
-
-#: auto-extracted
 msgid "All features"
+msgstr ""
+
+#: auto-extracted
+msgid "All link URLs must use https://"
 msgstr ""
 
 #: auto-extracted
@@ -175,6 +223,14 @@ msgstr ""
 
 #: auto-extracted
 msgid "All tiers"
+msgstr ""
+
+#: auto-extracted
+msgid "All time"
+msgstr ""
+
+#: auto-extracted
+msgid "All tool links have been reviewed in the last 90 days."
 msgstr ""
 
 #: auto-extracted
@@ -230,19 +286,15 @@ msgid "Bluesky"
 msgstr ""
 
 #: auto-extracted
+msgid "Bluesky URL must be a post (e.g. bsky.app/profile/handle/post/id)."
+msgstr ""
+
+#: auto-extracted
 msgid "Bookmarklet"
 msgstr ""
 
 #: auto-extracted
 msgid "Breadcrumb"
-msgstr ""
-
-#: auto-extracted
-msgid "Bulk Import"
-msgstr ""
-
-#: auto-extracted
-msgid "Bulk Import Community Links"
 msgstr ""
 
 #: auto-extracted
@@ -258,7 +310,19 @@ msgid "CSV file"
 msgstr ""
 
 #: auto-extracted
+msgid "Card Preview"
+msgstr ""
+
+#: auto-extracted
+msgid "Clear filters"
+msgstr ""
+
+#: auto-extracted
 msgid "Collector"
+msgstr ""
+
+#: auto-extracted
+msgid "Collector Run Report"
 msgstr ""
 
 #: auto-extracted
@@ -266,31 +330,7 @@ msgid "Comma-separated keywords for each AI feature type. Posts matching these k
 msgstr ""
 
 #: auto-extracted
-msgid "Community"
-msgstr ""
-
-#: auto-extracted
 msgid "Community Discussion"
-msgstr ""
-
-#: auto-extracted
-msgid "Community Discussion Links"
-msgstr ""
-
-#: auto-extracted
-msgid "Community Links"
-msgstr ""
-
-#: auto-extracted
-msgid "Community Links Health"
-msgstr ""
-
-#: auto-extracted
-msgid "Community Settings"
-msgstr ""
-
-#: auto-extracted
-msgid "Community page template"
 msgstr ""
 
 #: auto-extracted
@@ -342,6 +382,10 @@ msgid "Dev.to"
 msgstr ""
 
 #: auto-extracted
+msgid "Dev.to URL must be an article (e.g. dev.to/user/article-slug)."
+msgstr ""
+
+#: auto-extracted
 msgid "Dev.to article"
 msgstr ""
 
@@ -378,11 +422,19 @@ msgid "Duplicates"
 msgstr ""
 
 #: auto-extracted
+msgid "Dups"
+msgstr ""
+
+#: auto-extracted
+msgid "Duration"
+msgstr ""
+
+#: auto-extracted
 msgid "Edit"
 msgstr ""
 
 #: auto-extracted
-msgid "Edit Social Post"
+msgid "Edit Post"
 msgstr ""
 
 #: auto-extracted
@@ -398,7 +450,27 @@ msgid "Engagement"
 msgstr ""
 
 #: auto-extracted
+msgid "Error"
+msgstr ""
+
+#: auto-extracted
+msgid "Errors"
+msgstr ""
+
+#: auto-extracted
 msgid "Example"
+msgstr ""
+
+#: auto-extracted
+msgid "Feed"
+msgstr ""
+
+#: auto-extracted
+msgid "Feed Sync"
+msgstr ""
+
+#: auto-extracted
+msgid "Feed is stale."
 msgstr ""
 
 #: auto-extracted
@@ -406,7 +478,19 @@ msgid "Feed window (days)"
 msgstr ""
 
 #: auto-extracted
+msgid "Fetched"
+msgstr ""
+
+#: auto-extracted
+msgid "Field"
+msgstr ""
+
+#: auto-extracted
 msgid "Filter"
+msgstr ""
+
+#: auto-extracted
+msgid "Filter by platform"
 msgstr ""
 
 #: auto-extracted
@@ -414,7 +498,15 @@ msgid "Find where people are talking about AI SaaS tools — Reddit threads, Git
 msgstr ""
 
 #: auto-extracted
+msgid "For reliable scheduling, add a real server cron in Hostinger hPanel that hits %s every 15 minutes."
+msgstr ""
+
+#: auto-extracted
 msgid "From"
+msgstr ""
+
+#: auto-extracted
+msgid "Generated"
 msgstr ""
 
 #: auto-extracted
@@ -422,7 +514,19 @@ msgid "GitHub"
 msgstr ""
 
 #: auto-extracted
+msgid "Go to Sync"
+msgstr ""
+
+#: auto-extracted
+msgid "HTTP %d from posts.json URL."
+msgstr ""
+
+#: auto-extracted
 msgid "Hacker News"
+msgstr ""
+
+#: auto-extracted
+msgid "Hacker News URL must be an item (e.g. news.ycombinator.com/item?id=123)."
 msgstr ""
 
 #: auto-extracted
@@ -450,7 +554,15 @@ msgid "Import"
 msgstr ""
 
 #: auto-extracted
+msgid "Import Tool Links"
+msgstr ""
+
+#: auto-extracted
 msgid "Import complete: %1$d imported, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: auto-extracted
+msgid "Invalid JSON in posts.json."
 msgstr ""
 
 #: auto-extracted
@@ -466,7 +578,23 @@ msgid "Label (optional)"
 msgstr ""
 
 #: auto-extracted
+msgid "Last 30 days"
+msgstr ""
+
+#: auto-extracted
+msgid "Last 7 days"
+msgstr ""
+
+#: auto-extracted
 msgid "Last Reviewed"
+msgstr ""
+
+#: auto-extracted
+msgid "Last successful import"
+msgstr ""
+
+#: auto-extracted
+msgid "Last successful import: %s ago."
 msgstr ""
 
 #: auto-extracted
@@ -479,6 +607,10 @@ msgstr ""
 
 #: auto-extracted
 msgid "LinkedIn"
+msgstr ""
+
+#: auto-extracted
+msgid "LinkedIn URL must be a post (/posts/... or /feed/update/...)."
 msgstr ""
 
 #: auto-extracted
@@ -510,11 +642,23 @@ msgid "Maximum 10 links per tool. URLs must use https://."
 msgstr ""
 
 #: auto-extracted
+msgid "Meta description"
+msgstr ""
+
+#: auto-extracted
+msgid "Missing posts array."
+msgstr ""
+
+#: auto-extracted
 msgid "Missing required column: %s"
 msgstr ""
 
 #: auto-extracted
 msgid "Mix caps"
+msgstr ""
+
+#: auto-extracted
+msgid "Most popular"
 msgstr ""
 
 #: auto-extracted
@@ -526,7 +670,19 @@ msgid "Never"
 msgstr ""
 
 #: auto-extracted
+msgid "Newest"
+msgstr ""
+
+#: auto-extracted
 msgid "Next"
+msgstr ""
+
+#: auto-extracted
+msgid "Next page"
+msgstr ""
+
+#: auto-extracted
+msgid "Next scheduled run"
 msgstr ""
 
 #: auto-extracted
@@ -534,11 +690,19 @@ msgid "No aifirst_feature terms found. These are created by the core directory p
 msgstr ""
 
 #: auto-extracted
-msgid "No community links have been added yet. Check back soon!"
+msgid "No file uploaded."
 msgstr ""
 
 #: auto-extracted
-msgid "No file uploaded."
+msgid "No posts match these filters."
+msgstr ""
+
+#: auto-extracted
+msgid "No posts.json URL configured."
+msgstr ""
+
+#: auto-extracted
+msgid "No published posts yet."
 msgstr ""
 
 #: auto-extracted
@@ -546,11 +710,23 @@ msgid "No single platform over this %; company-kind posts max this %."
 msgstr ""
 
 #: auto-extracted
+msgid "No sync runs yet."
+msgstr ""
+
+#: auto-extracted
 msgid "None"
 msgstr ""
 
 #: auto-extracted
+msgid "Not scheduled"
+msgstr ""
+
+#: auto-extracted
 msgid "Nothing (everything goes to Pending)"
+msgstr ""
+
+#: auto-extracted
+msgid "Older"
 msgstr ""
 
 #: auto-extracted
@@ -646,7 +822,19 @@ msgid "Posted at"
 msgstr ""
 
 #: auto-extracted
+msgid "Posts"
+msgstr ""
+
+#: auto-extracted
+msgid "Preview"
+msgstr ""
+
+#: auto-extracted
 msgid "Previous"
+msgstr ""
+
+#: auto-extracted
+msgid "Previous page"
 msgstr ""
 
 #: auto-extracted
@@ -666,7 +854,19 @@ msgid "Ranking"
 msgstr ""
 
 #: auto-extracted
+msgid "Real posts about AI SaaS from across the web — curated, not scraped."
+msgstr ""
+
+#: auto-extracted
+msgid "Real posts about AI SaaS from across the web."
+msgstr ""
+
+#: auto-extracted
 msgid "Reddit"
+msgstr ""
+
+#: auto-extracted
+msgid "Reddit URL must be a post (e.g. reddit.com/r/sub/comments/id/...)."
 msgstr ""
 
 #: auto-extracted
@@ -683,10 +883,6 @@ msgstr ""
 
 #: auto-extracted
 msgid "Remove"
-msgstr ""
-
-#: auto-extracted
-msgid "Resources"
 msgstr ""
 
 #: auto-extracted
@@ -718,6 +914,14 @@ msgid "Row %d: not enough columns."
 msgstr ""
 
 #: auto-extracted
+msgid "Run ID"
+msgstr ""
+
+#: auto-extracted
+msgid "SEO page title"
+msgstr ""
+
+#: auto-extracted
 msgid "Save changes"
 msgstr ""
 
@@ -742,6 +946,10 @@ msgid "Security check failed."
 msgstr ""
 
 #: auto-extracted
+msgid "See all in AI Pulse"
+msgstr ""
+
+#: auto-extracted
 msgid "Select platform"
 msgstr ""
 
@@ -750,7 +958,7 @@ msgid "Settings"
 msgstr ""
 
 #: auto-extracted
-msgid "Settings for the Phase 2 social feed. The collector writes posts.json; WordPress pulls it on cron."
+msgid "Settings for the AI Pulse feed. The collector writes posts.json; WordPress pulls it on cron."
 msgstr ""
 
 #: auto-extracted
@@ -758,11 +966,23 @@ msgid "Settings saved."
 msgstr ""
 
 #: auto-extracted
-msgid "Show Community Discussion section on tool pages"
+msgid "Setup Note"
+msgstr ""
+
+#: auto-extracted
+msgid "Show AI Pulse posts on tool pages"
 msgstr ""
 
 #: auto-extracted
 msgid "Show links last reviewed before this date"
+msgstr ""
+
+#: auto-extracted
+msgid "Show tool page links"
+msgstr ""
+
+#: auto-extracted
+msgid "Skip"
 msgstr ""
 
 #: auto-extracted
@@ -774,15 +994,15 @@ msgid "Snippet"
 msgstr ""
 
 #: auto-extracted
-msgid "Social Feed"
+msgid "Social feed is stale."
 msgstr ""
 
 #: auto-extracted
-msgid "Social Posts"
+msgid "Social posts"
 msgstr ""
 
 #: auto-extracted
-msgid "Social feed"
+msgid "Sort order"
 msgstr ""
 
 #: auto-extracted
@@ -794,11 +1014,31 @@ msgid "Stale alert (hours)"
 msgstr ""
 
 #: auto-extracted
+msgid "Started"
+msgstr ""
+
+#: auto-extracted
 msgid "Status"
 msgstr ""
 
 #: auto-extracted
 msgid "Supported platforms"
+msgstr ""
+
+#: auto-extracted
+msgid "Sync"
+msgstr ""
+
+#: auto-extracted
+msgid "Sync Log (last 50 runs)"
+msgstr ""
+
+#: auto-extracted
+msgid "Sync Now"
+msgstr ""
+
+#: auto-extracted
+msgid "Sync complete: %1$d fetched, %2$d added, %3$d updated, %4$d duplicates, %5$d skipped."
 msgstr ""
 
 #: auto-extracted
@@ -838,7 +1078,15 @@ msgid "Tier CSV URLs"
 msgstr ""
 
 #: auto-extracted
+msgid "Time range"
+msgstr ""
+
+#: auto-extracted
 msgid "Title"
+msgstr ""
+
+#: auto-extracted
+msgid "Title tag for /pulse/. Uses Rank Math when active, WordPress title filters as fallback."
 msgstr ""
 
 #: auto-extracted
@@ -847,6 +1095,22 @@ msgstr ""
 
 #: auto-extracted
 msgid "Tool"
+msgstr ""
+
+#: auto-extracted
+msgid "Tool Discussion Links"
+msgstr ""
+
+#: auto-extracted
+msgid "Tool Links"
+msgstr ""
+
+#: auto-extracted
+msgid "Tool Links Health"
+msgstr ""
+
+#: auto-extracted
+msgid "Tool page slider count"
 msgstr ""
 
 #: auto-extracted
@@ -874,11 +1138,23 @@ msgid "Unpin"
 msgstr ""
 
 #: auto-extracted
+msgid "Unsupported schema_version (expected 1)."
+msgstr ""
+
+#: auto-extracted
 msgid "Update existing links (same tool + same URL)"
 msgstr ""
 
 #: auto-extracted
+msgid "Updated"
+msgstr ""
+
+#: auto-extracted
 msgid "Upload a CSV file with the following columns:"
+msgstr ""
+
+#: auto-extracted
+msgid "Value"
 msgstr ""
 
 #: auto-extracted
@@ -898,7 +1174,7 @@ msgid "Web link"
 msgstr ""
 
 #: auto-extracted
-msgid "When checked, all community link and social post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
+msgid "When checked, all tool link and feed post data will be permanently deleted when the plugin is uninstalled. Default: OFF (data is preserved)."
 msgstr ""
 
 #: auto-extracted
@@ -907,6 +1183,10 @@ msgstr ""
 
 #: auto-extracted
 msgid "X/Twitter"
+msgstr ""
+
+#: auto-extracted
+msgid "X/Twitter URL must be a post (e.g. x.com/user/status/123)."
 msgstr ""
 
 #: auto-extracted
@@ -926,10 +1206,30 @@ msgid "YouTube"
 msgstr ""
 
 #: auto-extracted
+msgid "YouTube Quota Used"
+msgstr ""
+
+#: auto-extracted
+msgid "YouTube URL must be a video (watch?v=, youtu.be/id, or /shorts/id)."
+msgstr ""
+
+#: auto-extracted
+msgid "[%s] Social feed is stale"
+msgstr ""
+
+#: auto-extracted
 msgid "https://..."
 msgstr ""
 
 #: auto-extracted
+msgid "never"
+msgstr ""
+
+#: auto-extracted
 msgid "posts.json URL"
+msgstr ""
+
+#: auto-extracted
+msgid "posts.json URL must be on raw.githubusercontent.com."
 msgstr ""
 

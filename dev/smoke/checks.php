@@ -624,10 +624,10 @@ $admin_opts = array(
 );
 
 $admin_pages = array(
-	'Social Posts'  => 'admin.php?page=aifirst-community-posts',
-	'Settings'      => 'admin.php?page=aifirst-community-settings',
-	'Sync'          => 'admin.php?page=aifirst-community-sync',
-	'Bulk Import'   => 'admin.php?page=aifirst-community-import',
+	'Posts'             => 'admin.php?page=aifirst-community-posts',
+	'Settings'          => 'admin.php?page=aifirst-community-settings',
+	'Sync'              => 'admin.php?page=aifirst-community-sync',
+	'Import Tool Links' => 'admin.php?page=aifirst-community-import',
 );
 
 foreach ( $admin_pages as $name => $path ) {
@@ -671,7 +671,7 @@ if ( 200 === $r['code'] ) {
 // Quick Add page.
 $r = curl_get( "$base_url/wp-admin/admin.php?page=aifirst-community-add-post", $admin_opts );
 $qa_ok = 200 === $r['code'] && ! str_contains( $r['body'], 'Fatal error' );
-report( 'Admin: Add Social Post loads', $qa_ok ? 'PASS' : 'FAIL', "HTTP {$r['code']}" );
+report( 'Admin: Add Post loads', $qa_ok ? 'PASS' : 'FAIL', "HTTP {$r['code']}" );
 
 /* ------------------------------------------------------------------ */
 /* Quick Add: blocked domain, duplicate, profile URL                  */
@@ -728,6 +728,31 @@ if ( 200 === $r['code'] ) {
 		report( 'Quick Add: nonce extraction', 'FAIL', 'Could not find nonce in form' );
 	}
 }
+
+/* ------------------------------------------------------------------ */
+/* Branding: "AI Pulse" in plugins list and admin menu                 */
+/* ------------------------------------------------------------------ */
+
+$r = curl_get( "$base_url/wp-admin/plugins.php", $admin_opts );
+$plugins_body = $r['body'] ?? '';
+$has_ai_pulse_plugin = str_contains( $plugins_body, 'AI First SaaS: AI Pulse' );
+report( 'Branding: plugins list shows "AI First SaaS: AI Pulse"', $has_ai_pulse_plugin ? 'PASS' : 'FAIL' );
+
+$r = curl_get( "$base_url/wp-admin/index.php", $admin_opts );
+$dashboard_body = $r['body'] ?? '';
+$has_ai_pulse_menu = str_contains( $dashboard_body, '>AI Pulse<' );
+report( 'Branding: admin menu shows "AI Pulse"', $has_ai_pulse_menu ? 'PASS' : 'FAIL' );
+
+// No admin menu label should contain "Community".
+$community_in_menu = false;
+if ( preg_match_all( '/<a[^>]*href="[^"]*page=aifirst-community[^"]*"[^>]*>([^<]+)</', $dashboard_body, $sub_labels ) ) {
+	foreach ( $sub_labels[1] as $lbl ) {
+		if ( stripos( trim( $lbl ), 'Community' ) !== false ) {
+			$community_in_menu = true;
+		}
+	}
+}
+report( 'Branding: no admin menu label contains "Community"', ! $community_in_menu ? 'PASS' : 'FAIL' );
 
 // Clean up cookies.
 @unlink( $cookie_jar );

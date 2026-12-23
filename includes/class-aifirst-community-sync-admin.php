@@ -24,7 +24,8 @@ class AIFirst_Community_Sync_Admin {
 			__( 'Sync', 'aifirstsaas-community' ),
 			'manage_options',
 			'aifirst-community-sync',
-			array( $this, 'render_page' )
+			array( $this, 'render_page' ),
+			30
 		);
 	}
 
@@ -40,7 +41,7 @@ class AIFirst_Community_Sync_Admin {
 		$report    = AIFirst_Community_Sync::get_run_report();
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Social Feed Sync', 'aifirstsaas-community' ); ?></h1>
+			<h1><?php esc_html_e( 'Feed Sync', 'aifirstsaas-community' ); ?></h1>
 
 			<?php if ( $notice ) : ?>
 				<div class="notice notice-<?php echo esc_attr( $notice['type'] ); ?> is-dismissible">
