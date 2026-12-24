@@ -127,24 +127,31 @@ class AIFirst_Community_Quick_Add {
 		// Status: published if we got a title, pending ("needs details") if not.
 		$status = ( '' === $title ) ? 'pending' : 'published';
 
+		// Build source_metadata from lookup extras (e.g. YouTube thumbnail).
+		$extra = array();
+		if ( ! empty( $details['thumbnail_url'] ) ) {
+			$extra['thumbnail_url'] = $details['thumbnail_url'];
+		}
+
 		$data = array(
-			'uid'           => sha1( $canonical ),
-			'platform'      => $platform,
-			'site_name'     => $site_name,
-			'source_type'   => 'manual',
-			'post_url'      => $url,
-			'canonical_url' => $canonical,
-			'title'         => $title,
-			'snippet'       => $snippet,
-			'author_name'   => $author_name,
-			'author_handle' => $author_handle,
-			'author_url'    => $author_url,
-			'author_tier'   => $author_tier,
-			'author_kind'   => $author_kind,
-			'posted_at'     => $posted_at,
-			'eng_primary'   => ! empty( $details['eng_primary'] ) ? (int) $details['eng_primary'] : null,
-			'eng_comments'  => ! empty( $details['eng_comments'] ) ? (int) $details['eng_comments'] : null,
-			'status'        => $status,
+			'uid'             => sha1( $canonical ),
+			'platform'        => $platform,
+			'site_name'       => $site_name,
+			'source_type'     => 'manual',
+			'post_url'        => $url,
+			'canonical_url'   => $canonical,
+			'title'           => $title,
+			'snippet'         => $snippet,
+			'author_name'     => $author_name,
+			'author_handle'   => $author_handle,
+			'author_url'      => $author_url,
+			'author_tier'     => $author_tier,
+			'author_kind'     => $author_kind,
+			'posted_at'       => $posted_at,
+			'eng_primary'     => ! empty( $details['eng_primary'] ) ? (int) $details['eng_primary'] : null,
+			'eng_comments'    => ! empty( $details['eng_comments'] ) ? (int) $details['eng_comments'] : null,
+			'source_metadata' => ! empty( $extra ) ? wp_json_encode( $extra ) : null,
+			'status'          => $status,
 		);
 
 		$post_id = AIFirst_Community_Posts_Query::insert( $data );
@@ -330,6 +337,12 @@ class AIFirst_Community_Quick_Add {
 
 		if ( 'youtube' === $platform ) {
 			$result['title'] = sanitize_text_field( $data['title'] ?? '' );
+			if ( ! empty( $data['thumbnail_url'] ) ) {
+				$thumb = esc_url_raw( $data['thumbnail_url'] );
+				if ( str_starts_with( $thumb, 'https://i.ytimg.com/' ) ) {
+					$result['thumbnail_url'] = $thumb;
+				}
+			}
 		} elseif ( 'reddit' === $platform ) {
 			$result['title'] = sanitize_text_field( $data['title'] ?? '' );
 		} else {

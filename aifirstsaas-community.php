@@ -3,7 +3,7 @@
  * Plugin Name: AI First SaaS: AI Pulse
  * Plugin URI:  https://aifirstsaas.com
  * Description: Curated AI SaaS social feed (AI Pulse) and per-tool community links.
- * Version:     1.3.5
+ * Version:     1.4.0
  * Author:      AI First SaaS
  * Author URI:  https://aifirstsaas.com
  * License:     GPL-2.0-or-later
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIFIRST_COMMUNITY_VERSION', '1.3.5' );
+define( 'AIFIRST_COMMUNITY_VERSION', '1.4.0' );
 define( 'AIFIRST_COMMUNITY_FILE', __FILE__ );
 define( 'AIFIRST_COMMUNITY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIFIRST_COMMUNITY_DIR', AIFIRST_COMMUNITY_PATH );

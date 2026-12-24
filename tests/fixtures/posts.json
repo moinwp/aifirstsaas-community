@@ -60,7 +60,7 @@
       "engagement": { "primary": 45200, "comments": 312, "likes": 2100, "shares": null, "views": 45200 },
       "language": "en",
       "matched_keywords": ["AI", "SaaS", "tools"],
-      "extra": {}
+      "extra": { "thumbnail_url": "https://i.ytimg.com/vi/FAKE123abc/hqdefault.jpg" }
     },
     {
       "uid": "d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5",

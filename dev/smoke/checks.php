@@ -542,10 +542,40 @@ if ( 200 === $r['code'] && str_contains( $r['body'], 'aifirst-social-card' ) ) {
 			}
 		}
 
-		// img may appear in theme header (e.g., site logo) so only check within card articles.
+		// Image rules: only i.ytimg.com thumbnails + internal tool logos.
+		// Every <img> must have width, height, alt, loading="lazy".
 		$card_html = implode( '', $cards[0] );
-		$card_has_img = (bool) preg_match( '/<img\s/i', $card_html );
-		report( 'Card: no <img> in cards', ! $card_has_img ? 'PASS' : 'FAIL' );
+		preg_match_all( '/<img\s[^>]*>/i', $card_html, $img_tags );
+		$img_attrs_ok   = true;
+		$img_host_ok    = true;
+		$img_attr_fails = array();
+		$img_host_fails = array();
+		foreach ( $img_tags[0] as $img_tag ) {
+			// Required attributes.
+			foreach ( array( 'width', 'height', 'alt', 'loading="lazy"' ) as $attr ) {
+				if ( ! str_contains( $img_tag, $attr ) ) {
+					$img_attrs_ok     = false;
+					$img_attr_fails[] = "missing $attr";
+				}
+			}
+			// Host check: extract src.
+			if ( preg_match( '/src="([^"]+)"/', $img_tag, $src_m ) ) {
+				$img_src  = $src_m[1];
+				$img_host = parse_url( $img_src, PHP_URL_HOST );
+				// Allowed: i.ytimg.com (thumbnails) or our own site (tool logos).
+				if ( $img_host && $img_host !== $site_host && $img_host !== 'localhost'
+					&& $img_host !== 'i.ytimg.com' ) {
+					$img_host_ok     = false;
+					$img_host_fails[] = $img_host;
+				}
+			}
+		}
+		report( 'Card: images have width/height/alt/loading=lazy',
+			$img_attrs_ok ? 'PASS' : 'FAIL',
+			implode( '; ', array_slice( $img_attr_fails, 0, 3 ) ) );
+		report( 'Card: images only from i.ytimg.com or own site',
+			$img_host_ok ? 'PASS' : 'FAIL',
+			$img_host_ok ? '' : 'Bad hosts: ' . implode( ', ', array_unique( $img_host_fails ) ) );
 		report( 'Card: no <iframe>', ! $has_iframe ? 'PASS' : 'FAIL' );
 		report( 'Card: no third-party <script>', ! $has_external_script ? 'PASS' : 'FAIL' );
 	} else {

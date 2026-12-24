@@ -45,6 +45,39 @@ if ( file_exists( $icon_path ) ) {
 $display_name  = AIFirst_Community_Posts_Query::get_platform_name( $platform, $site_name );
 $post_url      = esc_url( $post['post_url'] );
 $title         = esc_html( $post['title'] ?: __( '(untitled)', 'aifirstsaas-community' ) );
+
+// YouTube thumbnail: only from i.ytimg.com.
+$thumbnail_url = '';
+if ( 'youtube' === $platform && ! empty( $post['source_metadata'] ) ) {
+	$meta = json_decode( $post['source_metadata'], true );
+	if ( is_array( $meta ) && ! empty( $meta['thumbnail_url'] ) ) {
+		$thumb = esc_url( $meta['thumbnail_url'] );
+		if ( str_starts_with( $thumb, 'https://i.ytimg.com/' ) ) {
+			$thumbnail_url = $thumb;
+		}
+	}
+}
+
+// Tool logo: first matched tool's logo and link (internal).
+$tool_logo_url  = '';
+$tool_logo_alt  = '';
+$tool_logo_link = '';
+if ( 'admin_preview' !== $card_context && class_exists( 'AIFirst_Community_Core_Bridge' ) && AIFirst_Community_Core_Bridge::core_table_exists() ) {
+	global $wpdb;
+	$pt_table = $wpdb->prefix . 'aifirst_community_post_tools';
+	$tool_id  = $wpdb->get_var( $wpdb->prepare(
+		"SELECT tool_id FROM {$pt_table} WHERE post_id = %d ORDER BY tool_id ASC LIMIT 1",
+		(int) $post['post_id']
+	) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	if ( $tool_id ) {
+		$tool = AIFirst_Community_Core_Bridge::get_tool_by_post_id( (int) $tool_id );
+		if ( $tool && 'publish' === $tool['post_status'] && '' !== $tool['logo_url'] ) {
+			$tool_logo_url  = esc_url( $tool['logo_url'] );
+			$tool_logo_alt  = esc_attr( $tool['title'] );
+			$tool_logo_link = esc_url( get_permalink( $tool['post_id'] ) );
+		}
+	}
+}
 $raw_snippet   = $post['snippet'];
 
 // Hide snippet when it starts with the same text as the title.
@@ -95,6 +128,12 @@ $cta_text = sprintf( esc_html__( 'View on %s', 'aifirstsaas-community' ), esc_ht
 
 <article class="aifirst-social-card aifirst-social-card--<?php echo esc_attr( $platform ); ?>">
 
+	<?php if ( $thumbnail_url ) : ?>
+		<a class="aifirst-social-card__thumb" href="<?php echo $post_url; ?>" rel="nofollow noopener external" target="_blank">
+			<img src="<?php echo $thumbnail_url; ?>" width="640" height="360" alt="<?php echo $title; ?>" loading="lazy" decoding="async" />
+		</a>
+	<?php endif; ?>
+
 	<header class="aifirst-social-card__meta">
 		<span class="aifirst-social-card__platform">
 			<?php if ( $icon_svg ) : ?>
@@ -111,6 +150,9 @@ $cta_text = sprintf( esc_html__( 'View on %s', 'aifirstsaas-community' ), esc_ht
 
 	<?php if ( $author_name || $author_handle ) : ?>
 		<p class="aifirst-social-card__author">
+			<?php if ( $tool_logo_url ) : ?>
+				<a class="aifirst-social-card__tool-badge" href="<?php echo $tool_logo_link; ?>"><img src="<?php echo $tool_logo_url; ?>" width="24" height="24" alt="<?php echo $tool_logo_alt; ?>" loading="lazy" decoding="async" /></a>
+			<?php endif; ?>
 			<?php if ( $author_name && $author_url ) : ?>
 				<a href="<?php echo $author_url; ?>" rel="nofollow noopener external" target="_blank"><?php echo $author_name; ?></a>
 			<?php elseif ( $author_name ) : ?>
