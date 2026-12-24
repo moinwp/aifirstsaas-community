@@ -287,6 +287,29 @@ if ( file_exists( $fixture_path ) ) {
 		report( 'Import: edited title survives re-import', 'EDITED TITLE' === $after ? 'PASS' : 'FAIL', "Got: $after" );
 	}
 
+	// Re-import refreshes source_metadata (thumbnail backfill).
+	$yt_post = $wpdb->get_row(
+		"SELECT post_id, source_metadata FROM {$wpdb->prefix}aifirst_community_posts WHERE platform = 'youtube' LIMIT 1",
+		ARRAY_A
+	);
+	if ( $yt_post ) {
+		$wpdb->update( $wpdb->prefix . 'aifirst_community_posts',
+			array( 'source_metadata' => null ),
+			array( 'post_id' => $yt_post['post_id'] )
+		);
+		$sync->run_import();
+		$refreshed = $wpdb->get_var( $wpdb->prepare(
+			"SELECT source_metadata FROM {$wpdb->prefix}aifirst_community_posts WHERE post_id = %d",
+			$yt_post['post_id']
+		) );
+		$meta      = json_decode( $refreshed, true );
+		$has_thumb = ! empty( $meta['thumbnail_url'] ) && str_starts_with( $meta['thumbnail_url'], 'https://i.ytimg.com/' );
+		report( 'Import: re-import backfills source_metadata thumbnail', $has_thumb ? 'PASS' : 'FAIL',
+			$has_thumb ? '' : 'Got: ' . ( $refreshed ?: 'null' ) );
+	} else {
+		report( 'Import: re-import backfills source_metadata thumbnail', 'SKIPPED', 'No YouTube post in fixture' );
+	}
+
 	// rank_score set.
 	$ranked = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE rank_score > 0" );
 	report( 'Import: rank_score set', $ranked > 0 ? 'PASS' : 'FAIL', "Ranked: $ranked" );
@@ -544,6 +567,7 @@ if ( 200 === $r['code'] && str_contains( $r['body'], 'aifirst-social-card' ) ) {
 
 		// Image rules: only i.ytimg.com thumbnails + internal tool logos.
 		// Every <img> must have width, height, alt, loading="lazy".
+		$site_host = parse_url( home_url(), PHP_URL_HOST ) ?: '127.0.0.1';
 		$card_html = implode( '', $cards[0] );
 		preg_match_all( '/<img\s[^>]*>/i', $card_html, $img_tags );
 		$img_attrs_ok   = true;
