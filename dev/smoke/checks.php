@@ -319,6 +319,30 @@ if ( file_exists( $fixture_path ) ) {
 		"SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE post_url LIKE '%producthunt.com%'"
 	);
 	report( 'Import: blocked domain dropped', 0 === $blocked ? 'PASS' : 'FAIL', "PH posts: $blocked" );
+
+	// Editor picks imported as published with is_editor_pick = 1.
+	$pick_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE is_editor_pick = 1" );
+	report( 'Import: editor picks flagged', $pick_count >= 4 ? 'PASS' : 'FAIL', "Picks: $pick_count" );
+
+	$pick_pub = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE is_editor_pick = 1 AND status = 'published'" );
+	report( 'Import: editor picks auto-published', $pick_pub === $pick_count ? 'PASS' : 'FAIL', "Published: $pick_pub / $pick_count" );
+
+	// Editor pick platforms accepted (reddit, x, linkedin, web).
+	$pick_platforms = $wpdb->get_col( "SELECT DISTINCT platform FROM {$wpdb->prefix}aifirst_community_posts WHERE is_editor_pick = 1 ORDER BY platform" );
+	$expected_pp    = array( 'linkedin', 'reddit', 'web', 'x' );
+	$pp_ok          = $pick_platforms === $expected_pp;
+	report( 'Import: editor pick platforms (reddit/x/linkedin/web)', $pp_ok ? 'PASS' : 'FAIL',
+		'Got: ' . implode( ', ', $pick_platforms ) );
+
+	// Web editor pick stores site_name.
+	$web_sn = $wpdb->get_var( "SELECT site_name FROM {$wpdb->prefix}aifirst_community_posts WHERE platform = 'web' AND is_editor_pick = 1 LIMIT 1" );
+	report( 'Import: web editor pick site_name stored', 'TechCrunch' === $web_sn ? 'PASS' : 'FAIL', "Got: $web_sn" );
+
+	// Null engagement does not break rank_score (should be 0 for null engagement).
+	$null_eng_bad = (int) $wpdb->get_var(
+		"SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE eng_primary IS NULL AND rank_score < 0"
+	);
+	report( 'Import: null engagement rank_score >= 0', 0 === $null_eng_bad ? 'PASS' : 'FAIL', "Bad: $null_eng_bad" );
 } else {
 	report( 'Import: fixture exists', 'FAIL', 'tests/fixtures/posts.json not found' );
 }
@@ -426,6 +450,20 @@ if ( 200 === $r['code'] ) {
 			report( 'Frontend: platform cap applied', 'SKIPPED', 'Fewer than 3 platforms in results' );
 		}
 	}
+
+	// Filter tabs auto-appear for each published platform.
+	$db_platforms  = $wpdb->get_col( "SELECT DISTINCT platform FROM {$wpdb->prefix}aifirst_community_posts WHERE status = 'published'" );
+	$tabs_ok       = true;
+	$tabs_missing  = array();
+	foreach ( $db_platforms as $plat ) {
+		$chip_value = 'value="' . $plat . '"';
+		if ( ! str_contains( $body, $chip_value ) ) {
+			$tabs_ok      = false;
+			$tabs_missing[] = $plat;
+		}
+	}
+	report( 'Frontend: filter tabs for all published platforms', $tabs_ok ? 'PASS' : 'FAIL',
+		$tabs_ok ? implode( ', ', $db_platforms ) : 'Missing: ' . implode( ', ', $tabs_missing ) );
 }
 
 /* ------------------------------------------------------------------ */
@@ -602,6 +640,10 @@ if ( 200 === $r['code'] && str_contains( $r['body'], 'aifirst-social-card' ) ) {
 			$img_host_ok ? '' : 'Bad hosts: ' . implode( ', ', array_unique( $img_host_fails ) ) );
 		report( 'Card: no <iframe>', ! $has_iframe ? 'PASS' : 'FAIL' );
 		report( 'Card: no third-party <script>', ! $has_external_script ? 'PASS' : 'FAIL' );
+
+		// No "0 likes" or engagement display on null-engagement cards.
+		$has_zero_likes = str_contains( $body, '0 likes' ) || str_contains( $body, '0 comments' );
+		report( 'Card: no "0 likes" text', ! $has_zero_likes ? 'PASS' : 'FAIL' );
 	} else {
 		report( 'Card: cards found', 'FAIL', 'No card articles in body' );
 	}
@@ -887,6 +929,26 @@ $wpdb->insert( $tool_meta_table, array(
 	'logo_url' => '',
 ) );
 
+// Re-import fixture so sheet matched_tools resolve now that tool_meta exists.
+$fixture_path = dirname( __DIR__, 2 ) . '/tests/fixtures/posts.json';
+add_filter( 'pre_http_request', function( $pre, $parsed_args, $url ) use ( $fixture_path ) {
+	if ( str_contains( $url, 'posts.json' ) ) {
+		return array(
+			'response' => array( 'code' => 200 ),
+			'body'     => file_get_contents( $fixture_path ),
+		);
+	}
+	return $pre;
+}, 10, 3 );
+$sync->run_import();
+remove_all_filters( 'pre_http_request' );
+
+// Sheet matched_tools links created.
+$sheet_links = (int) $wpdb->get_var(
+	"SELECT COUNT(*) FROM {$tool_map_table} WHERE tool_id = {$test_tool_id} AND match_type = 'sheet'"
+);
+report( 'Import: sheet matched_tools linked', $sheet_links >= 2 ? 'PASS' : 'FAIL', "Sheet links: $sheet_links" );
+
 // Clear feed transients so slider queries are fresh.
 AIFirst_Community_Feed_Query::clear_cache();
 
@@ -909,14 +971,20 @@ $r = curl_get( "$base_url/tools/$tool_slug/" );
 if ( 200 === $r['code'] ) {
 	$body = $r['body'];
 
-	// Slider should render with exactly 2 cards.
+	// Slider should render with matched posts (2 manual + 2 sheet picks = 4).
 	$has_slider = str_contains( $body, 'aifirst-slider' );
 	preg_match_all( '/<div class="aifirst-slider__slide">/', $body, $slider_slides );
 	$slider_card_count = count( $slider_slides[0] );
+	$expected_slider   = (int) $wpdb->get_var( $wpdb->prepare(
+		"SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_post_tools pt
+		 JOIN {$wpdb->prefix}aifirst_community_posts p ON p.post_id = pt.post_id
+		 WHERE pt.tool_id = %d AND p.status = 'published'",
+		$test_tool_id
+	) );
 	report(
-		'Tool page: slider with 2 matched posts',
-		$has_slider && 2 === $slider_card_count ? 'PASS' : 'FAIL',
-		"Slider: " . ( $has_slider ? 'yes' : 'no' ) . ", cards: $slider_card_count"
+		'Tool page: slider with matched posts',
+		$has_slider && $slider_card_count === $expected_slider ? 'PASS' : 'FAIL',
+		"Slider: " . ( $has_slider ? 'yes' : 'no' ) . ", cards: $slider_card_count, expected: $expected_slider"
 	);
 
 	// Slider title includes tool name.
@@ -962,6 +1030,34 @@ if ( 200 === $r['code'] ) {
 	report( 'Tool page: 0 posts = no slider', ! $has_slider ? 'PASS' : 'FAIL' );
 } else {
 	report( 'Tool page: empty tool loads', 'FAIL', "HTTP {$r['code']}" );
+}
+
+
+echo "\n=== EDITOR PICK CARD CHECKS ===\n";
+
+/* ------------------------------------------------------------------ */
+/* Editor pick cards: fixture data was re-imported above               */
+/* ------------------------------------------------------------------ */
+
+// Clear transients so /pulse/ reflects current DB state.
+AIFirst_Community_Feed_Query::clear_cache();
+
+$r = curl_get( "$base_url/pulse/" );
+if ( 200 === $r['code'] ) {
+	$ep_body = $r['body'];
+
+	$has_pick_label = str_contains( $ep_body, 'aifirst-social-card__pick' );
+	report( 'Card: editor pick label rendered', $has_pick_label ? 'PASS' : 'FAIL' );
+
+	$has_site_badge = str_contains( $ep_body, 'aifirst-social-card__site-badge' );
+	$has_web_posts  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}aifirst_community_posts WHERE platform = 'web' AND status = 'published'" );
+	if ( $has_web_posts > 0 ) {
+		report( 'Card: web site badge rendered', $has_site_badge ? 'PASS' : 'FAIL' );
+	} else {
+		report( 'Card: web site badge rendered', 'SKIPPED', 'No published web posts' );
+	}
+} else {
+	report( 'Card: editor pick checks', 'SKIPPED', 'Could not load /pulse/' );
 }
 
 

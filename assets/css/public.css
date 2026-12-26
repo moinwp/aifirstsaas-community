@@ -485,8 +485,13 @@
 .aifirst-social-card__meta {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	gap: var(--af-space-2);
+	flex-wrap: wrap;
 	margin-bottom: var(--af-space-3);
+}
+
+.aifirst-social-card__time {
+	margin-left: auto;
 }
 
 .aifirst-social-card__platform {
@@ -513,6 +518,38 @@
 .aifirst-social-card__platform .platform-icon svg {
 	width: 100%;
 	height: 100%;
+}
+
+/* Editor's pick label */
+
+.aifirst-social-card__pick {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #065f46;
+	background: var(--af-color-success-bg);
+	border-radius: 999px;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+/* Web site initial badge */
+
+.aifirst-social-card__site-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 4px;
+	background: var(--af-color-slate-100);
+	color: var(--af-color-slate-600);
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	flex-shrink: 0;
 }
 
 .aifirst-social-card__time {

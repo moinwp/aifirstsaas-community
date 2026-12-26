@@ -260,6 +260,10 @@ class AIFirst_Community_Sync {
 
 		$extra_json = ! empty( $raw['extra'] ) ? wp_json_encode( $raw['extra'] ) : null;
 
+		$is_editor_pick = ! empty( $raw['extra']['editor_pick'] ) ? 1 : 0;
+		$sheet_tools    = isset( $raw['extra']['matched_tools'] ) && is_array( $raw['extra']['matched_tools'] )
+			? $raw['extra']['matched_tools'] : array();
+
 		$now = current_time( 'mysql', true );
 
 		$existing = AIFirst_Community_Posts_Query::get_by_uid( $uid );
@@ -271,6 +275,7 @@ class AIFirst_Community_Sync {
 				'eng_likes'       => $eng_likes,
 				'eng_shares'      => $eng_shares,
 				'eng_views'       => $eng_views,
+				'is_editor_pick'  => $is_editor_pick,
 				'last_seen_at'    => $now,
 				'source_metadata' => $extra_json,
 			);
@@ -281,16 +286,15 @@ class AIFirst_Community_Sync {
 			}
 
 			AIFirst_Community_Posts_Query::update( (int) $existing['post_id'], $update );
-			AIFirst_Community_Matchers::match_all(
-				(int) $existing['post_id'],
-				$existing['is_edited'] ? $existing['title'] : $title,
-				$existing['is_edited'] ? $existing['snippet'] : $snippet
-			);
+			$eff_title   = $existing['is_edited'] ? $existing['title'] : $title;
+			$eff_snippet = $existing['is_edited'] ? $existing['snippet'] : $snippet;
+			AIFirst_Community_Matchers::match_all( (int) $existing['post_id'], $eff_title, $eff_snippet );
+			self::link_sheet_tools( (int) $existing['post_id'], $sheet_tools );
 
 			return 'updated';
 		}
 
-		$status = $this->determine_status( $author_tier, $auto_publish );
+		$status = $is_editor_pick ? 'published' : $this->determine_status( $author_tier, $auto_publish );
 
 		$post_id = AIFirst_Community_Posts_Query::insert( array(
 			'uid'             => $uid,
@@ -313,6 +317,7 @@ class AIFirst_Community_Sync {
 			'eng_likes'       => $eng_likes,
 			'eng_shares'      => $eng_shares,
 			'eng_views'       => $eng_views,
+			'is_editor_pick'  => $is_editor_pick,
 			'status'          => $status,
 			'source_metadata' => $extra_json,
 		) );
@@ -322,6 +327,7 @@ class AIFirst_Community_Sync {
 		}
 
 		AIFirst_Community_Matchers::match_all( $post_id, $title, $snippet );
+		self::link_sheet_tools( $post_id, $sheet_tools );
 
 		$dup = $this->check_duplicate( $post_id, $linked_url, $posted_at );
 		if ( $dup ) {
@@ -473,6 +479,45 @@ class AIFirst_Community_Sync {
 				"DELETE FROM {$table} WHERE started_at < %s",
 				$cutoff
 			) );
+		}
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Sheet-picks tool linking                                           */
+	/* ------------------------------------------------------------------ */
+
+	private static function link_sheet_tools( int $post_id, array $slugs ): void {
+		if ( empty( $slugs ) || ! class_exists( 'AIFirst_Community_Core_Bridge' ) ) {
+			return;
+		}
+		if ( ! AIFirst_Community_Core_Bridge::core_table_exists() ) {
+			return;
+		}
+
+		global $wpdb;
+		$table = $wpdb->prefix . 'aifirst_community_post_tools';
+
+		// Remove previous sheet links for this post (auto links are kept by match_tools).
+		$wpdb->delete( $table, array( 'post_id' => $post_id, 'match_type' => 'sheet' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		foreach ( $slugs as $slug ) {
+			$slug = sanitize_key( $slug );
+			if ( '' === $slug ) {
+				continue;
+			}
+			$tool = AIFirst_Community_Core_Bridge::get_tool_by_slug( $slug );
+			if ( ! $tool ) {
+				continue;
+			}
+			$wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$table,
+				array(
+					'post_id'    => $post_id,
+					'tool_id'    => (int) $tool['tool_id'],
+					'match_type' => 'sheet',
+				),
+				array( '%d', '%d', '%s' )
+			);
 		}
 	}
 

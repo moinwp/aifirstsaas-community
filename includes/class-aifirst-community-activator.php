@@ -59,6 +59,9 @@ class AIFirst_Community_Activator {
 		if ( version_compare( $installed, '1.1.0', '<' ) ) {
 			self::create_phase2_tables();
 		}
+		if ( version_compare( $installed, '1.5.0', '<' ) ) {
+			self::add_editor_pick_column();
+		}
 	}
 
 	/**
@@ -99,6 +102,7 @@ class AIFirst_Community_Activator {
 			status varchar(20) NOT NULL DEFAULT 'published',
 			is_pinned tinyint(1) NOT NULL DEFAULT 0,
 			is_edited tinyint(1) NOT NULL DEFAULT 0,
+			is_editor_pick tinyint(1) NOT NULL DEFAULT 0,
 			duplicate_of bigint(20) unsigned DEFAULT NULL,
 			source_metadata longtext DEFAULT NULL,
 			first_seen_at datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -145,5 +149,14 @@ class AIFirst_Community_Activator {
 			PRIMARY KEY  (run_id),
 			KEY started_at (started_at)
 		) {$charset_collate};" );
+	}
+
+	private static function add_editor_pick_column(): void {
+		global $wpdb;
+		$table = $wpdb->prefix . 'aifirst_community_posts';
+		$col   = $wpdb->get_var( "SHOW COLUMNS FROM {$table} LIKE 'is_editor_pick'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! $col ) {
+			$wpdb->query( "ALTER TABLE {$table} ADD COLUMN is_editor_pick tinyint(1) NOT NULL DEFAULT 0 AFTER is_edited" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
 	}
 }

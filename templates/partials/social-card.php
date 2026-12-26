@@ -42,9 +42,10 @@ if ( file_exists( $icon_path ) ) {
 	) );
 }
 
-$display_name  = AIFirst_Community_Posts_Query::get_platform_name( $platform, $site_name );
-$post_url      = esc_url( $post['post_url'] );
-$title         = esc_html( $post['title'] ?: __( '(untitled)', 'aifirstsaas-community' ) );
+$display_name   = AIFirst_Community_Posts_Query::get_platform_name( $platform, $site_name );
+$is_editor_pick = ! empty( $post['is_editor_pick'] );
+$post_url       = esc_url( $post['post_url'] );
+$title          = esc_html( $post['title'] ?: __( '(untitled)', 'aifirstsaas-community' ) );
 
 // YouTube thumbnail: only from i.ytimg.com.
 $thumbnail_url = '';
@@ -136,11 +137,16 @@ $cta_text = sprintf( esc_html__( 'View on %s', 'aifirstsaas-community' ), esc_ht
 
 	<header class="aifirst-social-card__meta">
 		<span class="aifirst-social-card__platform">
-			<?php if ( $icon_svg ) : ?>
+			<?php if ( 'web' === $platform && $site_name ) : ?>
+				<span class="aifirst-social-card__site-badge" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( $site_name, 0, 1 ) ) ); ?></span>
+			<?php elseif ( $icon_svg ) : ?>
 				<span class="platform-icon" aria-hidden="true"><?php echo $icon_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized above ?></span>
 			<?php endif; ?>
 			<?php echo esc_html( $display_name ); ?>
 		</span>
+		<?php if ( $is_editor_pick ) : ?>
+			<span class="aifirst-social-card__pick"><?php esc_html_e( "Editor's pick", 'aifirstsaas-community' ); ?></span>
+		<?php endif; ?>
 		<?php if ( $time_display ) : ?>
 			<time class="aifirst-social-card__time" datetime="<?php echo esc_attr( $time_iso ); ?>"><?php echo $time_display; ?></time>
 		<?php endif; ?>
